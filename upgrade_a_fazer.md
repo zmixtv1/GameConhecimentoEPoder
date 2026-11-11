@@ -227,6 +227,13 @@ Planejamento para implementação posterior. Regras confirmadas por Rodrigo:
       Não há perda de andar por erro. O tempo gasto nas tentativas faz parte do tempo
       até o acerto, usado para calcular o salto.
 
+- [ ] **Tempo de cada pergunta da Pirâmide: 10 s de leitura e 20 s para responder.**
+      Durante a leitura as alternativas ficam travadas, como nas perguntas normais.
+      Os 20 s contam a partir do fim da leitura e valem para todos ao mesmo tempo. A
+      rodada resolve quando todos acertarem ou quando os 20 s acabarem, o que vier
+      primeiro. Quem não acertar até o fim não sobe naquela rodada. (Decidido por
+      Rodrigo em 2026-11-10.)
+
 - [ ] **Calcular os saltos pela diferença entre os tempos de acerto.** Quem acerta mais
       rápido pode subir mais andares, com máximo de quatro por pergunta. Quando os
       tempos de acerto forem próximos, o mais rápido sobe no máximo três; uma vantagem
@@ -265,7 +272,9 @@ Planejamento para implementação posterior. Regras confirmadas por Rodrigo:
 
 - [ ] **Definir a espera em caso de desconexão.** Compatibilizar a exigência de todos
       acertarem com a reserva de reconexão e a remoção de jogadores, evitando bloquear
-      a rodada por alguém que saiu. Não introduzir timeout da Pirâmide sem nova decisão. 
+      a rodada por alguém que saiu. Com o limite de 20 s para responder, ninguém trava
+      a rodada por mais que isso; falta decidir se quem caiu ainda é esperado até o
+      fim dos 20 s ou se sai da espera na hora.
 
 - [ ] **Conferir poderes acumulados e reconexão no novo fluxo.** Definir a resolução de
       vários ataques coletivos e individuais na mesma pergunta. Preservar perguntas,
