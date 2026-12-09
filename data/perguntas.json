@@ -5638,5 +5638,6365 @@
       "Náufrago",
       "Pearl Harbor"
     ]
-  }
+  },
+{
+  "id": 471,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o circuito que executa instruções e cálculos centrais de um computador?",
+  "resposta_correta": "CPU",
+  "alternativas_erradas": [
+    "RAM",
+    "SSD",
+    "HDD"
+  ]
+},
+{
+  "id": 472,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a memória volátil usada temporariamente pelos programas em execução?",
+  "resposta_correta": "RAM",
+  "alternativas_erradas": [
+    "SSD",
+    "HDD",
+    "GPU"
+  ]
+},
+{
+  "id": 473,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a unidade de armazenamento em estado sólido, sem discos giratórios?",
+  "resposta_correta": "SSD",
+  "alternativas_erradas": [
+    "HDD",
+    "GPU",
+    "placa-mãe"
+  ]
+},
+{
+  "id": 474,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a unidade de armazenamento que grava dados em discos magnéticos giratórios?",
+  "resposta_correta": "HDD",
+  "alternativas_erradas": [
+    "GPU",
+    "placa-mãe",
+    "fonte de alimentação"
+  ]
+},
+{
+  "id": 475,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o processador especializado em gráficos e cálculos paralelos?",
+  "resposta_correta": "GPU",
+  "alternativas_erradas": [
+    "placa-mãe",
+    "fonte de alimentação",
+    "gabinete"
+  ]
+},
+{
+  "id": 476,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a placa principal que conecta os componentes internos do computador?",
+  "resposta_correta": "placa-mãe",
+  "alternativas_erradas": [
+    "fonte de alimentação",
+    "gabinete",
+    "ventoinha"
+  ]
+},
+{
+  "id": 477,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o componente que distribui energia elétrica aos componentes do computador?",
+  "resposta_correta": "fonte de alimentação",
+  "alternativas_erradas": [
+    "gabinete",
+    "ventoinha",
+    "dissipador de calor"
+  ]
+},
+{
+  "id": 478,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a estrutura que abriga os componentes de um computador de mesa?",
+  "resposta_correta": "gabinete",
+  "alternativas_erradas": [
+    "ventoinha",
+    "dissipador de calor",
+    "monitor"
+  ]
+},
+{
+  "id": 479,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o componente que movimenta ar para ajudar a resfriar o computador?",
+  "resposta_correta": "ventoinha",
+  "alternativas_erradas": [
+    "dissipador de calor",
+    "monitor",
+    "teclado"
+  ]
+},
+{
+  "id": 480,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a peça que transfere calor de um componente para o ar?",
+  "resposta_correta": "dissipador de calor",
+  "alternativas_erradas": [
+    "monitor",
+    "teclado",
+    "mouse"
+  ]
+},
+{
+  "id": 481,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o dispositivo de saída que apresenta imagens em uma tela?",
+  "resposta_correta": "monitor",
+  "alternativas_erradas": [
+    "teclado",
+    "mouse",
+    "touchpad"
+  ]
+},
+{
+  "id": 482,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o dispositivo de entrada usado para digitar texto e comandos?",
+  "resposta_correta": "teclado",
+  "alternativas_erradas": [
+    "mouse",
+    "touchpad",
+    "webcam"
+  ]
+},
+{
+  "id": 483,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o dispositivo apontador controlado com a mão?",
+  "resposta_correta": "mouse",
+  "alternativas_erradas": [
+    "touchpad",
+    "webcam",
+    "microfone"
+  ]
+},
+{
+  "id": 484,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a superfície sensível ao toque usada como apontador em notebooks?",
+  "resposta_correta": "touchpad",
+  "alternativas_erradas": [
+    "webcam",
+    "microfone",
+    "alto-falante"
+  ]
+},
+{
+  "id": 485,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a câmera conectada ao computador para capturar vídeo?",
+  "resposta_correta": "webcam",
+  "alternativas_erradas": [
+    "microfone",
+    "alto-falante",
+    "impressora"
+  ]
+},
+{
+  "id": 486,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o dispositivo que capta som como sinal de entrada?",
+  "resposta_correta": "microfone",
+  "alternativas_erradas": [
+    "alto-falante",
+    "impressora",
+    "scanner"
+  ]
+},
+{
+  "id": 487,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o dispositivo que transforma sinal elétrico em som?",
+  "resposta_correta": "alto-falante",
+  "alternativas_erradas": [
+    "impressora",
+    "scanner",
+    "roteador"
+  ]
+},
+{
+  "id": 488,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o periférico que produz cópias físicas de documentos digitais?",
+  "resposta_correta": "impressora",
+  "alternativas_erradas": [
+    "scanner",
+    "roteador",
+    "modem"
+  ]
+},
+{
+  "id": 489,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o periférico que digitaliza documentos ou imagens em papel?",
+  "resposta_correta": "scanner",
+  "alternativas_erradas": [
+    "roteador",
+    "modem",
+    "switch de rede"
+  ]
+},
+{
+  "id": 490,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o equipamento que encaminha tráfego entre redes de computadores?",
+  "resposta_correta": "roteador",
+  "alternativas_erradas": [
+    "modem",
+    "switch de rede",
+    "Wi-Fi"
+  ]
+},
+{
+  "id": 491,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o equipamento que modula e demodula sinais para acesso a uma rede?",
+  "resposta_correta": "modem",
+  "alternativas_erradas": [
+    "switch de rede",
+    "Wi-Fi",
+    "Bluetooth"
+  ]
+},
+{
+  "id": 492,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o equipamento que encaminha quadros entre dispositivos de uma rede local?",
+  "resposta_correta": "switch de rede",
+  "alternativas_erradas": [
+    "Wi-Fi",
+    "Bluetooth",
+    "Ethernet"
+  ]
+},
+{
+  "id": 493,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a família de padrões usada para criar redes locais sem fio?",
+  "resposta_correta": "Wi-Fi",
+  "alternativas_erradas": [
+    "Bluetooth",
+    "Ethernet",
+    "USB"
+  ]
+},
+{
+  "id": 494,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o padrão de comunicação sem fio de curto alcance entre dispositivos?",
+  "resposta_correta": "Bluetooth",
+  "alternativas_erradas": [
+    "Ethernet",
+    "USB",
+    "HDMI"
+  ]
+},
+{
+  "id": 495,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a tecnologia de rede local com fio, frequentemente usada com cabos?",
+  "resposta_correta": "Ethernet",
+  "alternativas_erradas": [
+    "USB",
+    "HDMI",
+    "NFC"
+  ]
+},
+{
+  "id": 496,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o padrão de conexão usado por periféricos e para transferir dados?",
+  "resposta_correta": "USB",
+  "alternativas_erradas": [
+    "HDMI",
+    "NFC",
+    "GPS"
+  ]
+},
+{
+  "id": 497,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a interface digital que transporta áudio e vídeo para uma tela?",
+  "resposta_correta": "HDMI",
+  "alternativas_erradas": [
+    "NFC",
+    "GPS",
+    "QR code"
+  ]
+},
+{
+  "id": 498,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a comunicação sem fio de curtíssimo alcance usada em pagamentos por aproximação?",
+  "resposta_correta": "NFC",
+  "alternativas_erradas": [
+    "GPS",
+    "QR code",
+    "código de barras"
+  ]
+},
+{
+  "id": 499,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o sistema de navegação por satélite usado para estimar uma localização?",
+  "resposta_correta": "GPS",
+  "alternativas_erradas": [
+    "QR code",
+    "código de barras",
+    "computação em nuvem"
+  ]
+},
+{
+  "id": 500,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o código bidimensional que pode ser lido pela câmera de um celular?",
+  "resposta_correta": "QR code",
+  "alternativas_erradas": [
+    "código de barras",
+    "computação em nuvem",
+    "navegador"
+  ]
+},
+{
+  "id": 501,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a representação de dados em linhas que leitores ópticos conseguem identificar?",
+  "resposta_correta": "código de barras",
+  "alternativas_erradas": [
+    "computação em nuvem",
+    "navegador",
+    "mecanismo de busca"
+  ]
+},
+{
+  "id": 502,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o uso sob demanda de recursos computacionais fornecidos por servidores remotos?",
+  "resposta_correta": "computação em nuvem",
+  "alternativas_erradas": [
+    "navegador",
+    "mecanismo de busca",
+    "site"
+  ]
+},
+{
+  "id": 503,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o programa usado para acessar e exibir páginas da web?",
+  "resposta_correta": "navegador",
+  "alternativas_erradas": [
+    "mecanismo de busca",
+    "site",
+    "aplicativo"
+  ]
+},
+{
+  "id": 504,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o serviço que localiza páginas da web a partir de uma consulta?",
+  "resposta_correta": "mecanismo de busca",
+  "alternativas_erradas": [
+    "site",
+    "aplicativo",
+    "sistema operacional"
+  ]
+},
+{
+  "id": 505,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o conjunto de páginas relacionadas publicado sob um endereço na web?",
+  "resposta_correta": "site",
+  "alternativas_erradas": [
+    "aplicativo",
+    "sistema operacional",
+    "firmware"
+  ]
+},
+{
+  "id": 506,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o programa criado para executar tarefas para quem usa um dispositivo?",
+  "resposta_correta": "aplicativo",
+  "alternativas_erradas": [
+    "sistema operacional",
+    "firmware",
+    "código-fonte"
+  ]
+},
+{
+  "id": 507,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o software que gerencia o hardware e permite executar aplicativos?",
+  "resposta_correta": "sistema operacional",
+  "alternativas_erradas": [
+    "firmware",
+    "código-fonte",
+    "compilador"
+  ]
+},
+{
+  "id": 508,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o software de baixo nível armazenado para controlar um dispositivo?",
+  "resposta_correta": "firmware",
+  "alternativas_erradas": [
+    "código-fonte",
+    "compilador",
+    "interpretador"
+  ]
+},
+{
+  "id": 509,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: as instruções de um programa escritas em uma linguagem de programação?",
+  "resposta_correta": "código-fonte",
+  "alternativas_erradas": [
+    "compilador",
+    "interpretador",
+    "linguagem de programação"
+  ]
+},
+{
+  "id": 510,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o programa que traduz código-fonte para outra forma executável?",
+  "resposta_correta": "compilador",
+  "alternativas_erradas": [
+    "interpretador",
+    "linguagem de programação",
+    "variável"
+  ]
+},
+{
+  "id": 511,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o programa que executa instruções de código durante sua leitura?",
+  "resposta_correta": "interpretador",
+  "alternativas_erradas": [
+    "linguagem de programação",
+    "variável",
+    "laço de repetição"
+  ]
+},
+{
+  "id": 512,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o sistema formal de palavras e regras usado para expressar instruções?",
+  "resposta_correta": "linguagem de programação",
+  "alternativas_erradas": [
+    "variável",
+    "laço de repetição",
+    "função"
+  ]
+},
+{
+  "id": 513,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o nome associado a um valor que um programa pode consultar ou alterar?",
+  "resposta_correta": "variável",
+  "alternativas_erradas": [
+    "laço de repetição",
+    "função",
+    "banco de dados"
+  ]
+},
+{
+  "id": 514,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a estrutura de programação que executa um bloco de instruções várias vezes?",
+  "resposta_correta": "laço de repetição",
+  "alternativas_erradas": [
+    "função",
+    "banco de dados",
+    "planilha eletrônica"
+  ]
+},
+{
+  "id": 515,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o bloco reutilizável de código que executa uma tarefa específica?",
+  "resposta_correta": "função",
+  "alternativas_erradas": [
+    "banco de dados",
+    "planilha eletrônica",
+    "processador de texto"
+  ]
+},
+{
+  "id": 516,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a coleção organizada de informações que podem ser consultadas e atualizadas?",
+  "resposta_correta": "banco de dados",
+  "alternativas_erradas": [
+    "planilha eletrônica",
+    "processador de texto",
+    "apresentação de slides"
+  ]
+},
+{
+  "id": 517,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o programa que organiza dados em células, linhas e colunas?",
+  "resposta_correta": "planilha eletrônica",
+  "alternativas_erradas": [
+    "processador de texto",
+    "apresentação de slides",
+    "extensão de arquivo"
+  ]
+},
+{
+  "id": 518,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o programa usado para criar e editar documentos escritos?",
+  "resposta_correta": "processador de texto",
+  "alternativas_erradas": [
+    "apresentação de slides",
+    "extensão de arquivo",
+    "PDF"
+  ]
+},
+{
+  "id": 519,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o arquivo visual usado para expor ideias em uma sequência de telas?",
+  "resposta_correta": "apresentação de slides",
+  "alternativas_erradas": [
+    "extensão de arquivo",
+    "PDF",
+    "JPEG"
+  ]
+},
+{
+  "id": 520,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o sufixo do nome que costuma indicar o formato de um arquivo?",
+  "resposta_correta": "extensão de arquivo",
+  "alternativas_erradas": [
+    "PDF",
+    "JPEG",
+    "PNG"
+  ]
+},
+{
+  "id": 521,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o formato de documento criado para preservar o layout entre dispositivos?",
+  "resposta_correta": "PDF",
+  "alternativas_erradas": [
+    "JPEG",
+    "PNG",
+    "pixel"
+  ]
+},
+{
+  "id": 522,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o formato de imagem raster que usa compressão com perdas?",
+  "resposta_correta": "JPEG",
+  "alternativas_erradas": [
+    "PNG",
+    "pixel",
+    "resolução"
+  ]
+},
+{
+  "id": 523,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o formato de imagem raster que pode preservar transparência sem compressão com perdas?",
+  "resposta_correta": "PNG",
+  "alternativas_erradas": [
+    "pixel",
+    "resolução",
+    "imagem vetorial"
+  ]
+},
+{
+  "id": 524,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o menor elemento individual de uma imagem digital rasterizada?",
+  "resposta_correta": "pixel",
+  "alternativas_erradas": [
+    "resolução",
+    "imagem vetorial",
+    "backup"
+  ]
+},
+{
+  "id": 525,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a quantidade de pixels que compõe uma imagem ou tela?",
+  "resposta_correta": "resolução",
+  "alternativas_erradas": [
+    "imagem vetorial",
+    "backup",
+    "cache"
+  ]
+},
+{
+  "id": 526,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a imagem descrita por formas matemáticas em vez de uma grade de pixels?",
+  "resposta_correta": "imagem vetorial",
+  "alternativas_erradas": [
+    "backup",
+    "cache",
+    "cookie"
+  ]
+},
+{
+  "id": 527,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a cópia de segurança guardada para permitir a restauração de dados?",
+  "resposta_correta": "backup",
+  "alternativas_erradas": [
+    "cache",
+    "cookie",
+    "metadados"
+  ]
+},
+{
+  "id": 528,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a cópia temporária de dados usada para acelerar acessos futuros?",
+  "resposta_correta": "cache",
+  "alternativas_erradas": [
+    "cookie",
+    "metadados",
+    "URL"
+  ]
+},
+{
+  "id": 529,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o pequeno dado que um site pode armazenar no navegador?",
+  "resposta_correta": "cookie",
+  "alternativas_erradas": [
+    "metadados",
+    "URL",
+    "endereço IP"
+  ]
+},
+{
+  "id": 530,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: as informações que descrevem características de outros dados?",
+  "resposta_correta": "metadados",
+  "alternativas_erradas": [
+    "URL",
+    "endereço IP",
+    "DNS"
+  ]
+},
+{
+  "id": 531,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o endereço usado para localizar um recurso na web?",
+  "resposta_correta": "URL",
+  "alternativas_erradas": [
+    "endereço IP",
+    "DNS",
+    "servidor"
+  ]
+},
+{
+  "id": 532,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o identificador numérico ou alfanumérico de uma interface em uma rede?",
+  "resposta_correta": "endereço IP",
+  "alternativas_erradas": [
+    "DNS",
+    "servidor",
+    "cliente"
+  ]
+},
+{
+  "id": 533,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o sistema que associa nomes de domínio a endereços IP?",
+  "resposta_correta": "DNS",
+  "alternativas_erradas": [
+    "servidor",
+    "cliente",
+    "rede local"
+  ]
+},
+{
+  "id": 534,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o computador ou programa que fornece serviços a outros dispositivos?",
+  "resposta_correta": "servidor",
+  "alternativas_erradas": [
+    "cliente",
+    "rede local",
+    "firewall"
+  ]
+},
+{
+  "id": 535,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o programa ou dispositivo que solicita serviços de outro computador?",
+  "resposta_correta": "cliente",
+  "alternativas_erradas": [
+    "rede local",
+    "firewall",
+    "antivírus"
+  ]
+},
+{
+  "id": 536,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a rede de dispositivos limitada a uma área como uma casa ou escritório?",
+  "resposta_correta": "rede local",
+  "alternativas_erradas": [
+    "firewall",
+    "antivírus",
+    "malware"
+  ]
+},
+{
+  "id": 537,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o sistema que filtra tráfego de rede conforme regras de segurança?",
+  "resposta_correta": "firewall",
+  "alternativas_erradas": [
+    "antivírus",
+    "malware",
+    "phishing"
+  ]
+},
+{
+  "id": 538,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o software criado para detectar, bloquear ou remover programas maliciosos?",
+  "resposta_correta": "antivírus",
+  "alternativas_erradas": [
+    "malware",
+    "phishing",
+    "senha"
+  ]
+},
+{
+  "id": 539,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o termo geral para software criado para causar dano ou obter acesso indevido?",
+  "resposta_correta": "malware",
+  "alternativas_erradas": [
+    "phishing",
+    "senha",
+    "autenticação multifator"
+  ]
+},
+{
+  "id": 540,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a fraude que tenta obter dados induzindo alguém a confiar em uma mensagem falsa?",
+  "resposta_correta": "phishing",
+  "alternativas_erradas": [
+    "senha",
+    "autenticação multifator",
+    "criptografia"
+  ]
+},
+{
+  "id": 541,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o segredo usado para comprovar acesso a uma conta?",
+  "resposta_correta": "senha",
+  "alternativas_erradas": [
+    "autenticação multifator",
+    "criptografia",
+    "ransomware"
+  ]
+},
+{
+  "id": 542,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a verificação de identidade que combina mais de um tipo de prova?",
+  "resposta_correta": "autenticação multifator",
+  "alternativas_erradas": [
+    "criptografia",
+    "ransomware",
+    "código aberto"
+  ]
+},
+{
+  "id": 543,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a transformação de dados para que apenas destinatários autorizados possam lê-los?",
+  "resposta_correta": "criptografia",
+  "alternativas_erradas": [
+    "ransomware",
+    "código aberto",
+    "inteligência artificial"
+  ]
+},
+{
+  "id": 544,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o malware que bloqueia ou cifra arquivos para exigir pagamento?",
+  "resposta_correta": "ransomware",
+  "alternativas_erradas": [
+    "código aberto",
+    "inteligência artificial",
+    "aprendizado de máquina"
+  ]
+},
+{
+  "id": 545,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o modelo de software cujo código pode ser estudado e redistribuído conforme a licença?",
+  "resposta_correta": "código aberto",
+  "alternativas_erradas": [
+    "inteligência artificial",
+    "aprendizado de máquina",
+    "chatbot"
+  ]
+},
+{
+  "id": 546,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a área que cria sistemas capazes de realizar tarefas associadas à inteligência?",
+  "resposta_correta": "inteligência artificial",
+  "alternativas_erradas": [
+    "aprendizado de máquina",
+    "chatbot",
+    "robótica"
+  ]
+},
+{
+  "id": 547,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o método de inteligência artificial que identifica padrões a partir de dados?",
+  "resposta_correta": "aprendizado de máquina",
+  "alternativas_erradas": [
+    "chatbot",
+    "robótica",
+    "impressão 3D"
+  ]
+},
+{
+  "id": 548,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o programa que conversa com pessoas por texto ou voz?",
+  "resposta_correta": "chatbot",
+  "alternativas_erradas": [
+    "robótica",
+    "impressão 3D",
+    "realidade virtual"
+  ]
+},
+{
+  "id": 549,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a área que projeta, constrói e controla robôs?",
+  "resposta_correta": "robótica",
+  "alternativas_erradas": [
+    "impressão 3D",
+    "realidade virtual",
+    "realidade aumentada"
+  ]
+},
+{
+  "id": 550,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o processo de fabricar objetos pela adição de material em camadas?",
+  "resposta_correta": "impressão 3D",
+  "alternativas_erradas": [
+    "realidade virtual",
+    "realidade aumentada",
+    "blockchain"
+  ]
+},
+{
+  "id": 551,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o ambiente digital imersivo apresentado como um espaço tridimensional?",
+  "resposta_correta": "realidade virtual",
+  "alternativas_erradas": [
+    "realidade aumentada",
+    "blockchain",
+    "criptomoeda"
+  ]
+},
+{
+  "id": 552,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a sobreposição de elementos digitais à visão do mundo real?",
+  "resposta_correta": "realidade aumentada",
+  "alternativas_erradas": [
+    "blockchain",
+    "criptomoeda",
+    "streaming"
+  ]
+},
+{
+  "id": 553,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o registro digital distribuído de blocos encadeados com mecanismos criptográficos?",
+  "resposta_correta": "blockchain",
+  "alternativas_erradas": [
+    "criptomoeda",
+    "streaming",
+    "videoconferência"
+  ]
+},
+{
+  "id": 554,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o ativo digital que usa criptografia para registrar ou proteger transações?",
+  "resposta_correta": "criptomoeda",
+  "alternativas_erradas": [
+    "streaming",
+    "videoconferência",
+    "e-mail"
+  ]
+},
+{
+  "id": 555,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a transmissão contínua de áudio ou vídeo enquanto o conteúdo é reproduzido?",
+  "resposta_correta": "streaming",
+  "alternativas_erradas": [
+    "videoconferência",
+    "e-mail",
+    "rede social"
+  ]
+},
+{
+  "id": 556,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a conversa em tempo real com áudio e vídeo pela internet?",
+  "resposta_correta": "videoconferência",
+  "alternativas_erradas": [
+    "e-mail",
+    "rede social",
+    "carrinho de compras"
+  ]
+},
+{
+  "id": 557,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a mensagem digital enviada entre endereços eletrônicos?",
+  "resposta_correta": "e-mail",
+  "alternativas_erradas": [
+    "rede social",
+    "carrinho de compras",
+    "sistema embarcado"
+  ]
+},
+{
+  "id": 558,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o serviço online usado para criar perfis, compartilhar conteúdo e interagir?",
+  "resposta_correta": "rede social",
+  "alternativas_erradas": [
+    "carrinho de compras",
+    "sistema embarcado",
+    "reconhecimento facial"
+  ]
+},
+{
+  "id": 559,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o recurso de uma loja virtual que reúne itens antes da compra?",
+  "resposta_correta": "carrinho de compras",
+  "alternativas_erradas": [
+    "sistema embarcado",
+    "reconhecimento facial",
+    "assistente virtual"
+  ]
+},
+{
+  "id": 560,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o computador integrado a um aparelho para executar funções específicas?",
+  "resposta_correta": "sistema embarcado",
+  "alternativas_erradas": [
+    "reconhecimento facial",
+    "assistente virtual",
+    "sensor"
+  ]
+},
+{
+  "id": 561,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a tecnologia que identifica ou verifica uma pessoa por características do rosto?",
+  "resposta_correta": "reconhecimento facial",
+  "alternativas_erradas": [
+    "assistente virtual",
+    "sensor",
+    "atuador"
+  ]
+},
+{
+  "id": 562,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o software que interpreta comandos de voz ou texto e ajuda a executar tarefas?",
+  "resposta_correta": "assistente virtual",
+  "alternativas_erradas": [
+    "sensor",
+    "atuador",
+    "memória flash"
+  ]
+},
+{
+  "id": 563,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o componente que detecta uma condição física e a converte em sinal mensurável?",
+  "resposta_correta": "sensor",
+  "alternativas_erradas": [
+    "atuador",
+    "memória flash",
+    "pen drive"
+  ]
+},
+{
+  "id": 564,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o componente que transforma um sinal de controle em movimento ou outra ação física?",
+  "resposta_correta": "atuador",
+  "alternativas_erradas": [
+    "memória flash",
+    "pen drive",
+    "cartão de memória"
+  ]
+},
+{
+  "id": 565,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o tipo de armazenamento eletrônico não volátil usado em pen drives e cartões?",
+  "resposta_correta": "memória flash",
+  "alternativas_erradas": [
+    "pen drive",
+    "cartão de memória",
+    "cabo de rede"
+  ]
+},
+{
+  "id": 566,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o dispositivo portátil de armazenamento conectado comumente por USB?",
+  "resposta_correta": "pen drive",
+  "alternativas_erradas": [
+    "cartão de memória",
+    "cabo de rede",
+    "ponto de acesso"
+  ]
+},
+{
+  "id": 567,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o pequeno dispositivo removível usado para guardar dados em câmeras e celulares?",
+  "resposta_correta": "cartão de memória",
+  "alternativas_erradas": [
+    "cabo de rede",
+    "ponto de acesso",
+    "câmera digital"
+  ]
+},
+{
+  "id": 568,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o cabo usado para conectar dispositivos a uma rede Ethernet?",
+  "resposta_correta": "cabo de rede",
+  "alternativas_erradas": [
+    "ponto de acesso",
+    "câmera digital",
+    "leitor biométrico"
+  ]
+},
+{
+  "id": 569,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o equipamento que permite a dispositivos sem fio entrar em uma rede local?",
+  "resposta_correta": "ponto de acesso",
+  "alternativas_erradas": [
+    "câmera digital",
+    "leitor biométrico",
+    "navegação por abas"
+  ]
+},
+{
+  "id": 570,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o aparelho que registra imagens em formato eletrônico?",
+  "resposta_correta": "câmera digital",
+  "alternativas_erradas": [
+    "leitor biométrico",
+    "navegação por abas",
+    "tela sensível ao toque"
+  ]
+},
+{
+  "id": 571,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o dispositivo que reconhece uma característica física para verificar identidade?",
+  "resposta_correta": "leitor biométrico",
+  "alternativas_erradas": [
+    "navegação por abas",
+    "tela sensível ao toque",
+    "bateria recarregável"
+  ]
+},
+{
+  "id": 572,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o recurso do navegador que permite manter várias páginas abertas na mesma janela?",
+  "resposta_correta": "navegação por abas",
+  "alternativas_erradas": [
+    "tela sensível ao toque",
+    "bateria recarregável",
+    "sistema de arquivos"
+  ]
+},
+{
+  "id": 573,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a tela que detecta toques e pode receber comandos diretamente do usuário?",
+  "resposta_correta": "tela sensível ao toque",
+  "alternativas_erradas": [
+    "bateria recarregável",
+    "sistema de arquivos",
+    "rede sem fio"
+  ]
+},
+{
+  "id": 574,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a fonte de energia que pode ser carregada e usada repetidamente em um aparelho?",
+  "resposta_correta": "bateria recarregável",
+  "alternativas_erradas": [
+    "sistema de arquivos",
+    "rede sem fio",
+    "código binário"
+  ]
+},
+{
+  "id": 575,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o método que organiza e identifica arquivos em um dispositivo de armazenamento?",
+  "resposta_correta": "sistema de arquivos",
+  "alternativas_erradas": [
+    "rede sem fio",
+    "código binário",
+    "sistema hexadecimal"
+  ]
+},
+{
+  "id": 576,
+  "categoria": "Tecnologia",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a rede que transmite dados sem exigir cabos entre os dispositivos?",
+  "resposta_correta": "rede sem fio",
+  "alternativas_erradas": [
+    "código binário",
+    "sistema hexadecimal",
+    "recursão"
+  ]
+},
+{
+  "id": 577,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a representação digital de informação que usa somente os algarismos zero e um?",
+  "resposta_correta": "código binário",
+  "alternativas_erradas": [
+    "sistema hexadecimal",
+    "recursão",
+    "estrutura de dados"
+  ]
+},
+{
+  "id": 578,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o sistema de numeração de base dezesseis que usa algarismos de zero a nove e letras de A a F?",
+  "resposta_correta": "sistema hexadecimal",
+  "alternativas_erradas": [
+    "recursão",
+    "estrutura de dados",
+    "pilha"
+  ]
+},
+{
+  "id": 579,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a técnica em que uma função resolve um problema chamando a si mesma?",
+  "resposta_correta": "recursão",
+  "alternativas_erradas": [
+    "estrutura de dados",
+    "pilha",
+    "fila"
+  ]
+},
+{
+  "id": 580,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a forma de organizar dados para permitir operações de consulta, inserção ou remoção?",
+  "resposta_correta": "estrutura de dados",
+  "alternativas_erradas": [
+    "pilha",
+    "fila",
+    "função hash"
+  ]
+},
+{
+  "id": 581,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a estrutura de dados em que o último elemento inserido é o primeiro removido?",
+  "resposta_correta": "pilha",
+  "alternativas_erradas": [
+    "fila",
+    "função hash",
+    "complexidade algorítmica"
+  ]
+},
+{
+  "id": 582,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a estrutura de dados em que o primeiro elemento inserido é o primeiro removido?",
+  "resposta_correta": "fila",
+  "alternativas_erradas": [
+    "função hash",
+    "complexidade algorítmica",
+    "latência"
+  ]
+},
+{
+  "id": 583,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a função que mapeia uma entrada de tamanho variável em um resumo de tamanho definido?",
+  "resposta_correta": "função hash",
+  "alternativas_erradas": [
+    "complexidade algorítmica",
+    "latência",
+    "largura de banda"
+  ]
+},
+{
+  "id": 584,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a análise de como o custo de um algoritmo cresce com o tamanho da entrada?",
+  "resposta_correta": "complexidade algorítmica",
+  "alternativas_erradas": [
+    "latência",
+    "largura de banda",
+    "pacote de rede"
+  ]
+},
+{
+  "id": 585,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o atraso entre o envio de uma solicitação e a chegada de sua resposta?",
+  "resposta_correta": "latência",
+  "alternativas_erradas": [
+    "largura de banda",
+    "pacote de rede",
+    "TCP"
+  ]
+},
+{
+  "id": 586,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a capacidade máxima de transmissão de dados de uma conexão por unidade de tempo?",
+  "resposta_correta": "largura de banda",
+  "alternativas_erradas": [
+    "pacote de rede",
+    "TCP",
+    "UDP"
+  ]
+},
+{
+  "id": 587,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a unidade formatada de dados transmitida entre dispositivos em uma rede?",
+  "resposta_correta": "pacote de rede",
+  "alternativas_erradas": [
+    "TCP",
+    "UDP",
+    "SSH"
+  ]
+},
+{
+  "id": 588,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o protocolo de transporte que oferece entrega ordenada e confiável de bytes?",
+  "resposta_correta": "TCP",
+  "alternativas_erradas": [
+    "UDP",
+    "SSH",
+    "TLS"
+  ]
+},
+{
+  "id": 589,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o protocolo de transporte que envia datagramas sem garantir entrega ou ordenação?",
+  "resposta_correta": "UDP",
+  "alternativas_erradas": [
+    "SSH",
+    "TLS",
+    "REST"
+  ]
+},
+{
+  "id": 590,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o protocolo criptografado usado para acessar remotamente um sistema com segurança?",
+  "resposta_correta": "SSH",
+  "alternativas_erradas": [
+    "TLS",
+    "REST",
+    "JSON"
+  ]
+},
+{
+  "id": 591,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o protocolo criptográfico que protege comunicações de rede contra leitura ou alteração?",
+  "resposta_correta": "TLS",
+  "alternativas_erradas": [
+    "REST",
+    "JSON",
+    "XML"
+  ]
+},
+{
+  "id": 592,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o estilo de arquitetura de API que organiza interações em torno de recursos e operações HTTP?",
+  "resposta_correta": "REST",
+  "alternativas_erradas": [
+    "JSON",
+    "XML",
+    "Git"
+  ]
+},
+{
+  "id": 593,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o formato textual leve que representa dados estruturados em pares de chave e valor?",
+  "resposta_correta": "JSON",
+  "alternativas_erradas": [
+    "XML",
+    "Git",
+    "controle de versão"
+  ]
+},
+{
+  "id": 594,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a linguagem de marcação extensível usada para estruturar e transportar dados?",
+  "resposta_correta": "XML",
+  "alternativas_erradas": [
+    "Git",
+    "controle de versão",
+    "ramificação de código"
+  ]
+},
+{
+  "id": 595,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o sistema distribuído de controle de versões criado por Linus Torvalds?",
+  "resposta_correta": "Git",
+  "alternativas_erradas": [
+    "controle de versão",
+    "ramificação de código",
+    "mesclagem de código"
+  ]
+},
+{
+  "id": 596,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a prática de registrar alterações e recuperar estados anteriores de arquivos?",
+  "resposta_correta": "controle de versão",
+  "alternativas_erradas": [
+    "ramificação de código",
+    "mesclagem de código",
+    "teste unitário"
+  ]
+},
+{
+  "id": 597,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a linha independente de desenvolvimento criada em um sistema de controle de versões?",
+  "resposta_correta": "ramificação de código",
+  "alternativas_erradas": [
+    "mesclagem de código",
+    "teste unitário",
+    "integração contínua"
+  ]
+},
+{
+  "id": 598,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a operação que integra alterações feitas em linhas de desenvolvimento diferentes?",
+  "resposta_correta": "mesclagem de código",
+  "alternativas_erradas": [
+    "teste unitário",
+    "integração contínua",
+    "contêiner"
+  ]
+},
+{
+  "id": 599,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o teste que verifica isoladamente uma pequena unidade de código?",
+  "resposta_correta": "teste unitário",
+  "alternativas_erradas": [
+    "integração contínua",
+    "contêiner",
+    "máquina virtual"
+  ]
+},
+{
+  "id": 600,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a prática de integrar alterações frequentemente e executar verificações automatizadas?",
+  "resposta_correta": "integração contínua",
+  "alternativas_erradas": [
+    "contêiner",
+    "máquina virtual",
+    "hipervisor"
+  ]
+},
+{
+  "id": 601,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o ambiente isolado que empacota um aplicativo e suas dependências compartilhando o núcleo do sistema?",
+  "resposta_correta": "contêiner",
+  "alternativas_erradas": [
+    "máquina virtual",
+    "hipervisor",
+    "kernel"
+  ]
+},
+{
+  "id": 602,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o ambiente que emula um computador completo usando recursos de uma máquina física?",
+  "resposta_correta": "máquina virtual",
+  "alternativas_erradas": [
+    "hipervisor",
+    "kernel",
+    "Unix"
+  ]
+},
+{
+  "id": 603,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o software que cria e administra máquinas virtuais?",
+  "resposta_correta": "hipervisor",
+  "alternativas_erradas": [
+    "kernel",
+    "Unix",
+    "Linux"
+  ]
+},
+{
+  "id": 604,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o núcleo do sistema operacional que coordena processos e recursos do computador?",
+  "resposta_correta": "kernel",
+  "alternativas_erradas": [
+    "Unix",
+    "Linux",
+    "SQL"
+  ]
+},
+{
+  "id": 605,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a família de sistemas operacionais multiusuário que influenciou diversos sistemas modernos?",
+  "resposta_correta": "Unix",
+  "alternativas_erradas": [
+    "Linux",
+    "SQL",
+    "índice de banco de dados"
+  ]
+},
+{
+  "id": 606,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o núcleo de sistema operacional livre usado por distribuições como Ubuntu e Debian?",
+  "resposta_correta": "Linux",
+  "alternativas_erradas": [
+    "SQL",
+    "índice de banco de dados",
+    "normalização de banco"
+  ]
+},
+{
+  "id": 607,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a linguagem usada para consultar e manipular bancos de dados relacionais?",
+  "resposta_correta": "SQL",
+  "alternativas_erradas": [
+    "índice de banco de dados",
+    "normalização de banco",
+    "idempotência"
+  ]
+},
+{
+  "id": 608,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a estrutura auxiliar que acelera buscas em tabelas ao custo de armazenamento adicional?",
+  "resposta_correta": "índice de banco de dados",
+  "alternativas_erradas": [
+    "normalização de banco",
+    "idempotência",
+    "balanceador de carga"
+  ]
+},
+{
+  "id": 609,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a organização de tabelas relacionais para reduzir redundância e anomalias de atualização?",
+  "resposta_correta": "normalização de banco",
+  "alternativas_erradas": [
+    "idempotência",
+    "balanceador de carga",
+    "CDN"
+  ]
+},
+{
+  "id": 610,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a propriedade de uma operação cuja repetição produz o mesmo efeito final?",
+  "resposta_correta": "idempotência",
+  "alternativas_erradas": [
+    "balanceador de carga",
+    "CDN",
+    "computação de borda"
+  ]
+},
+{
+  "id": 611,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o componente que distribui solicitações entre vários servidores?",
+  "resposta_correta": "balanceador de carga",
+  "alternativas_erradas": [
+    "CDN",
+    "computação de borda",
+    "virtualização"
+  ]
+},
+{
+  "id": 612,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a rede distribuída que entrega conteúdo a partir de servidores próximos ao usuário?",
+  "resposta_correta": "CDN",
+  "alternativas_erradas": [
+    "computação de borda",
+    "virtualização",
+    "handshake"
+  ]
+},
+{
+  "id": 613,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o processamento realizado perto da origem dos dados em vez de centralizado em um servidor distante?",
+  "resposta_correta": "computação de borda",
+  "alternativas_erradas": [
+    "virtualização",
+    "handshake",
+    "autorização"
+  ]
+},
+{
+  "id": 614,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a abstração que permite executar ambientes lógicos sobre recursos computacionais físicos?",
+  "resposta_correta": "virtualização",
+  "alternativas_erradas": [
+    "handshake",
+    "autorização",
+    "assinatura digital"
+  ]
+},
+{
+  "id": 615,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a troca inicial de mensagens usada para negociar parâmetros de uma comunicação?",
+  "resposta_correta": "handshake",
+  "alternativas_erradas": [
+    "autorização",
+    "assinatura digital",
+    "chave pública"
+  ]
+},
+{
+  "id": 616,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a verificação das ações permitidas a uma identidade já autenticada?",
+  "resposta_correta": "autorização",
+  "alternativas_erradas": [
+    "assinatura digital",
+    "chave pública",
+    "CPU"
+  ]
+},
+{
+  "id": 617,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: o mecanismo criptográfico que comprova a origem e a integridade de uma mensagem?",
+  "resposta_correta": "assinatura digital",
+  "alternativas_erradas": [
+    "chave pública",
+    "CPU",
+    "RAM"
+  ]
+},
+{
+  "id": 618,
+  "categoria": "Tecnologia",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito de tecnologia é descrito assim: a parte compartilhável de um par criptográfico usado para verificar assinaturas ou cifrar dados?",
+  "resposta_correta": "chave pública",
+  "alternativas_erradas": [
+    "CPU",
+    "RAM",
+    "SSD"
+  ]
+},
+{
+  "id": 619,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: cozinhar rapidamente em pouca gordura e em fogo relativamente alto?",
+  "resposta_correta": "saltear",
+  "alternativas_erradas": [
+    "branquear",
+    "brasear",
+    "cozinhar no vapor"
+  ]
+},
+{
+  "id": 620,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: mergulhar brevemente um alimento em água fervente e interromper o cozimento em água fria?",
+  "resposta_correta": "branquear",
+  "alternativas_erradas": [
+    "brasear",
+    "cozinhar no vapor",
+    "assar"
+  ]
+},
+{
+  "id": 621,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: cozinhar lentamente um alimento parcialmente submerso em líquido e com a panela tampada?",
+  "resposta_correta": "brasear",
+  "alternativas_erradas": [
+    "cozinhar no vapor",
+    "assar",
+    "churrasquear"
+  ]
+},
+{
+  "id": 622,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: preparar um alimento com o vapor de água quente sem deixá-lo submerso?",
+  "resposta_correta": "cozinhar no vapor",
+  "alternativas_erradas": [
+    "assar",
+    "churrasquear",
+    "fritar por imersão"
+  ]
+},
+{
+  "id": 623,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: cozinhar um alimento com calor seco dentro de um forno?",
+  "resposta_correta": "assar",
+  "alternativas_erradas": [
+    "churrasquear",
+    "fritar por imersão",
+    "cozinhar em fogo brando"
+  ]
+},
+{
+  "id": 624,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: cozinhar um alimento sobre uma grelha com calor direto?",
+  "resposta_correta": "churrasquear",
+  "alternativas_erradas": [
+    "fritar por imersão",
+    "cozinhar em fogo brando",
+    "ferver"
+  ]
+},
+{
+  "id": 625,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: cozinhar um alimento totalmente mergulhado em óleo quente?",
+  "resposta_correta": "fritar por imersão",
+  "alternativas_erradas": [
+    "cozinhar em fogo brando",
+    "ferver",
+    "escalfar"
+  ]
+},
+{
+  "id": 626,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: manter um líquido quente com poucas bolhas e sem fervura intensa?",
+  "resposta_correta": "cozinhar em fogo brando",
+  "alternativas_erradas": [
+    "ferver",
+    "escalfar",
+    "sovar"
+  ]
+},
+{
+  "id": 627,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: aquecer um líquido até formar bolhas de vapor que sobem continuamente?",
+  "resposta_correta": "ferver",
+  "alternativas_erradas": [
+    "escalfar",
+    "sovar",
+    "fermentar"
+  ]
+},
+{
+  "id": 628,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: cozinhar delicadamente um alimento em líquido quente abaixo da fervura?",
+  "resposta_correta": "escalfar",
+  "alternativas_erradas": [
+    "sovar",
+    "fermentar",
+    "levedar"
+  ]
+},
+{
+  "id": 629,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: trabalhar uma massa com as mãos para desenvolver sua estrutura elástica?",
+  "resposta_correta": "sovar",
+  "alternativas_erradas": [
+    "fermentar",
+    "levedar",
+    "emulsionar"
+  ]
+},
+{
+  "id": 630,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: permitir que microrganismos transformem açúcares e produzam gases ou ácidos?",
+  "resposta_correta": "fermentar",
+  "alternativas_erradas": [
+    "levedar",
+    "emulsionar",
+    "caramelizar"
+  ]
+},
+{
+  "id": 631,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: fazer uma massa crescer pela produção de gás, geralmente com fermento?",
+  "resposta_correta": "levedar",
+  "alternativas_erradas": [
+    "emulsionar",
+    "caramelizar",
+    "reduzir"
+  ]
+},
+{
+  "id": 632,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: misturar de modo estável dois líquidos que normalmente não se combinam, como óleo e água?",
+  "resposta_correta": "emulsionar",
+  "alternativas_erradas": [
+    "caramelizar",
+    "reduzir",
+    "deglaçar"
+  ]
+},
+{
+  "id": 633,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: aquecer açúcares até que se decomponham e desenvolvam cor e sabor característicos?",
+  "resposta_correta": "caramelizar",
+  "alternativas_erradas": [
+    "reduzir",
+    "deglaçar",
+    "julienne"
+  ]
+},
+{
+  "id": 634,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: evaporar parte do líquido de um molho para concentrar sabor e consistência?",
+  "resposta_correta": "reduzir",
+  "alternativas_erradas": [
+    "deglaçar",
+    "julienne",
+    "chiffonade"
+  ]
+},
+{
+  "id": 635,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: soltar do fundo da panela resíduos dourados usando líquido após a cocção?",
+  "resposta_correta": "deglaçar",
+  "alternativas_erradas": [
+    "julienne",
+    "chiffonade",
+    "brunoise"
+  ]
+},
+{
+  "id": 636,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: cortar um alimento em tiras finas e compridas?",
+  "resposta_correta": "julienne",
+  "alternativas_erradas": [
+    "chiffonade",
+    "brunoise",
+    "al dente"
+  ]
+},
+{
+  "id": 637,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: cortar folhas empilhadas em tiras finas?",
+  "resposta_correta": "chiffonade",
+  "alternativas_erradas": [
+    "brunoise",
+    "al dente",
+    "mise en place"
+  ]
+},
+{
+  "id": 638,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: cortar vegetais em cubos muito pequenos e regulares?",
+  "resposta_correta": "brunoise",
+  "alternativas_erradas": [
+    "al dente",
+    "mise en place",
+    "roux"
+  ]
+},
+{
+  "id": 639,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: cozinhar uma massa até ficar firme ao ser mordida?",
+  "resposta_correta": "al dente",
+  "alternativas_erradas": [
+    "mise en place",
+    "roux",
+    "molho béchamel"
+  ]
+},
+{
+  "id": 640,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: separar e preparar ingredientes e utensílios antes de começar a cozinhar?",
+  "resposta_correta": "mise en place",
+  "alternativas_erradas": [
+    "roux",
+    "molho béchamel",
+    "vinagrete"
+  ]
+},
+{
+  "id": 641,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: mistura cozida de farinha e gordura usada para engrossar molhos?",
+  "resposta_correta": "roux",
+  "alternativas_erradas": [
+    "molho béchamel",
+    "vinagrete",
+    "ganache"
+  ]
+},
+{
+  "id": 642,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: molho branco feito tradicionalmente com leite e uma base de farinha e manteiga?",
+  "resposta_correta": "molho béchamel",
+  "alternativas_erradas": [
+    "vinagrete",
+    "ganache",
+    "merengue"
+  ]
+},
+{
+  "id": 643,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: molho frio que combina um ingrediente ácido com óleo e temperos?",
+  "resposta_correta": "vinagrete",
+  "alternativas_erradas": [
+    "ganache",
+    "merengue",
+    "creme de confeiteiro"
+  ]
+},
+{
+  "id": 644,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: mistura de chocolate e creme usada como recheio ou cobertura?",
+  "resposta_correta": "ganache",
+  "alternativas_erradas": [
+    "merengue",
+    "creme de confeiteiro",
+    "caldo"
+  ]
+},
+{
+  "id": 645,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: preparação aerada feita principalmente com claras batidas e açúcar?",
+  "resposta_correta": "merengue",
+  "alternativas_erradas": [
+    "creme de confeiteiro",
+    "caldo",
+    "marinada"
+  ]
+},
+{
+  "id": 646,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: creme espesso preparado com leite, gemas, açúcar e amido?",
+  "resposta_correta": "creme de confeiteiro",
+  "alternativas_erradas": [
+    "caldo",
+    "marinada",
+    "salmoura"
+  ]
+},
+{
+  "id": 647,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: líquido aromático obtido ao cozinhar ingredientes como ossos, vegetais ou ervas?",
+  "resposta_correta": "caldo",
+  "alternativas_erradas": [
+    "marinada",
+    "salmoura",
+    "fermento biológico"
+  ]
+},
+{
+  "id": 648,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: mistura líquida temperada na qual um alimento repousa antes de ser cozido?",
+  "resposta_correta": "marinada",
+  "alternativas_erradas": [
+    "salmoura",
+    "fermento biológico",
+    "glúten"
+  ]
+},
+{
+  "id": 649,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: solução de água e sal usada para temperar ou conservar alimentos?",
+  "resposta_correta": "salmoura",
+  "alternativas_erradas": [
+    "fermento biológico",
+    "glúten",
+    "amido"
+  ]
+},
+{
+  "id": 650,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: microrganismo usado para fermentar massas e produzir gás carbônico?",
+  "resposta_correta": "fermento biológico",
+  "alternativas_erradas": [
+    "glúten",
+    "amido",
+    "reação de Maillard"
+  ]
+},
+{
+  "id": 651,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: rede de proteínas que dá elasticidade a massas feitas com certos cereais?",
+  "resposta_correta": "glúten",
+  "alternativas_erradas": [
+    "amido",
+    "reação de Maillard",
+    "umami"
+  ]
+},
+{
+  "id": 652,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: carboidrato que ajuda a engrossar preparações quando aquecido com líquido?",
+  "resposta_correta": "amido",
+  "alternativas_erradas": [
+    "reação de Maillard",
+    "umami",
+    "açafrão-da-terra"
+  ]
+},
+{
+  "id": 653,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: conjunto de reações entre aminoácidos e açúcares que doura alimentos sob calor?",
+  "resposta_correta": "reação de Maillard",
+  "alternativas_erradas": [
+    "umami",
+    "açafrão-da-terra",
+    "açafrão verdadeiro"
+  ]
+},
+{
+  "id": 654,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: gosto básico frequentemente descrito como saboroso ou de caldo?",
+  "resposta_correta": "umami",
+  "alternativas_erradas": [
+    "açafrão-da-terra",
+    "açafrão verdadeiro",
+    "páprica"
+  ]
+},
+{
+  "id": 655,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: especiaria amarela também chamada cúrcuma?",
+  "resposta_correta": "açafrão-da-terra",
+  "alternativas_erradas": [
+    "açafrão verdadeiro",
+    "páprica",
+    "canela"
+  ]
+},
+{
+  "id": 656,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: especiaria obtida dos estigmas da flor Crocus sativus?",
+  "resposta_correta": "açafrão verdadeiro",
+  "alternativas_erradas": [
+    "páprica",
+    "canela",
+    "baunilha"
+  ]
+},
+{
+  "id": 657,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: tempero em pó feito de pimentões ou pimentas secas e moídas?",
+  "resposta_correta": "páprica",
+  "alternativas_erradas": [
+    "canela",
+    "baunilha",
+    "noz-moscada"
+  ]
+},
+{
+  "id": 658,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: especiaria aromática obtida da casca interna de árvores do gênero Cinnamomum?",
+  "resposta_correta": "canela",
+  "alternativas_erradas": [
+    "baunilha",
+    "noz-moscada",
+    "cardamomo"
+  ]
+},
+{
+  "id": 659,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: especiaria aromática obtida de vagens de orquídeas do gênero Vanilla?",
+  "resposta_correta": "baunilha",
+  "alternativas_erradas": [
+    "noz-moscada",
+    "cardamomo",
+    "cominho"
+  ]
+},
+{
+  "id": 660,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: especiaria obtida da semente de uma árvore tropical?",
+  "resposta_correta": "noz-moscada",
+  "alternativas_erradas": [
+    "cardamomo",
+    "cominho",
+    "coentro"
+  ]
+},
+{
+  "id": 661,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: especiaria aromática cujas sementes ficam dentro de pequenas cápsulas verdes ou marrons?",
+  "resposta_correta": "cardamomo",
+  "alternativas_erradas": [
+    "cominho",
+    "coentro",
+    "alecrim"
+  ]
+},
+{
+  "id": 662,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: especiaria feita das sementes secas de uma planta da família da cenoura?",
+  "resposta_correta": "cominho",
+  "alternativas_erradas": [
+    "coentro",
+    "alecrim",
+    "manjericão"
+  ]
+},
+{
+  "id": 663,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: erva aromática cujas folhas e sementes são usadas como tempero?",
+  "resposta_correta": "coentro",
+  "alternativas_erradas": [
+    "alecrim",
+    "manjericão",
+    "salsa"
+  ]
+},
+{
+  "id": 664,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: erva aromática de folhas estreitas, comum em assados e marinadas?",
+  "resposta_correta": "alecrim",
+  "alternativas_erradas": [
+    "manjericão",
+    "salsa",
+    "cebolinha"
+  ]
+},
+{
+  "id": 665,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: erva aromática muito usada em pesto e em pratos italianos?",
+  "resposta_correta": "manjericão",
+  "alternativas_erradas": [
+    "salsa",
+    "cebolinha",
+    "orégano"
+  ]
+},
+{
+  "id": 666,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: erva de folhas verdes usada para temperar e finalizar pratos?",
+  "resposta_correta": "salsa",
+  "alternativas_erradas": [
+    "cebolinha",
+    "orégano",
+    "pimenta-do-reino"
+  ]
+},
+{
+  "id": 667,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: erva de folhas finas e verdes usada picada como tempero?",
+  "resposta_correta": "cebolinha",
+  "alternativas_erradas": [
+    "orégano",
+    "pimenta-do-reino",
+    "baunilha em fava"
+  ]
+},
+{
+  "id": 668,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: erva aromática frequentemente usada em molhos e pizzas?",
+  "resposta_correta": "orégano",
+  "alternativas_erradas": [
+    "pimenta-do-reino",
+    "baunilha em fava",
+    "azeite de oliva"
+  ]
+},
+{
+  "id": 669,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: tempero obtido de frutos secos de uma trepadeira tropical?",
+  "resposta_correta": "pimenta-do-reino",
+  "alternativas_erradas": [
+    "baunilha em fava",
+    "azeite de oliva",
+    "manteiga"
+  ]
+},
+{
+  "id": 670,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: rizoma aromático usado fresco, seco ou em pó em preparações doces e salgadas?",
+  "resposta_correta": "gengibre",
+  "alternativas_erradas": [
+    "azeite de oliva",
+    "manteiga",
+    "creme de leite"
+  ]
+},
+{
+  "id": 671,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: óleo extraído do fruto da oliveira?",
+  "resposta_correta": "azeite de oliva",
+  "alternativas_erradas": [
+    "manteiga",
+    "creme de leite",
+    "iogurte"
+  ]
+},
+{
+  "id": 672,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: produto lácteo obtido principalmente da gordura do leite batida?",
+  "resposta_correta": "manteiga",
+  "alternativas_erradas": [
+    "creme de leite",
+    "iogurte",
+    "queijo"
+  ]
+},
+{
+  "id": 673,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: produto lácteo rico em gordura usado em molhos e sobremesas?",
+  "resposta_correta": "creme de leite",
+  "alternativas_erradas": [
+    "iogurte",
+    "queijo",
+    "tofu"
+  ]
+},
+{
+  "id": 674,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: alimento feito pela fermentação bacteriana do leite?",
+  "resposta_correta": "iogurte",
+  "alternativas_erradas": [
+    "queijo",
+    "tofu",
+    "tempeh"
+  ]
+},
+{
+  "id": 675,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: alimento produzido pela coagulação e maturação ou processamento do leite?",
+  "resposta_correta": "queijo",
+  "alternativas_erradas": [
+    "tofu",
+    "tempeh",
+    "missô"
+  ]
+},
+{
+  "id": 676,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: alimento de origem asiática feito pela coagulação do leite de soja?",
+  "resposta_correta": "tofu",
+  "alternativas_erradas": [
+    "tempeh",
+    "missô",
+    "shoyu"
+  ]
+},
+{
+  "id": 677,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: alimento fermentado originário da Indonésia feito principalmente de soja?",
+  "resposta_correta": "tempeh",
+  "alternativas_erradas": [
+    "missô",
+    "shoyu",
+    "tahine"
+  ]
+},
+{
+  "id": 678,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: pasta japonesa fermentada tradicionalmente com soja e koji?",
+  "resposta_correta": "missô",
+  "alternativas_erradas": [
+    "shoyu",
+    "tahine",
+    "húmus"
+  ]
+},
+{
+  "id": 679,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: molho japonês fermentado à base de soja e trigo?",
+  "resposta_correta": "shoyu",
+  "alternativas_erradas": [
+    "tahine",
+    "húmus",
+    "falafel"
+  ]
+},
+{
+  "id": 680,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: pasta feita de sementes de gergelim moídas?",
+  "resposta_correta": "tahine",
+  "alternativas_erradas": [
+    "húmus",
+    "falafel",
+    "cuscuz marroquino"
+  ]
+},
+{
+  "id": 681,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: pasta do Levante feita principalmente de grão-de-bico e tahine?",
+  "resposta_correta": "húmus",
+  "alternativas_erradas": [
+    "falafel",
+    "cuscuz marroquino",
+    "polenta"
+  ]
+},
+{
+  "id": 682,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: bolinho frito feito de grão-de-bico ou favas, popular no Oriente Médio?",
+  "resposta_correta": "falafel",
+  "alternativas_erradas": [
+    "cuscuz marroquino",
+    "polenta",
+    "risoto"
+  ]
+},
+{
+  "id": 683,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: prato de grãos de sêmola de trigo cozidos no vapor, comum no Magrebe?",
+  "resposta_correta": "cuscuz marroquino",
+  "alternativas_erradas": [
+    "polenta",
+    "risoto",
+    "paella"
+  ]
+},
+{
+  "id": 684,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: preparação cremosa ou firme feita com farinha de milho?",
+  "resposta_correta": "polenta",
+  "alternativas_erradas": [
+    "risoto",
+    "paella",
+    "sushi"
+  ]
+},
+{
+  "id": 685,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: prato italiano de arroz cozido gradualmente com caldo até ficar cremoso?",
+  "resposta_correta": "risoto",
+  "alternativas_erradas": [
+    "paella",
+    "sushi",
+    "sashimi"
+  ]
+},
+{
+  "id": 686,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: prato espanhol de arroz preparado em uma panela larga, associado à região de Valência?",
+  "resposta_correta": "paella",
+  "alternativas_erradas": [
+    "sushi",
+    "sashimi",
+    "tempurá"
+  ]
+},
+{
+  "id": 687,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: preparação japonesa cujo ingrediente central é arroz temperado com vinagre?",
+  "resposta_correta": "sushi",
+  "alternativas_erradas": [
+    "sashimi",
+    "tempurá",
+    "ramen"
+  ]
+},
+{
+  "id": 688,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: fatias de peixe ou frutos do mar crus servidas sem arroz?",
+  "resposta_correta": "sashimi",
+  "alternativas_erradas": [
+    "tempurá",
+    "ramen",
+    "pho"
+  ]
+},
+{
+  "id": 689,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: preparação japonesa de ingredientes empanados em massa leve e fritos?",
+  "resposta_correta": "tempurá",
+  "alternativas_erradas": [
+    "ramen",
+    "pho",
+    "kimchi"
+  ]
+},
+{
+  "id": 690,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: sopa japonesa servida com macarrão de trigo e caldo?",
+  "resposta_correta": "ramen",
+  "alternativas_erradas": [
+    "pho",
+    "kimchi",
+    "tacos"
+  ]
+},
+{
+  "id": 691,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: sopa vietnamita de macarrão de arroz, caldo e ervas?",
+  "resposta_correta": "pho",
+  "alternativas_erradas": [
+    "kimchi",
+    "tacos",
+    "guacamole"
+  ]
+},
+{
+  "id": 692,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: preparação coreana de vegetais fermentados e temperados?",
+  "resposta_correta": "kimchi",
+  "alternativas_erradas": [
+    "tacos",
+    "guacamole",
+    "ceviche"
+  ]
+},
+{
+  "id": 693,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: preparação mexicana em que recheios são servidos em uma tortilla dobrada?",
+  "resposta_correta": "tacos",
+  "alternativas_erradas": [
+    "guacamole",
+    "ceviche",
+    "feijoada"
+  ]
+},
+{
+  "id": 694,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: molho mexicano cujo ingrediente principal é abacate?",
+  "resposta_correta": "guacamole",
+  "alternativas_erradas": [
+    "ceviche",
+    "feijoada",
+    "moqueca"
+  ]
+},
+{
+  "id": 695,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: prato de peixe ou frutos do mar marinados em suco cítrico, popular no Peru?",
+  "resposta_correta": "ceviche",
+  "alternativas_erradas": [
+    "feijoada",
+    "moqueca",
+    "acarajé"
+  ]
+},
+{
+  "id": 696,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: ensopado brasileiro de feijão com carnes, servido tradicionalmente com acompanhamentos?",
+  "resposta_correta": "feijoada",
+  "alternativas_erradas": [
+    "moqueca",
+    "acarajé",
+    "pão de queijo"
+  ]
+},
+{
+  "id": 697,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: ensopado brasileiro de peixe ou frutos do mar cozido com temperos e líquido?",
+  "resposta_correta": "moqueca",
+  "alternativas_erradas": [
+    "acarajé",
+    "pão de queijo",
+    "brigadeiro"
+  ]
+},
+{
+  "id": 698,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: bolinho baiano de feijão-fradinho frito em azeite de dendê?",
+  "resposta_correta": "acarajé",
+  "alternativas_erradas": [
+    "pão de queijo",
+    "brigadeiro",
+    "farofa"
+  ]
+},
+{
+  "id": 699,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: quitute brasileiro assado feito com polvilho e queijo?",
+  "resposta_correta": "pão de queijo",
+  "alternativas_erradas": [
+    "brigadeiro",
+    "farofa",
+    "pesto"
+  ]
+},
+{
+  "id": 700,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: doce brasileiro preparado principalmente com leite condensado, chocolate e manteiga?",
+  "resposta_correta": "brigadeiro",
+  "alternativas_erradas": [
+    "farofa",
+    "pesto",
+    "lasanha"
+  ]
+},
+{
+  "id": 701,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: acompanhamento brasileiro feito com farinha de mandioca ou de milho tostada?",
+  "resposta_correta": "farofa",
+  "alternativas_erradas": [
+    "pesto",
+    "lasanha",
+    "nhoque"
+  ]
+},
+{
+  "id": 702,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: molho italiano tradicionalmente preparado com manjericão, alho, queijo, pinoli e azeite?",
+  "resposta_correta": "pesto",
+  "alternativas_erradas": [
+    "lasanha",
+    "nhoque",
+    "focaccia"
+  ]
+},
+{
+  "id": 703,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: prato em camadas feito com folhas de massa, recheio e molho?",
+  "resposta_correta": "lasanha",
+  "alternativas_erradas": [
+    "nhoque",
+    "focaccia",
+    "croissant"
+  ]
+},
+{
+  "id": 704,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: massa italiana feita tradicionalmente com batata e servida com molho?",
+  "resposta_correta": "nhoque",
+  "alternativas_erradas": [
+    "focaccia",
+    "croissant",
+    "confit"
+  ]
+},
+{
+  "id": 705,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: pão italiano achatado, assado com azeite e frequentemente coberto com ervas?",
+  "resposta_correta": "focaccia",
+  "alternativas_erradas": [
+    "croissant",
+    "confit",
+    "sous-vide"
+  ]
+},
+{
+  "id": 706,
+  "categoria": "Gastronomia",
+  "dificuldade": "facil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: pão francês folhado em formato de meia-lua?",
+  "resposta_correta": "croissant",
+  "alternativas_erradas": [
+    "confit",
+    "sous-vide",
+    "temperagem do chocolate"
+  ]
+},
+{
+  "id": 707,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: a técnica francesa de cozinhar lentamente um alimento submerso em gordura em baixa temperatura?",
+  "resposta_correta": "confit",
+  "alternativas_erradas": [
+    "sous-vide",
+    "temperagem do chocolate",
+    "pâte à choux"
+  ]
+},
+{
+  "id": 708,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: a técnica de cozinhar alimento selado em embalagem e mantido em banho de água controlado?",
+  "resposta_correta": "sous-vide",
+  "alternativas_erradas": [
+    "temperagem do chocolate",
+    "pâte à choux",
+    "massa folhada"
+  ]
+},
+{
+  "id": 709,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: o controle de aquecimento e resfriamento que estabiliza os cristais da manteiga de cacau?",
+  "resposta_correta": "temperagem do chocolate",
+  "alternativas_erradas": [
+    "pâte à choux",
+    "massa folhada",
+    "pâte brisée"
+  ]
+},
+{
+  "id": 710,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: a massa escaldada usada para preparar éclairs e profiteroles?",
+  "resposta_correta": "pâte à choux",
+  "alternativas_erradas": [
+    "massa folhada",
+    "pâte brisée",
+    "creme inglês"
+  ]
+},
+{
+  "id": 711,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: a massa laminada em camadas alternadas de massa e gordura que se expandem no forno?",
+  "resposta_correta": "massa folhada",
+  "alternativas_erradas": [
+    "pâte brisée",
+    "creme inglês",
+    "sabayon"
+  ]
+},
+{
+  "id": 712,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: a massa quebradiça francesa usada em tortas salgadas e doces?",
+  "resposta_correta": "pâte brisée",
+  "alternativas_erradas": [
+    "creme inglês",
+    "sabayon",
+    "molho espagnole"
+  ]
+},
+{
+  "id": 713,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: o creme fluido de gemas, açúcar e leite usado como base de sobremesas?",
+  "resposta_correta": "creme inglês",
+  "alternativas_erradas": [
+    "sabayon",
+    "molho espagnole",
+    "molho velouté"
+  ]
+},
+{
+  "id": 714,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: o creme espumoso italiano batido com gemas e vinho ou outro líquido?",
+  "resposta_correta": "sabayon",
+  "alternativas_erradas": [
+    "molho espagnole",
+    "molho velouté",
+    "molho holandês"
+  ]
+},
+{
+  "id": 715,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: um dos molhos-mãe da cozinha clássica francesa, escuro e feito com fundo e roux?",
+  "resposta_correta": "molho espagnole",
+  "alternativas_erradas": [
+    "molho velouté",
+    "molho holandês",
+    "molho beurre blanc"
+  ]
+},
+{
+  "id": 716,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: molho-mãe francês preparado com fundo claro engrossado por roux?",
+  "resposta_correta": "molho velouté",
+  "alternativas_erradas": [
+    "molho holandês",
+    "molho beurre blanc",
+    "beurre manié"
+  ]
+},
+{
+  "id": 717,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: emulsão quente de gemas e manteiga clarificada, temperada com ácido?",
+  "resposta_correta": "molho holandês",
+  "alternativas_erradas": [
+    "molho beurre blanc",
+    "beurre manié",
+    "liaison"
+  ]
+},
+{
+  "id": 718,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: emulsão francesa de manteiga montada em redução de vinho branco e ácido?",
+  "resposta_correta": "molho beurre blanc",
+  "alternativas_erradas": [
+    "beurre manié",
+    "liaison",
+    "mirepoix"
+  ]
+},
+{
+  "id": 719,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: pasta crua de manteiga e farinha incorporada para engrossar um líquido quente?",
+  "resposta_correta": "beurre manié",
+  "alternativas_erradas": [
+    "liaison",
+    "mirepoix",
+    "sofrito"
+  ]
+},
+{
+  "id": 720,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: mistura adicionada ao final para dar corpo a um molho, frequentemente com gema e creme?",
+  "resposta_correta": "liaison",
+  "alternativas_erradas": [
+    "mirepoix",
+    "sofrito",
+    "bouquet garni"
+  ]
+},
+{
+  "id": 721,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: base aromática francesa de cebola, cenoura e salsão cortados e cozidos lentamente?",
+  "resposta_correta": "mirepoix",
+  "alternativas_erradas": [
+    "sofrito",
+    "bouquet garni",
+    "fumet"
+  ]
+},
+{
+  "id": 722,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: base aromática refogada comum em cozinhas ibéricas e latino-americanas, com combinações regionais de vegetais e temperos?",
+  "resposta_correta": "sofrito",
+  "alternativas_erradas": [
+    "bouquet garni",
+    "fumet",
+    "consommé"
+  ]
+},
+{
+  "id": 723,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: ramo de ervas amarradas usado para aromatizar caldos e retirado antes de servir?",
+  "resposta_correta": "bouquet garni",
+  "alternativas_erradas": [
+    "fumet",
+    "consommé",
+    "quenelle"
+  ]
+},
+{
+  "id": 724,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: caldo concentrado e aromático preparado principalmente com espinhas de peixe?",
+  "resposta_correta": "fumet",
+  "alternativas_erradas": [
+    "consommé",
+    "quenelle",
+    "creme brûlée"
+  ]
+},
+{
+  "id": 725,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: caldo clarificado até ficar límpido, normalmente usando uma mistura de claras e ingredientes aromáticos?",
+  "resposta_correta": "consommé",
+  "alternativas_erradas": [
+    "quenelle",
+    "creme brûlée",
+    "crème pâtissière"
+  ]
+},
+{
+  "id": 726,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: porção oval moldada com duas colheres ou com utensílio próprio?",
+  "resposta_correta": "quenelle",
+  "alternativas_erradas": [
+    "creme brûlée",
+    "crème pâtissière",
+    "creme diplomata"
+  ]
+},
+{
+  "id": 727,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: sobremesa de creme assado coberta por uma fina camada de açúcar caramelizado?",
+  "resposta_correta": "creme brûlée",
+  "alternativas_erradas": [
+    "crème pâtissière",
+    "creme diplomata",
+    "creme mousseline"
+  ]
+},
+{
+  "id": 728,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: nome francês do creme de confeiteiro engrossado com amido?",
+  "resposta_correta": "crème pâtissière",
+  "alternativas_erradas": [
+    "creme diplomata",
+    "creme mousseline",
+    "glace"
+  ]
+},
+{
+  "id": 729,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: creme de confeiteiro leve ao qual se incorpora creme batido?",
+  "resposta_correta": "creme diplomata",
+  "alternativas_erradas": [
+    "creme mousseline",
+    "glace",
+    "demi-glace"
+  ]
+},
+{
+  "id": 730,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: creme de confeiteiro enriquecido e aerado com manteiga?",
+  "resposta_correta": "creme mousseline",
+  "alternativas_erradas": [
+    "glace",
+    "demi-glace",
+    "ponto de fumaça"
+  ]
+},
+{
+  "id": 731,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: fundo culinário reduzido até ficar concentrado e brilhante?",
+  "resposta_correta": "glace",
+  "alternativas_erradas": [
+    "demi-glace",
+    "ponto de fumaça",
+    "ponto de gelificação"
+  ]
+},
+{
+  "id": 732,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: molho francês concentrado feito tradicionalmente com partes iguais de espagnole e fundo escuro?",
+  "resposta_correta": "demi-glace",
+  "alternativas_erradas": [
+    "ponto de fumaça",
+    "ponto de gelificação",
+    "gelatinização do amido"
+  ]
+},
+{
+  "id": 733,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: temperatura em que uma gordura começa a produzir fumaça visível?",
+  "resposta_correta": "ponto de fumaça",
+  "alternativas_erradas": [
+    "ponto de gelificação",
+    "gelatinização do amido",
+    "retrogradação do amido"
+  ]
+},
+{
+  "id": 734,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: faixa em que uma preparação forma uma estrutura de gel ao esfriar?",
+  "resposta_correta": "ponto de gelificação",
+  "alternativas_erradas": [
+    "gelatinização do amido",
+    "retrogradação do amido",
+    "coagulação"
+  ]
+},
+{
+  "id": 735,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: processo em que grânulos de amido absorvem água e engrossam quando aquecidos?",
+  "resposta_correta": "gelatinização do amido",
+  "alternativas_erradas": [
+    "retrogradação do amido",
+    "coagulação",
+    "desnaturação"
+  ]
+},
+{
+  "id": 736,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: reorganização de moléculas de amido gelatinizado durante o resfriamento?",
+  "resposta_correta": "retrogradação do amido",
+  "alternativas_erradas": [
+    "coagulação",
+    "desnaturação",
+    "escurecimento enzimático"
+  ]
+},
+{
+  "id": 737,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: a transformação de proteínas líquidas em uma estrutura mais firme, frequentemente pelo calor ou ácido?",
+  "resposta_correta": "coagulação",
+  "alternativas_erradas": [
+    "desnaturação",
+    "escurecimento enzimático",
+    "pectina"
+  ]
+},
+{
+  "id": 738,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: a alteração da estrutura tridimensional de uma proteína por calor, ácido ou outro agente?",
+  "resposta_correta": "desnaturação",
+  "alternativas_erradas": [
+    "escurecimento enzimático",
+    "pectina",
+    "ágar-ágar"
+  ]
+},
+{
+  "id": 739,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: a mudança de cor de frutas cortadas causada por enzimas em contato com oxigênio?",
+  "resposta_correta": "escurecimento enzimático",
+  "alternativas_erradas": [
+    "pectina",
+    "ágar-ágar",
+    "lecitina"
+  ]
+},
+{
+  "id": 740,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: polissacarídeo presente em frutas e usado para formar gel em geleias?",
+  "resposta_correta": "pectina",
+  "alternativas_erradas": [
+    "ágar-ágar",
+    "lecitina",
+    "caseína"
+  ]
+},
+{
+  "id": 741,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: agente gelificante vegetal obtido de algas vermelhas?",
+  "resposta_correta": "ágar-ágar",
+  "alternativas_erradas": [
+    "lecitina",
+    "caseína",
+    "albumina"
+  ]
+},
+{
+  "id": 742,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: emulsificante encontrado em alimentos como gema de ovo e soja?",
+  "resposta_correta": "lecitina",
+  "alternativas_erradas": [
+    "caseína",
+    "albumina",
+    "capsaicina"
+  ]
+},
+{
+  "id": 743,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: a principal família de proteínas do leite de mamíferos?",
+  "resposta_correta": "caseína",
+  "alternativas_erradas": [
+    "albumina",
+    "capsaicina",
+    "saltear"
+  ]
+},
+{
+  "id": 744,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: proteína solúvel em água presente, entre outros lugares, na clara do ovo?",
+  "resposta_correta": "albumina",
+  "alternativas_erradas": [
+    "capsaicina",
+    "saltear",
+    "branquear"
+  ]
+},
+{
+  "id": 745,
+  "categoria": "Gastronomia",
+  "dificuldade": "dificil",
+  "pergunta": "Na gastronomia, que termo corresponde a esta descrição: composto que provoca a sensação de ardência característica de pimentas do gênero Capsicum?",
+  "resposta_correta": "capsaicina",
+  "alternativas_erradas": [
+    "saltear",
+    "branquear",
+    "brasear"
+  ]
+},
+{
+  "id": 746,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o deus grego associado ao céu e ao trovão, considerado soberano do Olimpo?",
+  "resposta_correta": "Zeus",
+  "alternativas_erradas": [
+    "Hera",
+    "Poseidon",
+    "Atena"
+  ]
+},
+{
+  "id": 747,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a deusa grega ligada ao casamento e esposa de Zeus?",
+  "resposta_correta": "Hera",
+  "alternativas_erradas": [
+    "Poseidon",
+    "Atena",
+    "Apolo"
+  ]
+},
+{
+  "id": 748,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o deus grego associado ao mar e aos terremotos?",
+  "resposta_correta": "Poseidon",
+  "alternativas_erradas": [
+    "Atena",
+    "Apolo",
+    "Ártemis"
+  ]
+},
+{
+  "id": 749,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a deusa grega associada à sabedoria e à estratégia?",
+  "resposta_correta": "Atena",
+  "alternativas_erradas": [
+    "Apolo",
+    "Ártemis",
+    "Ares"
+  ]
+},
+{
+  "id": 750,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o deus grego associado à música, à profecia e às artes?",
+  "resposta_correta": "Apolo",
+  "alternativas_erradas": [
+    "Ártemis",
+    "Ares",
+    "Afrodite"
+  ]
+},
+{
+  "id": 751,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a deusa grega associada à caça e à vida selvagem?",
+  "resposta_correta": "Ártemis",
+  "alternativas_erradas": [
+    "Ares",
+    "Afrodite",
+    "Hermes"
+  ]
+},
+{
+  "id": 752,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o deus grego associado à guerra?",
+  "resposta_correta": "Ares",
+  "alternativas_erradas": [
+    "Afrodite",
+    "Hermes",
+    "Deméter"
+  ]
+},
+{
+  "id": 753,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a deusa grega associada ao amor e à beleza?",
+  "resposta_correta": "Afrodite",
+  "alternativas_erradas": [
+    "Hermes",
+    "Deméter",
+    "Dioniso"
+  ]
+},
+{
+  "id": 754,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o mensageiro dos deuses gregos, associado também às viagens e ao comércio?",
+  "resposta_correta": "Hermes",
+  "alternativas_erradas": [
+    "Deméter",
+    "Dioniso",
+    "Hades"
+  ]
+},
+{
+  "id": 755,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a deusa grega associada à agricultura e às colheitas?",
+  "resposta_correta": "Deméter",
+  "alternativas_erradas": [
+    "Dioniso",
+    "Hades",
+    "Hefesto"
+  ]
+},
+{
+  "id": 756,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o deus grego associado ao vinho e ao teatro?",
+  "resposta_correta": "Dioniso",
+  "alternativas_erradas": [
+    "Hades",
+    "Hefesto",
+    "Héstia"
+  ]
+},
+{
+  "id": 757,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o deus grego que governa o mundo dos mortos?",
+  "resposta_correta": "Hades",
+  "alternativas_erradas": [
+    "Hefesto",
+    "Héstia",
+    "Perséfone"
+  ]
+},
+{
+  "id": 758,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o deus grego associado à forja e ao trabalho dos metais?",
+  "resposta_correta": "Hefesto",
+  "alternativas_erradas": [
+    "Héstia",
+    "Perséfone",
+    "Cérbero"
+  ]
+},
+{
+  "id": 759,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a deusa grega associada ao lar e à lareira?",
+  "resposta_correta": "Héstia",
+  "alternativas_erradas": [
+    "Perséfone",
+    "Cérbero",
+    "Medusa"
+  ]
+},
+{
+  "id": 760,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a deusa grega que passa parte do ano no mundo subterrâneo?",
+  "resposta_correta": "Perséfone",
+  "alternativas_erradas": [
+    "Cérbero",
+    "Medusa",
+    "Minotauro"
+  ]
+},
+{
+  "id": 761,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o cão de várias cabeças que guarda a entrada do mundo dos mortos grego?",
+  "resposta_correta": "Cérbero",
+  "alternativas_erradas": [
+    "Medusa",
+    "Minotauro",
+    "Pégaso"
+  ]
+},
+{
+  "id": 762,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a górgona cujo olhar, na versão mais conhecida do mito, transformava pessoas em pedra?",
+  "resposta_correta": "Medusa",
+  "alternativas_erradas": [
+    "Minotauro",
+    "Pégaso",
+    "Héracles"
+  ]
+},
+{
+  "id": 763,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a criatura com corpo humano e cabeça de touro mantida no labirinto de Creta?",
+  "resposta_correta": "Minotauro",
+  "alternativas_erradas": [
+    "Pégaso",
+    "Héracles",
+    "Aquiles"
+  ]
+},
+{
+  "id": 764,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o cavalo alado da mitologia grega?",
+  "resposta_correta": "Pégaso",
+  "alternativas_erradas": [
+    "Héracles",
+    "Aquiles",
+    "Odisseu"
+  ]
+},
+{
+  "id": 765,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o herói grego que realizou os famosos doze trabalhos?",
+  "resposta_correta": "Héracles",
+  "alternativas_erradas": [
+    "Aquiles",
+    "Odisseu",
+    "Cavalo de Troia"
+  ]
+},
+{
+  "id": 766,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o guerreiro grego da Ilíada conhecido, em tradições posteriores, por seu calcanhar vulnerável?",
+  "resposta_correta": "Aquiles",
+  "alternativas_erradas": [
+    "Odisseu",
+    "Cavalo de Troia",
+    "Pandora"
+  ]
+},
+{
+  "id": 767,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o herói grego cuja longa viagem de volta a Ítaca é narrada na Odisseia?",
+  "resposta_correta": "Odisseu",
+  "alternativas_erradas": [
+    "Cavalo de Troia",
+    "Pandora",
+    "Prometeu"
+  ]
+},
+{
+  "id": 768,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o estratagema em forma de enorme cavalo de madeira usado na lenda da conquista de Troia?",
+  "resposta_correta": "Cavalo de Troia",
+  "alternativas_erradas": [
+    "Pandora",
+    "Prometeu",
+    "Atlas"
+  ]
+},
+{
+  "id": 769,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a figura mítica grega que abriu um recipiente de onde saíram males para o mundo?",
+  "resposta_correta": "Pandora",
+  "alternativas_erradas": [
+    "Prometeu",
+    "Atlas",
+    "Caronte"
+  ]
+},
+{
+  "id": 770,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o titã grego que, em um mito famoso, levou o fogo aos seres humanos?",
+  "resposta_correta": "Prometeu",
+  "alternativas_erradas": [
+    "Atlas",
+    "Caronte",
+    "Estige"
+  ]
+},
+{
+  "id": 771,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o titã condenado a sustentar o céu na mitologia grega?",
+  "resposta_correta": "Atlas",
+  "alternativas_erradas": [
+    "Caronte",
+    "Estige",
+    "Pítia"
+  ]
+},
+{
+  "id": 772,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o barqueiro que, em mitos gregos, conduzia mortos através de um rio subterrâneo?",
+  "resposta_correta": "Caronte",
+  "alternativas_erradas": [
+    "Estige",
+    "Pítia",
+    "Monte Olimpo"
+  ]
+},
+{
+  "id": 773,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o rio do mundo subterrâneo grego sobre o qual os deuses faziam juramentos?",
+  "resposta_correta": "Estige",
+  "alternativas_erradas": [
+    "Pítia",
+    "Monte Olimpo",
+    "Musas"
+  ]
+},
+{
+  "id": 774,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a sacerdotisa que transmitia os oráculos de Apolo em Delfos?",
+  "resposta_correta": "Pítia",
+  "alternativas_erradas": [
+    "Monte Olimpo",
+    "Musas",
+    "Eros"
+  ]
+},
+{
+  "id": 775,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a montanha considerada morada dos principais deuses gregos?",
+  "resposta_correta": "Monte Olimpo",
+  "alternativas_erradas": [
+    "Musas",
+    "Eros",
+    "Nique"
+  ]
+},
+{
+  "id": 776,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o grupo de divindades gregas associado à inspiração das artes e do conhecimento?",
+  "resposta_correta": "Musas",
+  "alternativas_erradas": [
+    "Eros",
+    "Nique",
+    "Ícaro"
+  ]
+},
+{
+  "id": 777,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a divindade grega associada ao amor e ao desejo?",
+  "resposta_correta": "Eros",
+  "alternativas_erradas": [
+    "Nique",
+    "Ícaro",
+    "Teseu"
+  ]
+},
+{
+  "id": 778,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a deusa grega associada à vitória?",
+  "resposta_correta": "Nique",
+  "alternativas_erradas": [
+    "Ícaro",
+    "Teseu",
+    "Jasão"
+  ]
+},
+{
+  "id": 779,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o personagem que voou com asas feitas por Dédalo e se aproximou demais do Sol?",
+  "resposta_correta": "Ícaro",
+  "alternativas_erradas": [
+    "Teseu",
+    "Jasão",
+    "Orfeu"
+  ]
+},
+{
+  "id": 780,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o herói que, segundo o mito, derrotou o Minotauro no labirinto de Creta?",
+  "resposta_correta": "Teseu",
+  "alternativas_erradas": [
+    "Jasão",
+    "Orfeu",
+    "Ciclope"
+  ]
+},
+{
+  "id": 781,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o herói grego que liderou os argonautas na busca pelo velocino de ouro?",
+  "resposta_correta": "Jasão",
+  "alternativas_erradas": [
+    "Orfeu",
+    "Ciclope",
+    "Esfinge"
+  ]
+},
+{
+  "id": 782,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o músico mítico que desceu ao mundo dos mortos para tentar trazer Eurídice de volta?",
+  "resposta_correta": "Orfeu",
+  "alternativas_erradas": [
+    "Ciclope",
+    "Esfinge",
+    "Júpiter"
+  ]
+},
+{
+  "id": 783,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o gigante da mitologia grega representado com um único olho no meio da testa?",
+  "resposta_correta": "Ciclope",
+  "alternativas_erradas": [
+    "Esfinge",
+    "Júpiter",
+    "Vênus"
+  ]
+},
+{
+  "id": 784,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a criatura mítica que propunha um enigma aos viajantes de Tebas?",
+  "resposta_correta": "Esfinge",
+  "alternativas_erradas": [
+    "Júpiter",
+    "Vênus",
+    "Marte"
+  ]
+},
+{
+  "id": 785,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o fundador lendário de Roma, irmão gêmeo de Remo?",
+  "resposta_correta": "Rômulo",
+  "alternativas_erradas": [
+    "Vênus",
+    "Marte",
+    "Odin"
+  ]
+},
+{
+  "id": 786,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a festa romana celebrada em dezembro em honra a Saturno?",
+  "resposta_correta": "Saturnália",
+  "alternativas_erradas": [
+    "Marte",
+    "Odin",
+    "Thor"
+  ]
+},
+{
+  "id": 787,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o deus romano associado à agricultura e homenageado nas Saturnálias?",
+  "resposta_correta": "Saturno",
+  "alternativas_erradas": [
+    "Odin",
+    "Thor",
+    "Loki"
+  ]
+},
+{
+  "id": 788,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o deus nórdico associado à sabedoria, à poesia e à guerra?",
+  "resposta_correta": "Odin",
+  "alternativas_erradas": [
+    "Thor",
+    "Loki",
+    "Freya"
+  ]
+},
+{
+  "id": 789,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o deus nórdico do trovão que empunha o martelo Mjölnir?",
+  "resposta_correta": "Thor",
+  "alternativas_erradas": [
+    "Loki",
+    "Freya",
+    "Frigg"
+  ]
+},
+{
+  "id": 790,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a figura nórdica conhecida por sua astúcia e por mudar de forma em vários mitos?",
+  "resposta_correta": "Loki",
+  "alternativas_erradas": [
+    "Freya",
+    "Frigg",
+    "Tyr"
+  ]
+},
+{
+  "id": 791,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a deusa nórdica associada ao amor, à fertilidade e à magia seidr?",
+  "resposta_correta": "Freya",
+  "alternativas_erradas": [
+    "Frigg",
+    "Tyr",
+    "Yggdrasil"
+  ]
+},
+{
+  "id": 792,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a deusa nórdica ligada à família e esposa de Odin?",
+  "resposta_correta": "Frigg",
+  "alternativas_erradas": [
+    "Tyr",
+    "Yggdrasil",
+    "Ragnarök"
+  ]
+},
+{
+  "id": 793,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o deus nórdico associado à coragem e aos juramentos?",
+  "resposta_correta": "Tyr",
+  "alternativas_erradas": [
+    "Yggdrasil",
+    "Ragnarök",
+    "Valhala"
+  ]
+},
+{
+  "id": 794,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a árvore cósmica que conecta diferentes mundos na mitologia nórdica?",
+  "resposta_correta": "Yggdrasil",
+  "alternativas_erradas": [
+    "Ragnarök",
+    "Valhala",
+    "Mjölnir"
+  ]
+},
+{
+  "id": 795,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a série de acontecimentos que, segundo a mitologia nórdica, culmina em uma grande batalha?",
+  "resposta_correta": "Ragnarök",
+  "alternativas_erradas": [
+    "Valhala",
+    "Mjölnir",
+    "Fenrir"
+  ]
+},
+{
+  "id": 796,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o salão para onde, em certos mitos nórdicos, vão guerreiros mortos escolhidos?",
+  "resposta_correta": "Valhala",
+  "alternativas_erradas": [
+    "Mjölnir",
+    "Fenrir",
+    "Midgard"
+  ]
+},
+{
+  "id": 797,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o martelo mágico empunhado por Thor?",
+  "resposta_correta": "Mjölnir",
+  "alternativas_erradas": [
+    "Fenrir",
+    "Midgard",
+    "Asgard"
+  ]
+},
+{
+  "id": 798,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o lobo monstruoso da mitologia nórdica destinado a enfrentar Odin no Ragnarök?",
+  "resposta_correta": "Fenrir",
+  "alternativas_erradas": [
+    "Midgard",
+    "Asgard",
+    "Bifrost"
+  ]
+},
+{
+  "id": 799,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o mundo dos seres humanos na cosmologia nórdica?",
+  "resposta_correta": "Midgard",
+  "alternativas_erradas": [
+    "Asgard",
+    "Bifrost",
+    "Jörmungandr"
+  ]
+},
+{
+  "id": 800,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o mundo associado aos deuses Æsir na cosmologia nórdica?",
+  "resposta_correta": "Asgard",
+  "alternativas_erradas": [
+    "Bifrost",
+    "Jörmungandr",
+    "Rá"
+  ]
+},
+{
+  "id": 801,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a ponte de cores que liga Asgard a Midgard em mitos nórdicos?",
+  "resposta_correta": "Bifrost",
+  "alternativas_erradas": [
+    "Jörmungandr",
+    "Rá",
+    "Osíris"
+  ]
+},
+{
+  "id": 802,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a serpente gigantesca que circunda Midgard na mitologia nórdica?",
+  "resposta_correta": "Jörmungandr",
+  "alternativas_erradas": [
+    "Rá",
+    "Osíris",
+    "Ísis"
+  ]
+},
+{
+  "id": 803,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o deus egípcio associado ao Sol?",
+  "resposta_correta": "Rá",
+  "alternativas_erradas": [
+    "Osíris",
+    "Ísis",
+    "Hórus"
+  ]
+},
+{
+  "id": 804,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o deus egípcio ligado à vida após a morte e à renovação?",
+  "resposta_correta": "Osíris",
+  "alternativas_erradas": [
+    "Ísis",
+    "Hórus",
+    "Anúbis"
+  ]
+},
+{
+  "id": 805,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a deusa egípcia associada à magia e à maternidade, esposa de Osíris?",
+  "resposta_correta": "Ísis",
+  "alternativas_erradas": [
+    "Hórus",
+    "Anúbis",
+    "Toth"
+  ]
+},
+{
+  "id": 806,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o deus egípcio com cabeça de falcão, associado à realeza?",
+  "resposta_correta": "Hórus",
+  "alternativas_erradas": [
+    "Anúbis",
+    "Toth",
+    "Bastet"
+  ]
+},
+{
+  "id": 807,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o deus egípcio com cabeça de chacal associado à mumificação?",
+  "resposta_correta": "Anúbis",
+  "alternativas_erradas": [
+    "Toth",
+    "Bastet",
+    "Maat"
+  ]
+},
+{
+  "id": 808,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o deus egípcio associado à escrita e ao conhecimento?",
+  "resposta_correta": "Toth",
+  "alternativas_erradas": [
+    "Bastet",
+    "Maat",
+    "Brahma"
+  ]
+},
+{
+  "id": 809,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a deusa egípcia frequentemente representada com forma felina?",
+  "resposta_correta": "Bastet",
+  "alternativas_erradas": [
+    "Maat",
+    "Brahma",
+    "Vishnu"
+  ]
+},
+{
+  "id": 810,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o princípio egípcio de verdade, equilíbrio e ordem, também personificado como deusa?",
+  "resposta_correta": "Maat",
+  "alternativas_erradas": [
+    "Brahma",
+    "Vishnu",
+    "Shiva"
+  ]
+},
+{
+  "id": 811,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a divindade hindu associada à criação no esquema conhecido como Trimúrti?",
+  "resposta_correta": "Brahma",
+  "alternativas_erradas": [
+    "Vishnu",
+    "Shiva",
+    "Ganesha"
+  ]
+},
+{
+  "id": 812,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a divindade hindu associada à preservação no esquema conhecido como Trimúrti?",
+  "resposta_correta": "Vishnu",
+  "alternativas_erradas": [
+    "Shiva",
+    "Ganesha",
+    "Lakshmi"
+  ]
+},
+{
+  "id": 813,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a divindade hindu associada à transformação e à dissolução no esquema conhecido como Trimúrti?",
+  "resposta_correta": "Shiva",
+  "alternativas_erradas": [
+    "Ganesha",
+    "Lakshmi",
+    "Sarasvati"
+  ]
+},
+{
+  "id": 814,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a divindade hindu com cabeça de elefante, associada à remoção de obstáculos?",
+  "resposta_correta": "Ganesha",
+  "alternativas_erradas": [
+    "Lakshmi",
+    "Sarasvati",
+    "Hanuman"
+  ]
+},
+{
+  "id": 815,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a divindade hindu associada à prosperidade e à fortuna?",
+  "resposta_correta": "Lakshmi",
+  "alternativas_erradas": [
+    "Sarasvati",
+    "Hanuman",
+    "Bhagavad Gita"
+  ]
+},
+{
+  "id": 816,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a divindade hindu associada ao conhecimento, à música e às artes?",
+  "resposta_correta": "Sarasvati",
+  "alternativas_erradas": [
+    "Hanuman",
+    "Bhagavad Gita",
+    "Vedas"
+  ]
+},
+{
+  "id": 817,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a divindade hindu com forma de macaco, personagem devoto do épico Ramayana?",
+  "resposta_correta": "Hanuman",
+  "alternativas_erradas": [
+    "Bhagavad Gita",
+    "Vedas",
+    "Siddhartha Gautama"
+  ]
+},
+{
+  "id": 818,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o diálogo filosófico entre Krishna e Arjuna incluído no Mahabharata?",
+  "resposta_correta": "Bhagavad Gita",
+  "alternativas_erradas": [
+    "Vedas",
+    "Siddhartha Gautama",
+    "Tripitaka"
+  ]
+},
+{
+  "id": 819,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a coleção de textos antigos considerada sagrada em tradições hindus?",
+  "resposta_correta": "Vedas",
+  "alternativas_erradas": [
+    "Siddhartha Gautama",
+    "Tripitaka",
+    "Torá"
+  ]
+},
+{
+  "id": 820,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o mestre espiritual conhecido como Buda, associado à origem do budismo?",
+  "resposta_correta": "Siddhartha Gautama",
+  "alternativas_erradas": [
+    "Tripitaka",
+    "Torá",
+    "Tanakh"
+  ]
+},
+{
+  "id": 821,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a coleção de textos budistas também chamada de Cânone Páli?",
+  "resposta_correta": "Tripitaka",
+  "alternativas_erradas": [
+    "Torá",
+    "Tanakh",
+    "Alcorão"
+  ]
+},
+{
+  "id": 822,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o conjunto central de ensinamentos e textos sagrados do judaísmo, especialmente os cinco livros de Moisés?",
+  "resposta_correta": "Torá",
+  "alternativas_erradas": [
+    "Tanakh",
+    "Alcorão",
+    "Bíblia"
+  ]
+},
+{
+  "id": 823,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a coleção de escrituras hebraicas que forma a Bíblia judaica?",
+  "resposta_correta": "Tanakh",
+  "alternativas_erradas": [
+    "Alcorão",
+    "Bíblia",
+    "Guru Granth Sahib"
+  ]
+},
+{
+  "id": 824,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o texto sagrado do islã, considerado pelos muçulmanos revelação a Maomé?",
+  "resposta_correta": "Alcorão",
+  "alternativas_erradas": [
+    "Bíblia",
+    "Guru Granth Sahib",
+    "Ramadã"
+  ]
+},
+{
+  "id": 825,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a coleção de escrituras sagradas que inclui o Antigo e o Novo Testamento no cristianismo?",
+  "resposta_correta": "Bíblia",
+  "alternativas_erradas": [
+    "Guru Granth Sahib",
+    "Ramadã",
+    "Hajj"
+  ]
+},
+{
+  "id": 826,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o texto sagrado central do sikhismo, reverenciado como guru eterno?",
+  "resposta_correta": "Guru Granth Sahib",
+  "alternativas_erradas": [
+    "Ramadã",
+    "Hajj",
+    "Diwali"
+  ]
+},
+{
+  "id": 827,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o mês do calendário islâmico associado ao jejum diário de muitos muçulmanos?",
+  "resposta_correta": "Ramadã",
+  "alternativas_erradas": [
+    "Hajj",
+    "Diwali",
+    "Páscoa"
+  ]
+},
+{
+  "id": 828,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a peregrinação a Meca que constitui um dos cinco pilares do islã para quem pode realizá-la?",
+  "resposta_correta": "Hajj",
+  "alternativas_erradas": [
+    "Diwali",
+    "Páscoa",
+    "Hanucá"
+  ]
+},
+{
+  "id": 829,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: festival hindu das luzes celebrado por comunidades de diferentes tradições do sul da Ásia?",
+  "resposta_correta": "Diwali",
+  "alternativas_erradas": [
+    "Páscoa",
+    "Hanucá",
+    "Vesak"
+  ]
+},
+{
+  "id": 830,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a celebração cristã da ressurreição de Jesus?",
+  "resposta_correta": "Páscoa",
+  "alternativas_erradas": [
+    "Hanucá",
+    "Vesak",
+    "mesquita"
+  ]
+},
+{
+  "id": 831,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: festival judaico das luzes que dura oito noites?",
+  "resposta_correta": "Hanucá",
+  "alternativas_erradas": [
+    "Vesak",
+    "mesquita",
+    "Teogonia"
+  ]
+},
+{
+  "id": 832,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: celebração budista associada ao nascimento, despertar e falecimento de Buda em muitas tradições?",
+  "resposta_correta": "Vesak",
+  "alternativas_erradas": [
+    "mesquita",
+    "Teogonia",
+    "Ilíada"
+  ]
+},
+{
+  "id": 833,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "facil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o espaço de oração comunitária dos muçulmanos?",
+  "resposta_correta": "mesquita",
+  "alternativas_erradas": [
+    "Teogonia",
+    "Ilíada",
+    "Odisseia"
+  ]
+},
+{
+  "id": 834,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o poema de Hesíodo que descreve origens e genealogias dos deuses gregos?",
+  "resposta_correta": "Teogonia",
+  "alternativas_erradas": [
+    "Ilíada",
+    "Odisseia",
+    "Eneida"
+  ]
+},
+{
+  "id": 835,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o poema épico atribuído a Homero que narra episódios da Guerra de Troia?",
+  "resposta_correta": "Ilíada",
+  "alternativas_erradas": [
+    "Odisseia",
+    "Eneida",
+    "Titãs"
+  ]
+},
+{
+  "id": 836,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o poema épico atribuído a Homero sobre o retorno de Odisseu a Ítaca?",
+  "resposta_correta": "Odisseia",
+  "alternativas_erradas": [
+    "Eneida",
+    "Titãs",
+    "Moiras"
+  ]
+},
+{
+  "id": 837,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o poema épico de Virgílio que narra as viagens de Eneias após a queda de Troia?",
+  "resposta_correta": "Eneida",
+  "alternativas_erradas": [
+    "Titãs",
+    "Moiras",
+    "Erínias"
+  ]
+},
+{
+  "id": 838,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a geração de divindades gregas anterior aos deuses olímpicos, filhos de Urano e Gaia?",
+  "resposta_correta": "Titãs",
+  "alternativas_erradas": [
+    "Moiras",
+    "Erínias",
+    "Tártaro"
+  ]
+},
+{
+  "id": 839,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: as três divindades gregas que determinavam o destino dos mortais?",
+  "resposta_correta": "Moiras",
+  "alternativas_erradas": [
+    "Erínias",
+    "Tártaro",
+    "Campos Elísios"
+  ]
+},
+{
+  "id": 840,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: as divindades gregas que perseguiam autores de crimes graves, especialmente contra a família?",
+  "resposta_correta": "Erínias",
+  "alternativas_erradas": [
+    "Tártaro",
+    "Campos Elísios",
+    "Oráculo de Delfos"
+  ]
+},
+{
+  "id": 841,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a região mais profunda do mundo subterrâneo grego usada como prisão divina?",
+  "resposta_correta": "Tártaro",
+  "alternativas_erradas": [
+    "Campos Elísios",
+    "Oráculo de Delfos",
+    "Argonautas"
+  ]
+},
+{
+  "id": 842,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o lugar de repouso reservado, em algumas versões gregas, a heróis e virtuosos após a morte?",
+  "resposta_correta": "Campos Elísios",
+  "alternativas_erradas": [
+    "Oráculo de Delfos",
+    "Argonautas",
+    "Euristeu"
+  ]
+},
+{
+  "id": 843,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o santuário de Apolo na Grécia antiga famoso por suas consultas proféticas?",
+  "resposta_correta": "Oráculo de Delfos",
+  "alternativas_erradas": [
+    "Argonautas",
+    "Euristeu",
+    "Dédalo"
+  ]
+},
+{
+  "id": 844,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o grupo de heróis que acompanhou Jasão na busca pelo velocino de ouro?",
+  "resposta_correta": "Argonautas",
+  "alternativas_erradas": [
+    "Euristeu",
+    "Dédalo",
+    "Eneias"
+  ]
+},
+{
+  "id": 845,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o rei que encarregou Héracles de cumprir os doze trabalhos?",
+  "resposta_correta": "Euristeu",
+  "alternativas_erradas": [
+    "Dédalo",
+    "Eneias",
+    "Janus"
+  ]
+},
+{
+  "id": 846,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o inventor mítico que construiu o labirinto de Creta e asas para escapar dele?",
+  "resposta_correta": "Dédalo",
+  "alternativas_erradas": [
+    "Eneias",
+    "Janus",
+    "Vesta"
+  ]
+},
+{
+  "id": 847,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o herói troiano que, no poema de Virgílio, viaja até a Itália após a queda de Troia?",
+  "resposta_correta": "Eneias",
+  "alternativas_erradas": [
+    "Janus",
+    "Vesta",
+    "Ceres"
+  ]
+},
+{
+  "id": 848,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o deus romano representado com duas faces e associado a passagens e começos?",
+  "resposta_correta": "Janus",
+  "alternativas_erradas": [
+    "Vesta",
+    "Ceres",
+    "Quirino"
+  ]
+},
+{
+  "id": 849,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a deusa romana do lar, cujo fogo era mantido pelas vestais?",
+  "resposta_correta": "Vesta",
+  "alternativas_erradas": [
+    "Ceres",
+    "Quirino",
+    "Æsir"
+  ]
+},
+{
+  "id": 850,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a deusa romana da agricultura, equivalente à grega Deméter?",
+  "resposta_correta": "Ceres",
+  "alternativas_erradas": [
+    "Quirino",
+    "Æsir",
+    "Vanir"
+  ]
+},
+{
+  "id": 851,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: uma divindade romana antiga associada à comunidade cívica de Roma?",
+  "resposta_correta": "Quirino",
+  "alternativas_erradas": [
+    "Æsir",
+    "Vanir",
+    "Nornas"
+  ]
+},
+{
+  "id": 852,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o grupo de deuses nórdicos ao qual pertencem Odin e Thor?",
+  "resposta_correta": "Æsir",
+  "alternativas_erradas": [
+    "Vanir",
+    "Nornas",
+    "Heimdall"
+  ]
+},
+{
+  "id": 853,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o grupo de divindades nórdicas associado à fertilidade e à prosperidade, em oposição narrativa aos Æsir?",
+  "resposta_correta": "Vanir",
+  "alternativas_erradas": [
+    "Nornas",
+    "Heimdall",
+    "Baldr"
+  ]
+},
+{
+  "id": 854,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: as figuras nórdicas que determinam ou tecem o destino, associadas às raízes de Yggdrasil?",
+  "resposta_correta": "Nornas",
+  "alternativas_erradas": [
+    "Heimdall",
+    "Baldr",
+    "Jötunheim"
+  ]
+},
+{
+  "id": 855,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o deus nórdico que vigia a ponte Bifrost e anuncia o Ragnarök com seu chifre?",
+  "resposta_correta": "Heimdall",
+  "alternativas_erradas": [
+    "Baldr",
+    "Jötunheim",
+    "Ginnungagap"
+  ]
+},
+{
+  "id": 856,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o deus nórdico cuja morte é um dos acontecimentos que antecedem o Ragnarök?",
+  "resposta_correta": "Baldr",
+  "alternativas_erradas": [
+    "Jötunheim",
+    "Ginnungagap",
+    "Skald"
+  ]
+},
+{
+  "id": 857,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a região dos gigantes na cosmologia nórdica?",
+  "resposta_correta": "Jötunheim",
+  "alternativas_erradas": [
+    "Ginnungagap",
+    "Skald",
+    "Fimbulwinter"
+  ]
+},
+{
+  "id": 858,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o vazio primordial descrito em relatos nórdicos da criação do mundo?",
+  "resposta_correta": "Ginnungagap",
+  "alternativas_erradas": [
+    "Skald",
+    "Fimbulwinter",
+    "Duat"
+  ]
+},
+{
+  "id": 859,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o poeta da corte que compunha versos na Escandinávia medieval?",
+  "resposta_correta": "Skald",
+  "alternativas_erradas": [
+    "Fimbulwinter",
+    "Duat",
+    "Livro dos Mortos"
+  ]
+},
+{
+  "id": 860,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o longo inverno que, segundo a tradição nórdica, precede o Ragnarök?",
+  "resposta_correta": "Fimbulwinter",
+  "alternativas_erradas": [
+    "Duat",
+    "Livro dos Mortos",
+    "vasos canópicos"
+  ]
+},
+{
+  "id": 861,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o mundo subterrâneo percorrido pelo Sol e pelos mortos na religião egípcia antiga?",
+  "resposta_correta": "Duat",
+  "alternativas_erradas": [
+    "Livro dos Mortos",
+    "vasos canópicos",
+    "Aton"
+  ]
+},
+{
+  "id": 862,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o nome moderno de uma coleção egípcia de fórmulas funerárias colocadas em sepulturas?",
+  "resposta_correta": "Livro dos Mortos",
+  "alternativas_erradas": [
+    "vasos canópicos",
+    "Aton",
+    "Ammit"
+  ]
+},
+{
+  "id": 863,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: os recipientes usados no Egito antigo para guardar órgãos retirados durante a mumificação?",
+  "resposta_correta": "vasos canópicos",
+  "alternativas_erradas": [
+    "Aton",
+    "Ammit",
+    "Ankh"
+  ]
+},
+{
+  "id": 864,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o disco solar divinizado e promovido como foco de culto durante o reinado de Akhenaton?",
+  "resposta_correta": "Aton",
+  "alternativas_erradas": [
+    "Ammit",
+    "Ankh",
+    "Trimúrti"
+  ]
+},
+{
+  "id": 865,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a criatura egípcia que devoraria o coração considerado indigno no julgamento dos mortos?",
+  "resposta_correta": "Ammit",
+  "alternativas_erradas": [
+    "Ankh",
+    "Trimúrti",
+    "dharma"
+  ]
+},
+{
+  "id": 866,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o símbolo egípcio em forma de cruz com alça associado à vida?",
+  "resposta_correta": "Ankh",
+  "alternativas_erradas": [
+    "Trimúrti",
+    "dharma",
+    "samsara"
+  ]
+},
+{
+  "id": 867,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a representação hindu que reúne Brahma, Vishnu e Shiva em funções cósmicas distintas?",
+  "resposta_correta": "Trimúrti",
+  "alternativas_erradas": [
+    "dharma",
+    "samsara",
+    "moksha"
+  ]
+},
+{
+  "id": 868,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o princípio de dever, ordem ou ensinamento cuja interpretação varia entre tradições indianas?",
+  "resposta_correta": "dharma",
+  "alternativas_erradas": [
+    "samsara",
+    "moksha",
+    "nirvana"
+  ]
+},
+{
+  "id": 869,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o ciclo de nascimento, morte e renascimento em tradições indianas?",
+  "resposta_correta": "samsara",
+  "alternativas_erradas": [
+    "moksha",
+    "nirvana",
+    "Nobre Caminho Óctuplo"
+  ]
+},
+{
+  "id": 870,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a libertação do ciclo de renascimentos em tradições hindus e jainistas?",
+  "resposta_correta": "moksha",
+  "alternativas_erradas": [
+    "nirvana",
+    "Nobre Caminho Óctuplo",
+    "Zeus"
+  ]
+},
+{
+  "id": 871,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: a libertação do sofrimento e do ciclo de renascimentos no budismo?",
+  "resposta_correta": "nirvana",
+  "alternativas_erradas": [
+    "Nobre Caminho Óctuplo",
+    "Zeus",
+    "Hera"
+  ]
+},
+{
+  "id": 872,
+  "categoria": "Mitologia e Religiões",
+  "dificuldade": "dificil",
+  "pergunta": "Qual nome ou conceito de mitologias e religiões corresponde a esta descrição: o conjunto de oito práticas que integra a quarta Nobre Verdade budista?",
+  "resposta_correta": "Nobre Caminho Óctuplo",
+  "alternativas_erradas": [
+    "Zeus",
+    "Hera",
+    "Poseidon"
+  ]
+},
+{
+  "id": 873,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o processo pelo qual uma pessoa aprende normas, valores e práticas de sua sociedade?",
+  "resposta_correta": "socialização",
+  "alternativas_erradas": [
+    "cultura",
+    "norma social",
+    "valor social"
+  ]
+},
+{
+  "id": 874,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o conjunto aprendido de conhecimentos, costumes, crenças e práticas de um grupo?",
+  "resposta_correta": "cultura",
+  "alternativas_erradas": [
+    "norma social",
+    "valor social",
+    "instituição social"
+  ]
+},
+{
+  "id": 875,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a expectativa compartilhada sobre como as pessoas devem agir em determinada situação?",
+  "resposta_correta": "norma social",
+  "alternativas_erradas": [
+    "valor social",
+    "instituição social",
+    "papel social"
+  ]
+},
+{
+  "id": 876,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a ideia coletiva sobre o que uma sociedade considera desejável ou importante?",
+  "resposta_correta": "valor social",
+  "alternativas_erradas": [
+    "instituição social",
+    "papel social",
+    "status social"
+  ]
+},
+{
+  "id": 877,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a estrutura estável de regras e práticas que organiza áreas da vida coletiva?",
+  "resposta_correta": "instituição social",
+  "alternativas_erradas": [
+    "papel social",
+    "status social",
+    "estratificação social"
+  ]
+},
+{
+  "id": 878,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o conjunto de comportamentos esperados de alguém que ocupa determinada posição social?",
+  "resposta_correta": "papel social",
+  "alternativas_erradas": [
+    "status social",
+    "estratificação social",
+    "mobilidade social"
+  ]
+},
+{
+  "id": 879,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a posição reconhecida que uma pessoa ocupa em um grupo ou sociedade?",
+  "resposta_correta": "status social",
+  "alternativas_erradas": [
+    "estratificação social",
+    "mobilidade social",
+    "classe social"
+  ]
+},
+{
+  "id": 880,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a organização de uma sociedade em camadas com acesso desigual a recursos e prestígio?",
+  "resposta_correta": "estratificação social",
+  "alternativas_erradas": [
+    "mobilidade social",
+    "classe social",
+    "grupo primário"
+  ]
+},
+{
+  "id": 881,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a mudança de posição de uma pessoa ou grupo dentro da estrutura social?",
+  "resposta_correta": "mobilidade social",
+  "alternativas_erradas": [
+    "classe social",
+    "grupo primário",
+    "grupo secundário"
+  ]
+},
+{
+  "id": 882,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o grupo definido por posição econômica e relações semelhantes com recursos e trabalho?",
+  "resposta_correta": "classe social",
+  "alternativas_erradas": [
+    "grupo primário",
+    "grupo secundário",
+    "burocracia"
+  ]
+},
+{
+  "id": 883,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o grupo pequeno e próximo marcado por relações pessoais duradouras?",
+  "resposta_correta": "grupo primário",
+  "alternativas_erradas": [
+    "grupo secundário",
+    "burocracia",
+    "movimento social"
+  ]
+},
+{
+  "id": 884,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o grupo organizado em torno de uma tarefa ou objetivo, com relações mais impessoais?",
+  "resposta_correta": "grupo secundário",
+  "alternativas_erradas": [
+    "burocracia",
+    "movimento social",
+    "opinião pública"
+  ]
+},
+{
+  "id": 885,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a forma de organização baseada em regras, cargos e procedimentos definidos?",
+  "resposta_correta": "burocracia",
+  "alternativas_erradas": [
+    "movimento social",
+    "opinião pública",
+    "sociedade civil"
+  ]
+},
+{
+  "id": 886,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a ação coletiva organizada que busca promover ou impedir uma mudança social?",
+  "resposta_correta": "movimento social",
+  "alternativas_erradas": [
+    "opinião pública",
+    "sociedade civil",
+    "censo"
+  ]
+},
+{
+  "id": 887,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o conjunto de posições e percepções compartilhadas por parte da população sobre temas públicos?",
+  "resposta_correta": "opinião pública",
+  "alternativas_erradas": [
+    "sociedade civil",
+    "censo",
+    "migração"
+  ]
+},
+{
+  "id": 888,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o conjunto de organizações e associações sociais fora do governo e do mercado?",
+  "resposta_correta": "sociedade civil",
+  "alternativas_erradas": [
+    "censo",
+    "migração",
+    "imigração"
+  ]
+},
+{
+  "id": 889,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a contagem sistemática da população e de características de seus integrantes?",
+  "resposta_correta": "censo",
+  "alternativas_erradas": [
+    "migração",
+    "imigração",
+    "emigração"
+  ]
+},
+{
+  "id": 890,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o deslocamento de pessoas de um lugar para outro com mudança de residência?",
+  "resposta_correta": "migração",
+  "alternativas_erradas": [
+    "imigração",
+    "emigração",
+    "urbanização"
+  ]
+},
+{
+  "id": 891,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a entrada de pessoas em um país ou região para ali viver?",
+  "resposta_correta": "imigração",
+  "alternativas_erradas": [
+    "emigração",
+    "urbanização",
+    "densidade demográfica"
+  ]
+},
+{
+  "id": 892,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a saída de pessoas de um país ou região para viver em outro lugar?",
+  "resposta_correta": "emigração",
+  "alternativas_erradas": [
+    "urbanização",
+    "densidade demográfica",
+    "taxa de natalidade"
+  ]
+},
+{
+  "id": 893,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o crescimento da proporção da população que vive em áreas urbanas?",
+  "resposta_correta": "urbanização",
+  "alternativas_erradas": [
+    "densidade demográfica",
+    "taxa de natalidade",
+    "taxa de mortalidade"
+  ]
+},
+{
+  "id": 894,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a quantidade de habitantes por unidade de área?",
+  "resposta_correta": "densidade demográfica",
+  "alternativas_erradas": [
+    "taxa de natalidade",
+    "taxa de mortalidade",
+    "envelhecimento populacional"
+  ]
+},
+{
+  "id": 895,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a medida do número de nascimentos em uma população durante certo período?",
+  "resposta_correta": "taxa de natalidade",
+  "alternativas_erradas": [
+    "taxa de mortalidade",
+    "envelhecimento populacional",
+    "expectativa de vida"
+  ]
+},
+{
+  "id": 896,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a medida do número de mortes em uma população durante certo período?",
+  "resposta_correta": "taxa de mortalidade",
+  "alternativas_erradas": [
+    "envelhecimento populacional",
+    "expectativa de vida",
+    "família nuclear"
+  ]
+},
+{
+  "id": 897,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o aumento da parcela de pessoas idosas na composição de uma população?",
+  "resposta_correta": "envelhecimento populacional",
+  "alternativas_erradas": [
+    "expectativa de vida",
+    "família nuclear",
+    "globalização"
+  ]
+},
+{
+  "id": 898,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a estimativa de quantos anos, em média, uma pessoa de certa população viverá?",
+  "resposta_correta": "expectativa de vida",
+  "alternativas_erradas": [
+    "família nuclear",
+    "globalização",
+    "etnocentrismo"
+  ]
+},
+{
+  "id": 899,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o grupo familiar composto, em sua forma típica, por responsáveis e seus filhos?",
+  "resposta_correta": "família nuclear",
+  "alternativas_erradas": [
+    "globalização",
+    "etnocentrismo",
+    "relativismo cultural"
+  ]
+},
+{
+  "id": 900,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o aumento de conexões e interdependência entre sociedades e economias do mundo?",
+  "resposta_correta": "globalização",
+  "alternativas_erradas": [
+    "etnocentrismo",
+    "relativismo cultural",
+    "estereótipo"
+  ]
+},
+{
+  "id": 901,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a tendência de avaliar outras culturas usando os padrões da própria como referência?",
+  "resposta_correta": "etnocentrismo",
+  "alternativas_erradas": [
+    "relativismo cultural",
+    "estereótipo",
+    "preconceito"
+  ]
+},
+{
+  "id": 902,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a abordagem que procura compreender práticas dentro do contexto de sua cultura?",
+  "resposta_correta": "relativismo cultural",
+  "alternativas_erradas": [
+    "estereótipo",
+    "preconceito",
+    "discriminação"
+  ]
+},
+{
+  "id": 903,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a crença generalizada e simplificada atribuída a integrantes de um grupo?",
+  "resposta_correta": "estereótipo",
+  "alternativas_erradas": [
+    "preconceito",
+    "discriminação",
+    "conformidade"
+  ]
+},
+{
+  "id": 904,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o julgamento ou atitude prévia em relação a alguém por pertencer a um grupo?",
+  "resposta_correta": "preconceito",
+  "alternativas_erradas": [
+    "discriminação",
+    "conformidade",
+    "cidadania"
+  ]
+},
+{
+  "id": 905,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o tratamento desigual de pessoas com base em características ou pertencimento a grupos?",
+  "resposta_correta": "discriminação",
+  "alternativas_erradas": [
+    "conformidade",
+    "cidadania",
+    "sufrágio"
+  ]
+},
+{
+  "id": 906,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a mudança de comportamento ou opinião para se alinhar às normas de um grupo?",
+  "resposta_correta": "conformidade",
+  "alternativas_erradas": [
+    "cidadania",
+    "sufrágio",
+    "constituição"
+  ]
+},
+{
+  "id": 907,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a condição de integrante de uma comunidade política com direitos e deveres?",
+  "resposta_correta": "cidadania",
+  "alternativas_erradas": [
+    "sufrágio",
+    "constituição",
+    "separação de poderes"
+  ]
+},
+{
+  "id": 908,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o direito de participar de eleições por meio do voto?",
+  "resposta_correta": "sufrágio",
+  "alternativas_erradas": [
+    "constituição",
+    "separação de poderes",
+    "poder legislativo"
+  ]
+},
+{
+  "id": 909,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o conjunto de normas fundamentais que organiza o Estado e define direitos?",
+  "resposta_correta": "constituição",
+  "alternativas_erradas": [
+    "separação de poderes",
+    "poder legislativo",
+    "poder executivo"
+  ]
+},
+{
+  "id": 910,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o princípio que distribui funções estatais entre instituições distintas?",
+  "resposta_correta": "separação de poderes",
+  "alternativas_erradas": [
+    "poder legislativo",
+    "poder executivo",
+    "poder judiciário"
+  ]
+},
+{
+  "id": 911,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o ramo do Estado responsável principalmente por elaborar leis?",
+  "resposta_correta": "poder legislativo",
+  "alternativas_erradas": [
+    "poder executivo",
+    "poder judiciário",
+    "federalismo"
+  ]
+},
+{
+  "id": 912,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o ramo do Estado responsável por administrar políticas e executar leis?",
+  "resposta_correta": "poder executivo",
+  "alternativas_erradas": [
+    "poder judiciário",
+    "federalismo",
+    "referendo"
+  ]
+},
+{
+  "id": 913,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o ramo do Estado responsável por julgar conflitos conforme as leis?",
+  "resposta_correta": "poder judiciário",
+  "alternativas_erradas": [
+    "federalismo",
+    "referendo",
+    "democracia representativa"
+  ]
+},
+{
+  "id": 914,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a organização política que divide competências entre governo central e unidades regionais?",
+  "resposta_correta": "federalismo",
+  "alternativas_erradas": [
+    "referendo",
+    "democracia representativa",
+    "ditadura"
+  ]
+},
+{
+  "id": 915,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a votação em que eleitores decidem diretamente sobre uma questão proposta?",
+  "resposta_correta": "referendo",
+  "alternativas_erradas": [
+    "democracia representativa",
+    "ditadura",
+    "partido político"
+  ]
+},
+{
+  "id": 916,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o sistema em que cidadãos elegem representantes para tomar decisões políticas?",
+  "resposta_correta": "democracia representativa",
+  "alternativas_erradas": [
+    "ditadura",
+    "partido político",
+    "política pública"
+  ]
+},
+{
+  "id": 917,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o regime em que o poder político fica concentrado sem competição democrática efetiva?",
+  "resposta_correta": "ditadura",
+  "alternativas_erradas": [
+    "partido político",
+    "política pública",
+    "escassez"
+  ]
+},
+{
+  "id": 918,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a organização que reúne pessoas para disputar eleições e influenciar políticas públicas?",
+  "resposta_correta": "partido político",
+  "alternativas_erradas": [
+    "política pública",
+    "escassez",
+    "oferta"
+  ]
+},
+{
+  "id": 919,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o conjunto de ações e decisões do governo voltado a enfrentar um problema coletivo?",
+  "resposta_correta": "política pública",
+  "alternativas_erradas": [
+    "escassez",
+    "oferta",
+    "demanda"
+  ]
+},
+{
+  "id": 920,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a condição em que recursos disponíveis são limitados em relação às necessidades?",
+  "resposta_correta": "escassez",
+  "alternativas_erradas": [
+    "oferta",
+    "demanda",
+    "mercado"
+  ]
+},
+{
+  "id": 921,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a quantidade de um bem ou serviço que vendedores estão dispostos a oferecer em um mercado?",
+  "resposta_correta": "oferta",
+  "alternativas_erradas": [
+    "demanda",
+    "mercado",
+    "inflação"
+  ]
+},
+{
+  "id": 922,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a quantidade de um bem ou serviço que consumidores estão dispostos a comprar?",
+  "resposta_correta": "demanda",
+  "alternativas_erradas": [
+    "mercado",
+    "inflação",
+    "deflação"
+  ]
+},
+{
+  "id": 923,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o sistema de interação entre compradores e vendedores de bens ou serviços?",
+  "resposta_correta": "mercado",
+  "alternativas_erradas": [
+    "inflação",
+    "deflação",
+    "produto interno bruto"
+  ]
+},
+{
+  "id": 924,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o aumento generalizado e persistente dos preços de bens e serviços?",
+  "resposta_correta": "inflação",
+  "alternativas_erradas": [
+    "deflação",
+    "produto interno bruto",
+    "desemprego"
+  ]
+},
+{
+  "id": 925,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a queda generalizada e persistente dos preços de bens e serviços?",
+  "resposta_correta": "deflação",
+  "alternativas_erradas": [
+    "produto interno bruto",
+    "desemprego",
+    "taxa de juros"
+  ]
+},
+{
+  "id": 926,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a medida do valor de bens e serviços finais produzidos dentro de um país em certo período?",
+  "resposta_correta": "produto interno bruto",
+  "alternativas_erradas": [
+    "desemprego",
+    "taxa de juros",
+    "imposto"
+  ]
+},
+{
+  "id": 927,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a situação de quem pode e quer trabalhar, procura trabalho e não encontra?",
+  "resposta_correta": "desemprego",
+  "alternativas_erradas": [
+    "taxa de juros",
+    "imposto",
+    "orçamento público"
+  ]
+},
+{
+  "id": 928,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o custo de tomar dinheiro emprestado ou a remuneração por emprestá-lo?",
+  "resposta_correta": "taxa de juros",
+  "alternativas_erradas": [
+    "imposto",
+    "orçamento público",
+    "bem público"
+  ]
+},
+{
+  "id": 929,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o pagamento obrigatório cobrado pelo Estado para financiar atividades e serviços públicos?",
+  "resposta_correta": "imposto",
+  "alternativas_erradas": [
+    "orçamento público",
+    "bem público",
+    "monopólio"
+  ]
+},
+{
+  "id": 930,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o plano de receitas e despesas de um governo para determinado período?",
+  "resposta_correta": "orçamento público",
+  "alternativas_erradas": [
+    "bem público",
+    "monopólio",
+    "concorrência"
+  ]
+},
+{
+  "id": 931,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o bem cujo uso, em geral, não impede que outras pessoas também o utilizem e do qual é difícil excluí-las?",
+  "resposta_correta": "bem público",
+  "alternativas_erradas": [
+    "monopólio",
+    "concorrência",
+    "consumidor"
+  ]
+},
+{
+  "id": 932,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a situação de mercado em que um único vendedor controla a oferta de um produto?",
+  "resposta_correta": "monopólio",
+  "alternativas_erradas": [
+    "concorrência",
+    "consumidor",
+    "produtor"
+  ]
+},
+{
+  "id": 933,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a disputa entre vendedores por consumidores em um mercado?",
+  "resposta_correta": "concorrência",
+  "alternativas_erradas": [
+    "consumidor",
+    "produtor",
+    "capital"
+  ]
+},
+{
+  "id": 934,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a pessoa ou organização que compra bens ou serviços para uso?",
+  "resposta_correta": "consumidor",
+  "alternativas_erradas": [
+    "produtor",
+    "capital",
+    "trabalho"
+  ]
+},
+{
+  "id": 935,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a pessoa ou organização que cria bens ou presta serviços?",
+  "resposta_correta": "produtor",
+  "alternativas_erradas": [
+    "capital",
+    "trabalho",
+    "produtividade"
+  ]
+},
+{
+  "id": 936,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: os recursos produzidos que podem ser usados para criar outros bens e serviços?",
+  "resposta_correta": "capital",
+  "alternativas_erradas": [
+    "trabalho",
+    "produtividade",
+    "especialização"
+  ]
+},
+{
+  "id": 937,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a atividade humana empregada na produção de bens ou na prestação de serviços?",
+  "resposta_correta": "trabalho",
+  "alternativas_erradas": [
+    "produtividade",
+    "especialização",
+    "comércio"
+  ]
+},
+{
+  "id": 938,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a quantidade de produto gerada em relação aos recursos usados?",
+  "resposta_correta": "produtividade",
+  "alternativas_erradas": [
+    "especialização",
+    "comércio",
+    "poupança"
+  ]
+},
+{
+  "id": 939,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a concentração do trabalho de uma pessoa ou organização em tarefas específicas?",
+  "resposta_correta": "especialização",
+  "alternativas_erradas": [
+    "comércio",
+    "poupança",
+    "crédito"
+  ]
+},
+{
+  "id": 940,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a troca de bens e serviços entre pessoas, empresas ou países?",
+  "resposta_correta": "comércio",
+  "alternativas_erradas": [
+    "poupança",
+    "crédito",
+    "moeda"
+  ]
+},
+{
+  "id": 941,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a parte da renda que não é gasta no consumo imediato?",
+  "resposta_correta": "poupança",
+  "alternativas_erradas": [
+    "crédito",
+    "moeda",
+    "custo de vida"
+  ]
+},
+{
+  "id": 942,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o recurso financeiro emprestado com compromisso de pagamento futuro?",
+  "resposta_correta": "crédito",
+  "alternativas_erradas": [
+    "moeda",
+    "custo de vida",
+    "empatia"
+  ]
+},
+{
+  "id": 943,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o meio geralmente aceito para pagar e comparar o valor de bens e serviços?",
+  "resposta_correta": "moeda",
+  "alternativas_erradas": [
+    "custo de vida",
+    "empatia",
+    "memória"
+  ]
+},
+{
+  "id": 944,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o valor necessário para adquirir um conjunto de bens e serviços cotidianos?",
+  "resposta_correta": "custo de vida",
+  "alternativas_erradas": [
+    "empatia",
+    "memória",
+    "aprendizagem"
+  ]
+},
+{
+  "id": 945,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a capacidade de compreender ou considerar a perspectiva e os sentimentos de outra pessoa?",
+  "resposta_correta": "empatia",
+  "alternativas_erradas": [
+    "memória",
+    "aprendizagem",
+    "motivação"
+  ]
+},
+{
+  "id": 946,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a capacidade de codificar, armazenar e recuperar informações?",
+  "resposta_correta": "memória",
+  "alternativas_erradas": [
+    "aprendizagem",
+    "motivação",
+    "percepção"
+  ]
+},
+{
+  "id": 947,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a mudança relativamente duradoura de conhecimento ou comportamento por experiência?",
+  "resposta_correta": "aprendizagem",
+  "alternativas_erradas": [
+    "motivação",
+    "percepção",
+    "reforço"
+  ]
+},
+{
+  "id": 948,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o conjunto de processos que inicia, orienta e sustenta uma ação?",
+  "resposta_correta": "motivação",
+  "alternativas_erradas": [
+    "percepção",
+    "reforço",
+    "condicionamento clássico"
+  ]
+},
+{
+  "id": 949,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o processo de organizar e interpretar informações captadas pelos sentidos?",
+  "resposta_correta": "percepção",
+  "alternativas_erradas": [
+    "reforço",
+    "condicionamento clássico",
+    "condicionamento operante"
+  ]
+},
+{
+  "id": 950,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a consequência que aumenta a probabilidade de um comportamento voltar a ocorrer?",
+  "resposta_correta": "reforço",
+  "alternativas_erradas": [
+    "condicionamento clássico",
+    "condicionamento operante",
+    "viés de confirmação"
+  ]
+},
+{
+  "id": 951,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a aprendizagem por associação entre estímulos, estudada inicialmente por Ivan Pavlov?",
+  "resposta_correta": "condicionamento clássico",
+  "alternativas_erradas": [
+    "condicionamento operante",
+    "viés de confirmação",
+    "pensamento crítico"
+  ]
+},
+{
+  "id": 952,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a aprendizagem em que consequências alteram a probabilidade de um comportamento?",
+  "resposta_correta": "condicionamento operante",
+  "alternativas_erradas": [
+    "viés de confirmação",
+    "pensamento crítico",
+    "entrevista"
+  ]
+},
+{
+  "id": 953,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a tendência de buscar ou valorizar informações que apoiem crenças já existentes?",
+  "resposta_correta": "viés de confirmação",
+  "alternativas_erradas": [
+    "pensamento crítico",
+    "entrevista",
+    "questionário"
+  ]
+},
+{
+  "id": 954,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a análise cuidadosa de evidências e argumentos antes de formar uma conclusão?",
+  "resposta_correta": "pensamento crítico",
+  "alternativas_erradas": [
+    "entrevista",
+    "questionário",
+    "amostra"
+  ]
+},
+{
+  "id": 955,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a técnica de pesquisa que coleta informações por meio de perguntas a participantes?",
+  "resposta_correta": "entrevista",
+  "alternativas_erradas": [
+    "questionário",
+    "amostra",
+    "variável"
+  ]
+},
+{
+  "id": 956,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o instrumento de pesquisa composto por perguntas respondidas por participantes?",
+  "resposta_correta": "questionário",
+  "alternativas_erradas": [
+    "amostra",
+    "variável",
+    "correlação"
+  ]
+},
+{
+  "id": 957,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o subconjunto de uma população escolhido para participar de uma pesquisa?",
+  "resposta_correta": "amostra",
+  "alternativas_erradas": [
+    "variável",
+    "correlação",
+    "experimento"
+  ]
+},
+{
+  "id": 958,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a característica observada ou medida que pode assumir valores diferentes?",
+  "resposta_correta": "variável",
+  "alternativas_erradas": [
+    "correlação",
+    "experimento",
+    "observação participante"
+  ]
+},
+{
+  "id": 959,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a associação estatística observada entre duas variáveis?",
+  "resposta_correta": "correlação",
+  "alternativas_erradas": [
+    "experimento",
+    "observação participante",
+    "mais-valia"
+  ]
+},
+{
+  "id": 960,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o estudo em que condições são controladas ou manipuladas para investigar efeitos?",
+  "resposta_correta": "experimento",
+  "alternativas_erradas": [
+    "observação participante",
+    "mais-valia",
+    "alienação"
+  ]
+},
+{
+  "id": 961,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "facil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a técnica em que pesquisador acompanha atividades de um grupo em seu contexto?",
+  "resposta_correta": "observação participante",
+  "alternativas_erradas": [
+    "mais-valia",
+    "alienação",
+    "anomia"
+  ]
+},
+{
+  "id": 962,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o conceito marxista que descreve o valor produzido pelo trabalhador além do valor de sua força de trabalho?",
+  "resposta_correta": "mais-valia",
+  "alternativas_erradas": [
+    "alienação",
+    "anomia",
+    "consciência coletiva"
+  ]
+},
+{
+  "id": 963,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o conceito associado a Marx para descrever a separação do trabalhador do produto e do processo de seu trabalho?",
+  "resposta_correta": "alienação",
+  "alternativas_erradas": [
+    "anomia",
+    "consciência coletiva",
+    "racionalização"
+  ]
+},
+{
+  "id": 964,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o conceito de Durkheim para uma condição de enfraquecimento ou falta de regulação das normas sociais?",
+  "resposta_correta": "anomia",
+  "alternativas_erradas": [
+    "consciência coletiva",
+    "racionalização",
+    "ação social"
+  ]
+},
+{
+  "id": 965,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o conjunto de crenças e sentimentos comuns que, para Durkheim, une uma sociedade?",
+  "resposta_correta": "consciência coletiva",
+  "alternativas_erradas": [
+    "racionalização",
+    "ação social",
+    "habitus"
+  ]
+},
+{
+  "id": 966,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o processo de organização da vida social por regras, cálculo e eficiência formal, analisado por Weber?",
+  "resposta_correta": "racionalização",
+  "alternativas_erradas": [
+    "ação social",
+    "habitus",
+    "capital cultural"
+  ]
+},
+{
+  "id": 967,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o comportamento ao qual um indivíduo atribui sentido e que considera a ação de outras pessoas?",
+  "resposta_correta": "ação social",
+  "alternativas_erradas": [
+    "habitus",
+    "capital cultural",
+    "capital social"
+  ]
+},
+{
+  "id": 968,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o sistema de disposições duradouras aprendido socialmente, conceito central na obra de Pierre Bourdieu?",
+  "resposta_correta": "habitus",
+  "alternativas_erradas": [
+    "capital cultural",
+    "capital social",
+    "governamentalidade"
+  ]
+},
+{
+  "id": 969,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: os conhecimentos, competências e recursos culturais que podem influenciar oportunidades sociais?",
+  "resposta_correta": "capital cultural",
+  "alternativas_erradas": [
+    "capital social",
+    "governamentalidade",
+    "panóptico"
+  ]
+},
+{
+  "id": 970,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: os recursos e vantagens acessíveis por meio de relações e redes sociais?",
+  "resposta_correta": "capital social",
+  "alternativas_erradas": [
+    "governamentalidade",
+    "panóptico",
+    "curva de Lorenz"
+  ]
+},
+{
+  "id": 971,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o conceito associado a Foucault para analisar formas de conduzir a conduta das populações?",
+  "resposta_correta": "governamentalidade",
+  "alternativas_erradas": [
+    "panóptico",
+    "curva de Lorenz",
+    "índice de Gini"
+  ]
+},
+{
+  "id": 972,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o modelo de vigilância em que poucos observadores podem vigiar muitos sem serem vistos por eles?",
+  "resposta_correta": "panóptico",
+  "alternativas_erradas": [
+    "curva de Lorenz",
+    "índice de Gini",
+    "elasticidade-preço da demanda"
+  ]
+},
+{
+  "id": 973,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o gráfico que representa a distribuição acumulada de renda ou riqueza em uma população?",
+  "resposta_correta": "curva de Lorenz",
+  "alternativas_erradas": [
+    "índice de Gini",
+    "elasticidade-preço da demanda",
+    "utilidade marginal"
+  ]
+},
+{
+  "id": 974,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a medida de desigualdade que varia de igualdade completa a concentração máxima conforme sua escala?",
+  "resposta_correta": "índice de Gini",
+  "alternativas_erradas": [
+    "elasticidade-preço da demanda",
+    "utilidade marginal",
+    "custo de oportunidade"
+  ]
+},
+{
+  "id": 975,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a medida de quanto a quantidade demandada varia em resposta a uma mudança no preço?",
+  "resposta_correta": "elasticidade-preço da demanda",
+  "alternativas_erradas": [
+    "utilidade marginal",
+    "custo de oportunidade",
+    "externalidade"
+  ]
+},
+{
+  "id": 976,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o benefício adicional atribuído ao consumo de uma unidade extra de um bem?",
+  "resposta_correta": "utilidade marginal",
+  "alternativas_erradas": [
+    "custo de oportunidade",
+    "externalidade",
+    "tragédia dos comuns"
+  ]
+},
+{
+  "id": 977,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o valor da melhor alternativa abandonada ao se fazer uma escolha?",
+  "resposta_correta": "custo de oportunidade",
+  "alternativas_erradas": [
+    "externalidade",
+    "tragédia dos comuns",
+    "vantagem comparativa"
+  ]
+},
+{
+  "id": 978,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o efeito de uma atividade econômica sobre terceiros que não é refletido integralmente no preço?",
+  "resposta_correta": "externalidade",
+  "alternativas_erradas": [
+    "tragédia dos comuns",
+    "vantagem comparativa",
+    "política monetária"
+  ]
+},
+{
+  "id": 979,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o esgotamento de um recurso compartilhado quando indivíduos agem em interesse próprio sem coordenação?",
+  "resposta_correta": "tragédia dos comuns",
+  "alternativas_erradas": [
+    "vantagem comparativa",
+    "política monetária",
+    "política fiscal"
+  ]
+},
+{
+  "id": 980,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a capacidade de produzir algo com menor custo de oportunidade que outro agente?",
+  "resposta_correta": "vantagem comparativa",
+  "alternativas_erradas": [
+    "política monetária",
+    "política fiscal",
+    "risco moral"
+  ]
+},
+{
+  "id": 981,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: as ações do banco central para influenciar moeda, crédito e condições financeiras?",
+  "resposta_correta": "política monetária",
+  "alternativas_erradas": [
+    "política fiscal",
+    "risco moral",
+    "seleção adversa"
+  ]
+},
+{
+  "id": 982,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o uso de receitas e despesas governamentais para influenciar a economia?",
+  "resposta_correta": "política fiscal",
+  "alternativas_erradas": [
+    "risco moral",
+    "seleção adversa",
+    "teoria dos jogos"
+  ]
+},
+{
+  "id": 983,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a situação em que uma parte muda seu comportamento após estar protegida das consequências de uma ação?",
+  "resposta_correta": "risco moral",
+  "alternativas_erradas": [
+    "seleção adversa",
+    "teoria dos jogos",
+    "equilíbrio de Nash"
+  ]
+},
+{
+  "id": 984,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o problema em que informação desigual antes de um acordo atrai participantes ou riscos indesejados?",
+  "resposta_correta": "seleção adversa",
+  "alternativas_erradas": [
+    "teoria dos jogos",
+    "equilíbrio de Nash",
+    "dilema do prisioneiro"
+  ]
+},
+{
+  "id": 985,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o estudo formal de decisões estratégicas entre agentes cujos resultados dependem das escolhas uns dos outros?",
+  "resposta_correta": "teoria dos jogos",
+  "alternativas_erradas": [
+    "equilíbrio de Nash",
+    "dilema do prisioneiro",
+    "dilema agente-principal"
+  ]
+},
+{
+  "id": 986,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a situação em que nenhum participante melhora seu resultado ao mudar sozinho de estratégia?",
+  "resposta_correta": "equilíbrio de Nash",
+  "alternativas_erradas": [
+    "dilema do prisioneiro",
+    "dilema agente-principal",
+    "falácia ecológica"
+  ]
+},
+{
+  "id": 987,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o jogo em que escolhas individualmente racionais podem levar a um resultado coletivo pior?",
+  "resposta_correta": "dilema do prisioneiro",
+  "alternativas_erradas": [
+    "dilema agente-principal",
+    "falácia ecológica",
+    "viés de desejabilidade social"
+  ]
+},
+{
+  "id": 988,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o problema que surge quando alguém delega uma tarefa a um agente com interesses ou informações diferentes?",
+  "resposta_correta": "dilema agente-principal",
+  "alternativas_erradas": [
+    "falácia ecológica",
+    "viés de desejabilidade social",
+    "variável de confusão"
+  ]
+},
+{
+  "id": 989,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o erro de atribuir a indivíduos uma relação observada em dados agregados de grupos?",
+  "resposta_correta": "falácia ecológica",
+  "alternativas_erradas": [
+    "viés de desejabilidade social",
+    "variável de confusão",
+    "estudo longitudinal"
+  ]
+},
+{
+  "id": 990,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a distorção de respostas quando participantes dizem o que acreditam ser socialmente aceitável?",
+  "resposta_correta": "viés de desejabilidade social",
+  "alternativas_erradas": [
+    "variável de confusão",
+    "estudo longitudinal",
+    "estudo transversal"
+  ]
+},
+{
+  "id": 991,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o fator associado à exposição e ao resultado que pode distorcer uma relação observada?",
+  "resposta_correta": "variável de confusão",
+  "alternativas_erradas": [
+    "estudo longitudinal",
+    "estudo transversal",
+    "etnografia"
+  ]
+},
+{
+  "id": 992,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a pesquisa que acompanha as mesmas unidades ou população ao longo do tempo?",
+  "resposta_correta": "estudo longitudinal",
+  "alternativas_erradas": [
+    "estudo transversal",
+    "etnografia",
+    "operacionalização"
+  ]
+},
+{
+  "id": 993,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a pesquisa que observa uma população ou amostra em um único período ou momento?",
+  "resposta_correta": "estudo transversal",
+  "alternativas_erradas": [
+    "etnografia",
+    "operacionalização",
+    "amostragem aleatória"
+  ]
+},
+{
+  "id": 994,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a pesquisa aprofundada de práticas e significados de um grupo em seu contexto social?",
+  "resposta_correta": "etnografia",
+  "alternativas_erradas": [
+    "operacionalização",
+    "amostragem aleatória",
+    "representatividade"
+  ]
+},
+{
+  "id": 995,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a definição de como um conceito abstrato será medido ou observado em uma pesquisa?",
+  "resposta_correta": "operacionalização",
+  "alternativas_erradas": [
+    "amostragem aleatória",
+    "representatividade",
+    "viés de seleção"
+  ]
+},
+{
+  "id": 996,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o método em que cada unidade elegível tem uma probabilidade definida de ser selecionada?",
+  "resposta_correta": "amostragem aleatória",
+  "alternativas_erradas": [
+    "representatividade",
+    "viés de seleção",
+    "agenda-setting"
+  ]
+},
+{
+  "id": 997,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a característica de uma amostra que reflete aspectos relevantes da população estudada?",
+  "resposta_correta": "representatividade",
+  "alternativas_erradas": [
+    "viés de seleção",
+    "agenda-setting",
+    "representação proporcional"
+  ]
+},
+{
+  "id": 998,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a distorção que ocorre quando a forma de escolher participantes altera sistematicamente a amostra?",
+  "resposta_correta": "viés de seleção",
+  "alternativas_erradas": [
+    "agenda-setting",
+    "representação proporcional",
+    "socialização"
+  ]
+},
+{
+  "id": 999,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: a teoria sobre como a mídia influencia quais temas recebem atenção pública, não necessariamente a opinião sobre eles?",
+  "resposta_correta": "agenda-setting",
+  "alternativas_erradas": [
+    "representação proporcional",
+    "socialização",
+    "cultura"
+  ]
+},
+{
+  "id": 1000,
+  "categoria": "Ciências Sociais",
+  "dificuldade": "dificil",
+  "pergunta": "Qual conceito das ciências sociais corresponde a esta descrição: o sistema eleitoral que distribui assentos aproximadamente conforme a parcela de votos recebida?",
+  "resposta_correta": "representação proporcional",
+  "alternativas_erradas": [
+    "socialização",
+    "cultura",
+    "norma social"
+  ]
+}
 ]
