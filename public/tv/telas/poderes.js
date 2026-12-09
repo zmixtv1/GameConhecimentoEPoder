@@ -7,9 +7,9 @@
 // visivelmente pior que quem levou um.
 window.TelaPoderes = (() => {
   const PODERES = {
-    congelamento: { icone: "🧊", nome: "Congelamento", cor: "#00d2d3", classe: "status-congelamento" },
-    mordicadores: { icone: "😬", nome: "Mordicadores", cor: "#ff6b81", classe: "status-mordicadores" },
-    nevoa: { icone: "🌫️", nome: "Névoa", cor: "#64748b", classe: "status-nevoa" },
+    congelamento: { icone: "🧊", nome: "Congelamento", cor: "#0ea5e9", classe: "status-congelamento" },
+    mordicadores: { icone: "😬", nome: "Mordicadores", cor: "#f97316", classe: "status-mordicadores" },
+    nevoa: { icone: "🌫️", nome: "Névoa", cor: "#8b5cf6", classe: "status-nevoa" },
     escudo: { icone: "🛡️", nome: "Escudo", cor: "#3498db", classe: "status-escudo" },
     aposta: { icone: "🎲", nome: "Aposta", cor: "#9b59b6", classe: "status-aposta" },
     festa: { icone: "🎉", nome: "Festa de Pontos", cor: "#ff9f43", classe: "status-festa" },
@@ -155,6 +155,33 @@ window.TelaPoderes = (() => {
     if (m.tipo !== "nevoa") sobreporEmoji(alvo, poder.icone);
   }
 
+  // Pirâmide, zona vermelha: o mesmo poder sai para todos os adversários juntos
+  async function momentoColetivo(m, ctx) {
+    const { tela, banner, pods, nomes, d } = ctx;
+    const poder = PODERES[m.tipo];
+    const de = pods.get(m.deId);
+    const alvos = (m.alvos || []).map((id) => pods.get(id)).filter(Boolean);
+    if (!de || !alvos.length) return;
+
+    preencherBanner(banner, poder, [`${nomes.get(m.deId)} usou `, { poder }, ` em TODOS!`]);
+    banner.classList.add("coletivo");
+    pular(de, poder);
+    de.classList.add("atacando-todos");
+    await esperar(d * 0.12);
+
+    const tiros = alvos.map((alvo) => atirar(tela, de, alvo, poder, d * 0.32));
+    await Promise.all(tiros.map((t) => t.fim));
+    tiros.forEach((t) => t.p.remove());
+    if (ctx.cancelado()) return;
+    for (const alvo of alvos) {
+      alvo.classList.add("impacto");
+      setTimeout(() => alvo.classList.remove("impacto"), 320);
+      alvo.classList.add(poder.classe);
+      if (m.tipo !== "nevoa") sobreporEmoji(alvo, poder.icone);
+    }
+    setTimeout(() => de.classList.remove("atacando-todos"), d * 0.4);
+  }
+
   async function momentoAposta(m, ctx) {
     const { banner, pods, nomes } = ctx;
     const poder = PODERES.aposta;
@@ -228,7 +255,9 @@ window.TelaPoderes = (() => {
     for (const m of payload.sequencia) {
       if (ctx.cancelado()) return;
       const inicio = Date.now();
-      if (m.tipo === "aposta") await momentoAposta(m, ctx);
+      banner.classList.remove("coletivo");
+      if (m.coletivo) await momentoColetivo(m, ctx);
+      else if (m.tipo === "aposta") await momentoAposta(m, ctx);
       else if (m.tipo === "festa") await momentoFesta(m, ctx);
       else if (m.tipo === "escudo") await momentoEscudo(m, ctx);
       else await momentoAtaque(m, ctx);

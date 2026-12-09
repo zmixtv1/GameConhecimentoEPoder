@@ -38,6 +38,15 @@ const CONFIG_TESTE = {
   // baixo de propósito, pra testar sem precisar simular dezenas de acertos
   piramideAndares: 4,
   piramideMaxPulos: 2,
+  piramideAndaresColetivos: 0, // ataque em todos tem teste próprio
+  piramideTempoAlvoMs: 300,
+  piramideTempoLeituraMs: 80,
+  piramideTempoRespostaMs: 300,
+  piramideTravaErroMs: 60,
+  piramideSubidaAberturaMs: 10,
+  piramideSubidaPorJogadorMs: 5,
+  piramideSubidaPorAndarMs: 5,
+  piramideSubidaFechamentoMs: 10,
 };
 
 function subirServidorDeTeste(opcoes = {}) {
@@ -276,17 +285,48 @@ async function avancarAteSorting(porta, sala, nomes) {
 }
 
 // Continua de onde avancarAteSorting parou: completa a Classificação, passa
-// pela largada e para assim que a corrida da Pirâmide começa, já com a
-// primeira pergunta de cada um.
+// pela largada e para assim que a Pirâmide começa - a 1ª rodada abre com a
+// escolha de alvo, que fica para quem chamou.
 async function avancarAtePiramide(porta, sala, nomes) {
   const { jogadores } = await avancarAteSorting(porta, sala, nomes);
   completarSorting(jogadores, sala);
   await Promise.all(jogadores.map((j) => j.cliente.esperar("resultadoSorting")));
   await confirmar(jogadores);
   const largadas = await Promise.all(jogadores.map((j) => j.cliente.esperar("largadaPiramide")));
-  await Promise.all(jogadores.map((j) => j.cliente.esperar("iniciarPiramide")));
-  const perguntas = await Promise.all(jogadores.map((j) => j.cliente.esperar("novaPerguntaPiramide")));
-  return { jogadores, perguntas, largadas };
+  const inicios = await Promise.all(jogadores.map((j) => j.cliente.esperar("iniciarPiramide")));
+  return { jogadores, largadas, inicios };
+}
+
+// Uma rodada da Pirâmide até a janela de resposta abrir: ninguém ataca
+// (todos mandam alvo null) e a pergunta chega. Devolve as perguntas recebidas.
+async function chegarNaRespostaPiramide(jogadores) {
+  await Promise.all(jogadores.map((j) => j.cliente.esperar("escolhaAlvo")));
+  for (const j of jogadores) j.cliente.enviar({ type: "escolherAlvoPoder", alvoId: null });
+  const perguntas = await Promise.all(jogadores.map((j) => j.cliente.esperar("perguntaPiramide")));
+  await Promise.all(jogadores.map((j) => j.cliente.esperar("iniciarRespostaPiramide")));
+  return perguntas;
+}
+
+// Os jogadores de `ordem` acertam, um depois do outro (cada um espera o
+// próprio acerto, pra ordem ser garantida). Quem não está na lista não
+// responde. Devolve o resultado da rodada visto por cada um de `jogadores`.
+async function acertarNaOrdem(jogadores, sala, ordem) {
+  const certa = sala.piramideAtual.pergunta.indiceCorreto;
+  for (const j of ordem) {
+    j.cliente.enviar({ type: "responderPiramide", alternativaIndex: certa });
+    await j.cliente.esperar("acertoPiramide");
+  }
+  return Promise.all(jogadores.map((j) => j.cliente.esperar("resultadoRodadaPiramide", 3000)));
+}
+
+// Joga rodadas em que só `vencedor` acerta, até ele chegar ao topo.
+async function jogarPiramideAteVencer(jogadores, sala, vencedor) {
+  for (let rodada = 0; rodada < 20; rodada++) {
+    await chegarNaRespostaPiramide(jogadores);
+    const [resultado] = await acertarNaOrdem(jogadores, sala, [vencedor]);
+    if (resultado.vencedorId) return resultado;
+  }
+  throw new Error("ninguém chegou ao topo em 20 rodadas");
 }
 
 module.exports = {
@@ -308,5 +348,8 @@ module.exports = {
   completarSorting,
   avancarAteSorting,
   avancarAtePiramide,
+  chegarNaRespostaPiramide,
+  acertarNaOrdem,
+  jogarPiramideAteVencer,
   CONFIG_TESTE,
 };

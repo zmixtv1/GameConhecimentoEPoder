@@ -94,7 +94,9 @@ window.TelaLargada = (() => {
     document.getElementById("lg-regra-1-texto").textContent = `Do chão (0) até o andar ${payload.maxPulos}, pelos pontos`;
     document.getElementById("lg-regra-3-texto").textContent = `O andar ${payload.totalAndares} é a vitória`;
 
-    piramide = Piramide3D.criar({ raiz: tela, area, totalAndares: payload.totalAndares });
+    piramide = Piramide3D.criar({
+      raiz: tela, area, totalAndares: payload.totalAndares, andaresVermelhos: payload.andaresColetivos || 0,
+    });
     piramide.desenhar();
 
     const faixas = Piramide3D.distribuirFaixas(
@@ -156,7 +158,7 @@ window.TelaLargada = (() => {
 
       const larg = linha.querySelector(".lg-largada");
       larg.querySelector("b").textContent = j.largada === 0 ? "Chão" : `Andar ${j.largada}`;
-      larg.querySelector("small").textContent = j.faltam === 1 ? "falta 1 acerto" : `faltam ${j.faltam} acertos`;
+      larg.querySelector("small").textContent = j.faltam === 1 ? "falta 1 andar" : `faltam ${j.faltam} andares`;
       larg.classList.add("pronta");
 
       await esperar(T.pausa);
@@ -174,7 +176,7 @@ window.TelaLargada = (() => {
     if (meu !== token) return;
     regras[2].classList.add("ativa");
     subtitulo.classList.add("final");
-    subtitulo.textContent = "Valendo! Cada acerto = +1 andar 🚀";
+    subtitulo.textContent = "Valendo! Quem acerta primeiro sobe até 4 andares 🚀";
   }
 
   function redimensionar() {

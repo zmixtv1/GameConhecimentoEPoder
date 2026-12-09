@@ -4,6 +4,7 @@ const { PADROES } = require("../sala");
 const {
   subirServidorDeTeste, criarCliente, entrarNaSala, pularEscolhaDePoder,
   escolherPorta, responderPergunta, confirmar, completarLinking, completarSorting,
+  chegarNaRespostaPiramide, acertarNaOrdem,
 } = require("./ajuda");
 
 test("TV: recebe o código da sala e a lista de jogadores ao se identificar", async (t) => {
@@ -271,7 +272,7 @@ test("desconexão do último jogador pendente libera o avanço sozinha", async (
 });
 
 // A partida com a estrutura de verdade - 5 temas ficando mais difíceis, uma
-// Ligação ou Classificação depois de cada um, e a Pirâmide de 8 andares -
+// Ligação ou Classificação depois de cada um, e a Pirâmide de 16 andares -
 // só com os tempos encurtados. A Ana acerta tudo e o Bruno erra tudo.
 test("partida completa com a estrutura real: 5 temas, 5 desafios, largada, corrida e pódio", async (t) => {
   const { porta, sala, fechar } = await subirServidorDeTeste({
@@ -333,16 +334,18 @@ test("partida completa com a estrutura real: 5 temas, 5 desafios, largada, corri
   assert.equal(largada.jogadores.find((j) => j.nome === "Ana").largada, PADROES.piramideMaxPulos);
   assert.equal(largada.jogadores.find((j) => j.nome === "Bruno").largada, 0);
 
-  // a corrida: só a Ana responde, acertando até o topo
-  await Promise.all(jogadores.map((j) => j.cliente.esperar("iniciarPiramide", 5000)));
-  await Promise.all(jogadores.map((j) => j.cliente.esperar("novaPerguntaPiramide")));
-  const passos = PADROES.piramideAndares - sala.piramideAtual.progresso.get(ana.jogadorId).posicao;
-  assert.equal(passos, PADROES.piramideAndares - PADROES.piramideMaxPulos, "o líder precisa de 4 acertos");
-  for (let i = 0; i < passos; i++) {
-    const p = sala.piramideAtual.progresso.get(ana.jogadorId);
-    ana.cliente.enviar({ type: "responderPiramide", alternativaIndex: p.perguntaAtual.indiceCorreto });
-    if (i < passos - 1) await ana.cliente.esperar("novaPerguntaPiramide");
-  }
+  // a corrida: a cada rodada só a Ana acerta (1ª, então sobe 4) até o topo
+  const inicio = await ana.cliente.esperar("iniciarPiramide", 5000);
+  assert.equal(inicio.totalAndares, 16);
+  const rodadas = [];
+  let resultado;
+  do {
+    await chegarNaRespostaPiramide(jogadores);
+    [resultado] = await acertarNaOrdem(jogadores, sala, [ana]);
+    rodadas.push(resultado.subidas[0].saltos);
+  } while (!resultado.vencedorId);
+  // largou no 5, precisa de 11 andares: 4 + 4 + 3 (o último para no topo)
+  assert.deepEqual(rodadas, [4, 4, 3]);
 
   const vitoria = await bruno.cliente.esperar("vencedorPiramide", 3000);
   assert.equal(vitoria.vencedorNome, "Ana");

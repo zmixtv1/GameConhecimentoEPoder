@@ -10,7 +10,8 @@ window.Piramide3D = (() => {
   const AVANCO_BORDA = 0.25; // quanto o bicho fica para fora do degrau, em blocos
   const ALTURA_PULO = 1.1; // fração da altura do andar no arco do pulo
   const ALTURA_ROTULOS = 1.5;
-  const ESPACO_ROTULOS = 70;
+  const ESPACO_ROTULOS = 120;
+  const ESPACO_ICONES = 110; // a escada de ícones de poder, à direita
 
   function el(tag, classe, texto) {
     const e = document.createElement(tag);
@@ -33,8 +34,23 @@ window.Piramide3D = (() => {
 
   // raiz: a tela (recebe as variáveis CSS e a camada dos bichos)
   // area: o espaço onde a pirâmide é desenhada
-  function criar({ raiz, area, totalAndares, comRotulos = true, larguraEmBlocos = 11.6, alturaEmBlocos = 9.6, maxBloco = 96 }) {
+  // andaresVermelhos: os últimos N andares (contando o topo) ficam vermelhos
+  // iconeDoAndar(pos): ícone opcional ao lado do número de cada andar
+  // poderDoAndar(pos): nome do poder, vira a classe poder-<nome> (a cor do ícone)
+  // com a aba escondida o navegador para o requestAnimationFrame: a subida
+  // seguiria travada, então anda por timer até a aba voltar
+  function proximoQuadro(fn) {
+    if (document.hidden) setTimeout(() => fn(performance.now()), 50);
+    else requestAnimationFrame(fn);
+  }
+
+  function criar({
+    raiz, area, totalAndares, comRotulos = true,
+    larguraEmBlocos = totalAndares * 1.45, alturaEmBlocos = totalAndares * 1.2, maxBloco = 96,
+    andaresVermelhos = 0, iconeDoAndar = null, poderDoAndar = null,
+  }) {
     const TOPO = totalAndares;
+    const vermelho = (pos) => andaresVermelhos > 0 && pos > TOPO - andaresVermelhos;
     const wrap = el("div", "p3d-wrap");
     const stage = el("div", "p3d-stage");
     const anchors = el("div", "p3d-anchors");
@@ -48,12 +64,14 @@ window.Piramide3D = (() => {
     let bz = 22;
     let token = 0;
     let rotulos = [];
+    let icones = []; // um ícone de poder por andar, no canto direito do andar
+    const espacoIcones = comRotulos && iconeDoAndar ? ESPACO_ICONES : 0;
     const animais = new Map(); // jogadorId -> { j, lado, faixa, nivel, animal, sombra, ancora, ancoraSombra }
 
     function medir() {
       const a = area.getBoundingClientRect();
       const espaco = comRotulos ? ESPACO_ROTULOS : 0;
-      b = Math.max(20, Math.min((a.width - espaco) / larguraEmBlocos, a.height / alturaEmBlocos, maxBloco));
+      b = Math.max(20, Math.min((a.width - espaco - espacoIcones) / larguraEmBlocos, a.height / alturaEmBlocos, maxBloco));
       bz = b * 0.4;
       raiz.style.setProperty("--b", `${b}px`);
       raiz.style.setProperty("--bz", `${bz}px`);
@@ -65,9 +83,18 @@ window.Piramide3D = (() => {
       const frag = document.createDocumentFragment();
       for (let nivel = 0; nivel < totalAndares; nivel++) {
         const tam = totalAndares - nivel;
-        const classe = nivel === totalAndares - 1 ? "topo" : nivel % 2 === 0 ? "claro" : "escuro";
+        const andar = nivel + 1;
+        const cor = vermelho(andar)
+          ? (nivel % 2 === 0 ? "vermelho claro" : "vermelho escuro")
+          : nivel % 2 === 0 ? "claro" : "escuro";
+        // fora da zona vermelha, cada andar leva a cor do poder de quem está nele
+        const poder = poderDoAndar && !vermelho(andar) ? ` poder-${poderDoAndar(andar)}` : "";
+        const classe = nivel === totalAndares - 1 ? `topo ${vermelho(andar) ? "vermelho" : ""}` : cor + poder;
         for (let x = 0; x < tam; x++) {
           for (let y = 0; y < tam; y++) {
+            // o andar de cima cobre o miolo deste: só a borda aparece. Desenhar
+            // só ela tira ~2/3 dos blocos (pesa no Raspberry Pi com 16 andares)
+            if (x > 0 && y > 0 && x < tam - 1 && y < tam - 1) continue;
             const bloco = el("div", "p3d-bloco " + classe);
             bloco.style.left = `${(x - (tam - 1) / 2) * b - b / 2}px`;
             bloco.style.top = `${(y - (tam - 1) / 2) * b - b / 2}px`;
@@ -99,7 +126,7 @@ window.Piramide3D = (() => {
       });
       const a = area.getBoundingClientRect();
       const espaco = comRotulos ? ESPACO_ROTULOS : 0;
-      const dx = a.left + a.width / 2 + espaco / 2 - (l + r) / 2;
+      const dx = a.left + a.width / 2 + (espaco - espacoIcones) / 2 - (l + r) / 2;
       const dy = a.top + a.height / 2 + b * 0.15 - (t + bt) / 2;
       wrap.style.transform = `translate(${dx}px, ${dy}px)`;
     }
@@ -119,13 +146,25 @@ window.Piramide3D = (() => {
 
     function criarRotulos() {
       rotulos.forEach((rt) => rt.el.remove());
+      icones.forEach((ic) => ic.el.remove());
       rotulos = [];
+      icones = [];
       if (!comRotulos) return;
       for (let pos = 0; pos <= TOPO; pos++) {
-        const rt = el("div", "p3d-rotulo" + (pos === TOPO ? " topo" : pos === 0 ? " chao" : ""));
+        const rt = el("div", "p3d-rotulo" + (pos === TOPO ? " topo" : pos === 0 ? " chao" : "") + (vermelho(pos) ? " vermelho" : ""));
         rt.append(el("span", "", pos === TOPO ? `${TOPO} 🏆` : String(pos)));
         overlay.append(rt);
         rotulos.push({ pos, el: rt, ancora: criarAncora() });
+        // o ícone do poder vai do outro lado, na mesma altura do número: lá
+        // tem espaço para ele ser grande sem encostar no do andar vizinho
+        const icone = iconeDoAndar && pos < TOPO ? iconeDoAndar(pos) : "";
+        if (icone) {
+          const poder = poderDoAndar ? ` poder-${poderDoAndar(pos)}` : "";
+          const ic = el("div", "p3d-icone-andar" + poder + (vermelho(pos) ? " vermelho" : ""));
+          ic.append(el("span", "", icone));
+          overlay.append(ic);
+          icones.push({ pos, el: ic, ancora: criarAncora() });
+        }
       }
       posicionarRotulos();
     }
@@ -146,6 +185,20 @@ window.Piramide3D = (() => {
       for (const rt of rotulos) {
         const p = pts[rt.pos];
         rt.el.style.transform = `translate(${p.x}px, ${p.y}px)`;
+      }
+      if (!icones.length) return;
+      // espelho da escada de números: o canto direito de cada andar
+      const pi = [];
+      for (const ic of icones) {
+        if (ic.pos === 0) continue;
+        const bloco = ic.pos - 1;
+        const h = (totalAndares - 1 - bloco) / 2 + AVANCO_BORDA;
+        pi[ic.pos] = projetar(ic.ancora, { x: h * b, y: -h * b, z: bloco * bz + bz * ALTURA_ROTULOS });
+      }
+      pi[0] = { x: 2 * pi[1].x - pi[2].x, y: 2 * pi[1].y - pi[2].y };
+      for (const ic of icones) {
+        const p = pi[ic.pos];
+        ic.el.style.transform = `translate(${p.x}px, ${p.y}px)`;
       }
     }
 
@@ -223,13 +276,13 @@ window.Piramide3D = (() => {
           const z = ini.z + (fim.z - ini.z) * e + arco;
           const chaoZ = e < 0.5 ? ini.z : fim.z;
           aplicarPosicao(s, { x, y, z }, { x, y, z: chaoZ }, z - chaoZ);
-          if (t < 1) requestAnimationFrame(frame);
+          if (t < 1) proximoQuadro(frame);
           else {
             s.nivel = destino;
             resolve(true);
           }
         }
-        requestAnimationFrame(frame);
+        proximoQuadro(frame);
       });
     }
 
@@ -244,10 +297,10 @@ window.Piramide3D = (() => {
           const t = Math.min(1, (agora - t0) / duracao);
           const arco = Math.sin(Math.PI * t) * bz * 0.7;
           aplicarPosicao(s, { ...base, z: base.z + arco }, base, arco);
-          if (t < 1) requestAnimationFrame(frame);
+          if (t < 1) proximoQuadro(frame);
           else resolve(true);
         }
-        requestAnimationFrame(frame);
+        proximoQuadro(frame);
       });
     }
 

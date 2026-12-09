@@ -58,8 +58,8 @@ const PADROES = {
 
   // Pirâmide: o chão é 0, os andares vão de 1 a `piramideAndares` e o topo é o
   // último. A pontuação das rodadas só decide de que andar cada um larga.
-  piramideAndares: 8,
-  piramideMaxPulos: 4, // ninguém larga mais alto que isso
+  piramideAndares: 16,
+  piramideMaxPulos: 5, // ninguém larga mais alto que isso
   piramideCurva: 1.5, // >1 faz a vantagem crescer devagar no meio da tabela
   piramidePesoPontos: 0.5, // o resto do peso vem da colocação no placar
   // A TV mostra a pontuação virando andar antes da corrida. A duração acompanha
@@ -70,6 +70,27 @@ const PADROES = {
   largadaFechamentoMs: 3200,
   // quem chega ao topo fica uns segundos comemorando antes do pódio
   pausaVencedorPiramideMs: 3500,
+
+  // A corrida é em rodadas, todas com a mesma pergunta para todo mundo:
+  // ataque (poder fixo do andar) → leitura → resposta → subida de todos juntos.
+  // Quanto sobe cada um, pela ordem de acerto: 1º, 2º, 3º, e do 4º em diante
+  // o último valor da lista. Quem não acerta a tempo não sobe.
+  piramideSaltos: [4, 3, 2, 1],
+  // poder de cada andar, repetindo: andar 0 congela, 1 morde, 2 névoa, 3 congela...
+  piramidePoderesPorAndar: ["congelamento", "mordicadores", "nevoa"],
+  // nos últimos andares (contando o topo) o ataque vai em todos os adversários
+  piramideAndaresColetivos: 4,
+  piramideTempoAlvoMs: 10000,
+  piramideTempoLeituraMs: 10000,
+  piramideTempoRespostaMs: 20000,
+  piramideTravaErroMs: 1000, // depois de um erro, as alternativas travam por esse tempo
+  // A pirâmide só aparece na TV na subida, ocupando a tela: mostra a resposta
+  // certa, os bichos sobem um de cada vez na ordem de acerto (uma pausa antes
+  // de cada um, um pulo por andar) e ela fica parada uns segundos no fim.
+  piramideSubidaAberturaMs: 1800,
+  piramideSubidaPorJogadorMs: 700,
+  piramideSubidaPorAndarMs: 420,
+  piramideSubidaFechamentoMs: 5000,
 
   pausaAposPortaMs: 2500, // tempo pra ler "o tema escolhido foi..."
   // quando alguém garante a porta, a votação é cortada e a tela do tema aparece
@@ -99,7 +120,10 @@ class Sala {
     this.jogadores = new Map();
     // lobby | escolha_porta | escolha_poder | escolha_alvo | animacao_poderes
     // | leitura | pergunta | revelacao | linking | revelacao_linking | sorting
-    // | revelacao_sorting | largada_piramide | piramide | vitoria_piramide | fim
+    // | revelacao_sorting | largada_piramide | piramide_leitura | piramide
+    // | piramide_subida | vitoria_piramide | fim
+    // (na Pirâmide, a fase de ataque de cada rodada reaproveita escolha_alvo e
+    // animacao_poderes)
     this.estado = "lobby";
     this.tvWs = null;
     this.linkControlador = null; // definido de fora (index.js), quando o IP local é conhecido
@@ -157,10 +181,11 @@ class Sala {
     this.sortingAtual = null;
     this._timeoutSorting = null;
 
-    // fase da Pirâmide do Conhecimento (finale) - corrida individual, cada
-    // jogador tem sua própria pergunta e avança no próprio ritmo.
+    // fase da Pirâmide do Conhecimento (finale) - corrida em rodadas, com a
+    // mesma pergunta para todos; a subida de cada rodada sai da ordem de acerto.
     this.piramideAtual = null;
     this._timeoutLargada = null;
+    this._timeoutSubida = null;
     this._timeoutVencedor = null;
 
     // fase de revelação (todos precisam confirmar pra avançar) - genérica,
@@ -178,6 +203,8 @@ class Sala {
     this._payloadAnimacao = null;
     this._payloadLargada = null;
     this._payloadNovaPergunta = null;
+    this._payloadPerguntaPiramide = null;
+    this._payloadSubida = null;
     this._payloadFim = null;
     this._resultadoAtual = { porJogador: new Map(), tv: null, comum: null };
   }
@@ -302,7 +329,8 @@ class Sala {
     for (const t of [
       this._timeoutPorta, this._timeoutPausaPorta, this._timeoutLeitura, this._timeoutPergunta,
       this._timeoutEscolhaPoder, this._timeoutEscolhaAlvo, this._timeoutAnimacao,
-      this._timeoutLinking, this._timeoutSorting, this._timeoutLargada, this._timeoutVencedor,
+      this._timeoutLinking, this._timeoutSorting, this._timeoutLargada, this._timeoutSubida,
+      this._timeoutVencedor,
     ]) {
       clearTimeout(t);
     }
@@ -361,6 +389,8 @@ class Sala {
     this._payloadAnimacao = null;
     this._payloadLargada = null;
     this._payloadNovaPergunta = null;
+    this._payloadPerguntaPiramide = null;
+    this._payloadSubida = null;
     this._payloadFim = null;
     this._resetarResultado();
 
@@ -542,6 +572,11 @@ class Sala {
     ) {
       clearTimeout(this._timeoutSorting);
       this._revelarSorting();
+    } else if (this.estado === "piramide" && this._todosAcertaramPiramide()) {
+      // Na Pirâmide quem só caiu continua sendo esperado até o fim do tempo;
+      // isto só anda quando alguém é REMOVIDO e todos os que sobraram já acertaram.
+      clearTimeout(this._timeoutPergunta);
+      this._resolverRodadaPiramide();
     }
   }
 
@@ -708,6 +743,7 @@ class Sala {
     if (this.alvosEscolhidos.has(jogadorId)) {
       return { erro: "Você já escolheu seu alvo nesta pergunta." };
     }
+    if (this._naPiramide()) return this._registrarAlvoPiramide(jogadorId, tipo, alvoId);
     if (alvoId === jogadorId) {
       return { erro: "Não dá pra usar um poder em si mesmo." };
     }
@@ -840,45 +876,63 @@ class Sala {
     return { ok: true };
   }
 
+  // Uma tentativa na pergunta da rodada. Errar não tira ninguém da pergunta:
+  // a alternativa errada sai e as outras travam por `piramideTravaErroMs`, pra
+  // tocar em todas em sequência não ser mais rápido que ler. O acerto só
+  // registra a ordem - ninguém sobe antes de a rodada terminar.
   registrarRespostaPiramide(jogadorId, alternativaIndex) {
-    if (this.estado !== "piramide" || !this.piramideAtual) {
+    if (this.estado === "piramide_leitura") {
+      return { erro: "Aguarde o tempo de leitura antes de responder." };
+    }
+    if (this.estado !== "piramide" || !this.piramideAtual || !this.piramideAtual.pergunta) {
       return { erro: "A Pirâmide do Conhecimento não está em andamento." };
     }
-    const progresso = this.piramideAtual.progresso.get(jogadorId);
-    if (!progresso) {
+    if (!this.piramideAtual.progresso.has(jogadorId)) {
       return { erro: "Jogador desconhecido." };
     }
-    if (!progresso.perguntaAtual) {
-      return { erro: "Você já terminou sua participação na pirâmide." };
+    const pergunta = this.piramideAtual.pergunta;
+    if (
+      !Number.isInteger(alternativaIndex) ||
+      alternativaIndex < 0 || alternativaIndex >= pergunta.alternativas.length
+    ) {
+      return { erro: "Alternativa inválida." };
     }
-    if (progresso.perguntaAtual.tentativasErradas.has(alternativaIndex)) {
+    if (pergunta.acertos.has(jogadorId)) {
+      return { erro: "Você já acertou esta pergunta." };
+    }
+    const tentativa = this._tentativaPiramide(jogadorId);
+    const agora = Date.now();
+    if (agora < tentativa.travadoAte) {
+      return { erro: "Espere a trava do erro passar." };
+    }
+    if (tentativa.erradas.has(alternativaIndex)) {
       return { erro: "Essa alternativa já foi tentada nesta pergunta." };
     }
 
     const jogador = this.jogadores.get(jogadorId);
-    const correto = alternativaIndex === progresso.perguntaAtual.indiceCorreto;
-
-    if (!correto) {
-      progresso.perguntaAtual.tentativasErradas.add(alternativaIndex);
-      this._enviar(jogador.ws, "respostaErradaPiramide", { alternativaIndex });
+    if (alternativaIndex !== pergunta.indiceCorreto) {
+      tentativa.erradas.add(alternativaIndex);
+      tentativa.travadoAte = agora + this.cfg.piramideTravaErroMs;
+      this._enviar(jogador.ws, "respostaErradaPiramide", {
+        alternativaIndex,
+        travaMs: this.cfg.piramideTravaErroMs,
+      });
       return { ok: true };
     }
 
-    // cada acerto sobe um andar
-    progresso.posicao++;
-    const progressoParaTodos = {
-      jogadores: this._progressoPiramideParaTodos(),
-      subiuId: jogadorId, // a TV anima o pulo de quem acabou de acertar
-    };
-    this._transmitirParaTodos("progressoPiramide", progressoParaTodos);
-    this._enviarParaTv("progressoPiramide", progressoParaTodos);
+    // a ordem de chegada ao servidor é a ordem de acerto: não existe empate
+    const ordem = pergunta.acertos.size + 1;
+    pergunta.acertos.set(jogadorId, { ordem, tempoMs: agora - pergunta.iniciadaEm });
+    this._enviar(jogador.ws, "acertoPiramide", { alternativaIndex, ordem });
 
-    if (progresso.posicao >= this.cfg.piramideAndares) {
-      this._vencerPiramide(jogadorId);
-    } else {
-      this._proximaPerguntaPiramide(jogadorId);
+    const progresso = this._progressoRodadaPiramide();
+    this._transmitirParaTodos("progressoRodadaPiramide", progresso);
+    this._enviarParaTv("progressoRodadaPiramide", progresso);
+
+    if (this._todosAcertaramPiramide()) {
+      clearTimeout(this._timeoutPergunta);
+      this._resolverRodadaPiramide();
     }
-
     return { ok: true };
   }
 
@@ -1110,6 +1164,7 @@ class Sala {
   }
 
   _payloadEscolhaAlvo(jogadorId, tempoLimiteMs) {
+    if (this._naPiramide()) return this._payloadAlvoPiramide(jogadorId, tempoLimiteMs);
     const tipo = this.poderesEscolhidos.get(jogadorId) ?? null;
     if (!tipo) return { temPoder: false, precisaAlvo: false, tipo: null, tempoLimiteMs };
     if (!PODERES_COM_ALVO.includes(tipo)) {
@@ -1126,21 +1181,33 @@ class Sala {
     };
   }
 
+  // Na Pirâmide a escolha de alvo é mais curta: acontece em toda rodada.
+  _tempoEscolhaAlvoMs() {
+    return this._naPiramide() ? this.cfg.piramideTempoAlvoMs : this.cfg.tempoEscolhaAlvoMs;
+  }
+
+  // o que a TV recebe na escolha de alvo (na Pirâmide ela fica na pirâmide)
+  _payloadEscolhaAlvoTv(tempoLimiteMs) {
+    if (!this._naPiramide()) return { tempoLimiteMs };
+    return { tempoLimiteMs, piramide: true, rodada: this.piramideAtual.rodada };
+  }
+
   _iniciarEscolhaAlvo() {
     this.estado = "escolha_alvo";
     this.alvosEscolhidos = new Set();
     this._inicioFase = Date.now();
+    const tempo = this._tempoEscolhaAlvoMs();
 
     for (const [id, jogador] of this.jogadores) {
-      const payload = this._payloadEscolhaAlvo(id, this.cfg.tempoEscolhaAlvoMs);
+      const payload = this._payloadEscolhaAlvo(id, tempo);
       this._enviar(jogador.ws, "escolhaAlvo", payload);
       if (!payload.precisaAlvo) this.alvosEscolhidos.add(id); // não há alvo pra esperar
     }
-    this._enviarParaTv("escolhaAlvo", { tempoLimiteMs: this.cfg.tempoEscolhaAlvoMs });
+    this._enviarParaTv("escolhaAlvo", this._payloadEscolhaAlvoTv(tempo));
 
     this._timeoutEscolhaAlvo = setTimeout(() => {
       if (this.estado === "escolha_alvo") this._resolverEscolhaAlvo();
-    }, this.cfg.tempoEscolhaAlvoMs + 500);
+    }, tempo + 500);
 
     // se ninguém precisa escolher alvo, não há por que esperar
     if (this._todosAtivosEm(this.alvosEscolhidos)) {
@@ -1151,12 +1218,20 @@ class Sala {
 
   _resolverEscolhaAlvo() {
     if (this.estado !== "escolha_alvo") return;
-    this.sequenciaPoderes = this._montarSequenciaPoderes();
+    this.sequenciaPoderes = this._naPiramide()
+      ? this._montarSequenciaPiramide()
+      : this._montarSequenciaPoderes();
     if (this.sequenciaPoderes.length === 0) {
-      this._proximaPerguntaDaRodada(); // ninguém usou nada: nada pra mostrar
+      this._depoisDosPoderes(); // ninguém usou nada: nada pra mostrar
       return;
     }
     this._iniciarAnimacaoPoderes();
+  }
+
+  // depois dos ataques vem a pergunta: a do tema, ou a da rodada da Pirâmide
+  _depoisDosPoderes() {
+    if (this._naPiramide()) this._iniciarPerguntaPiramide();
+    else this._proximaPerguntaDaRodada();
   }
 
   // O que a TV mostra, um momento por jogador que usou poder, na ordem em que
@@ -1213,7 +1288,7 @@ class Sala {
     this._transmitirParaTodos("olheParaTv", { duracaoMs });
 
     this._timeoutAnimacao = setTimeout(() => {
-      if (this.estado === "animacao_poderes") this._proximaPerguntaDaRodada();
+      if (this.estado === "animacao_poderes") this._depoisDosPoderes();
     }, duracaoMs);
   }
 
@@ -1674,9 +1749,9 @@ class Sala {
     this.estado = "largada_piramide";
     const largada = this._calcularLargada();
 
-    this.piramideAtual = { progresso: new Map() };
+    this.piramideAtual = { progresso: new Map(), rodada: 0, pergunta: null };
     for (const j of largada) {
-      this.piramideAtual.progresso.set(j.id, { posicao: j.largada, largada: j.largada, perguntaAtual: null });
+      this.piramideAtual.progresso.set(j.id, { posicao: j.largada, largada: j.largada, chegouAoTopoOrdem: null });
     }
 
     const c = this.cfg;
@@ -1687,6 +1762,8 @@ class Sala {
 
     const payload = {
       totalAndares: c.piramideAndares,
+      andaresColetivos: c.piramideAndaresColetivos,
+      poderesPorAndar: c.piramidePoderesPorAndar,
       maxPulos: c.piramideMaxPulos,
       jogadores: largada,
       duracaoMs,
@@ -1702,38 +1779,304 @@ class Sala {
   }
 
   _iniciarPiramide() {
-    this.estado = "piramide";
-    const payload = {
-      totalAndares: this.cfg.piramideAndares,
-      jogadores: this._progressoPiramideParaTodos(),
-    };
+    const payload = this._payloadPiramide();
     this._transmitirParaTodos("iniciarPiramide", payload);
     this._enviarParaTv("iniciarPiramide", payload);
-
-    for (const jogadorId of this.piramideAtual.progresso.keys()) {
-      if (this.jogadores.has(jogadorId)) this._proximaPerguntaPiramide(jogadorId);
-    }
+    this._iniciarRodadaPiramide();
   }
 
-  _proximaPerguntaPiramide(jogadorId) {
-    const progresso = this.piramideAtual.progresso.get(jogadorId);
-    const sorteada = sortearPergunta(null, this.idsPerguntasUsadas);
+  // ---------- Pirâmide: rodadas ----------
+
+  // a pirâmide como ela está: altura, zona vermelha, poder de cada andar e quem está onde
+  _payloadPiramide() {
+    return {
+      totalAndares: this.cfg.piramideAndares,
+      andaresColetivos: this.cfg.piramideAndaresColetivos,
+      poderesPorAndar: this.cfg.piramidePoderesPorAndar,
+      jogadores: this._progressoPiramideParaTodos(),
+    };
+  }
+
+  // Da largada até o pódio, a partida está na Pirâmide: é isso que faz a
+  // escolha de alvo e a animação de ataques seguirem a regra dela.
+  _naPiramide() {
+    return this.piramideAtual !== null && !["lobby", "fim", "encerrada"].includes(this.estado);
+  }
+
+  // andar 0 congela, 1 morde, 2 névoa, e assim por diante
+  _poderDoAndar(andar) {
+    const lista = this.cfg.piramidePoderesPorAndar;
+    return lista[((andar % lista.length) + lista.length) % lista.length];
+  }
+
+  // os últimos `piramideAndaresColetivos` andares (contando o topo) atacam todos
+  _andarColetivo(andar) {
+    return andar > this.cfg.piramideAndares - this.cfg.piramideAndaresColetivos;
+  }
+
+  _andarDe(jogadorId) {
+    return this.piramideAtual?.progresso.get(jogadorId)?.posicao ?? 0;
+  }
+
+  // Começo da rodada: cada um já está com o poder do andar em que está; só
+  // falta escolher em quem usar.
+  _iniciarRodadaPiramide() {
+    this.piramideAtual.rodada++;
+    this.piramideAtual.pergunta = null;
+    this._limparPoderesDaPergunta();
+    for (const id of this.jogadores.keys()) {
+      if (this.piramideAtual.progresso.has(id)) {
+        this.poderesEscolhidos.set(id, this._poderDoAndar(this._andarDe(id)));
+      }
+    }
+    this._iniciarEscolhaAlvo();
+  }
+
+  // Os adversários, do mais alto para o mais baixo, com o andar de cada um.
+  _alvosPiramide(jogadorId) {
+    const outros = [...this.jogadores.values()]
+      .filter((j) => j.id !== jogadorId && this.piramideAtual.progresso.has(j.id))
+      .map((j) => ({ j, andar: this._andarDe(j.id) }))
+      .sort((a, b) => b.andar - a.andar);
+    return outros.map(({ j, andar }) => ({
+      id: j.id,
+      nome: j.nome,
+      avatar: j.avatar,
+      andar,
+      posicao: outros.filter((o) => o.andar > andar).length + 1, // 1 = o mais alto
+    }));
+  }
+
+  _payloadAlvoPiramide(jogadorId, tempoLimiteMs) {
+    const tipo = this.poderesEscolhidos.get(jogadorId) ?? null;
+    if (!tipo) return { temPoder: false, precisaAlvo: false, tipo: null, piramide: true, tempoLimiteMs };
+    const andar = this._andarDe(jogadorId);
+    return {
+      temPoder: true,
+      precisaAlvo: true,
+      tipo,
+      piramide: true,
+      andar,
+      totalAndares: this.cfg.piramideAndares,
+      coletivo: this._andarColetivo(andar),
+      alvosPossiveis: this._alvosPiramide(jogadorId),
+      tempoLimiteMs,
+    };
+  }
+
+  // alvoId: o id de um adversário; "todos" nos andares de ataque coletivo;
+  // ou null para não atacar nesta rodada.
+  _registrarAlvoPiramide(jogadorId, tipo, alvoId) {
+    const jogador = this.jogadores.get(jogadorId);
+    const coletivo = this._andarColetivo(this._andarDe(jogadorId));
+    const outros = [...this.jogadores.keys()].filter(
+      (id) => id !== jogadorId && this.piramideAtual.progresso.has(id)
+    );
+
+    if (alvoId === null || alvoId === undefined) {
+      this.alvosEscolhidos.add(jogadorId);
+    } else if (alvoId === "todos") {
+      if (!coletivo) return { erro: "Atacar todos só vale nos últimos andares da Pirâmide." };
+      this.alvosEscolhidos.add(jogadorId);
+      this.alvoDe.set(jogadorId, "todos");
+      for (const id of outros) this._adicionarEfeito(id, { tipo, deId: jogadorId, deNome: jogador.nome });
+    } else {
+      if (coletivo) return { erro: "Nos últimos andares o ataque vai em todos os adversários." };
+      if (alvoId === jogadorId) return { erro: "Não dá pra usar um poder em si mesmo." };
+      if (!outros.includes(alvoId)) return { erro: "Alvo inválido." };
+      this.alvosEscolhidos.add(jogadorId);
+      this.alvoDe.set(jogadorId, alvoId);
+      this._adicionarEfeito(alvoId, { tipo, deId: jogadorId, deNome: jogador.nome });
+    }
+
+    if (this._todosAtivosEm(this.alvosEscolhidos)) {
+      clearTimeout(this._timeoutEscolhaAlvo);
+      this._resolverEscolhaAlvo();
+    }
+    return { ok: true };
+  }
+
+  // Os efeitos acumulam: quem leva dois ataques fica com os dois.
+  _adicionarEfeito(alvoId, efeito) {
+    this.efeitosAtivos.set(alvoId, [...(this.efeitosAtivos.get(alvoId) || []), efeito]);
+  }
+
+  // O que a TV anima na Pirâmide: primeiro os ataques coletivos, depois os
+  // individuais; em cada grupo, de quem está mais alto para quem está mais baixo.
+  _montarSequenciaPiramide() {
+    const momentos = [];
+    for (const id of this.jogadores.keys()) {
+      const tipo = this.poderesEscolhidos.get(id);
+      const alvo = this.alvoDe.get(id);
+      if (!tipo || !alvo) continue;
+      const andar = this._andarDe(id);
+      if (alvo === "todos") {
+        const alvos = [...this.jogadores.keys()].filter(
+          (o) => o !== id && this.piramideAtual.progresso.has(o)
+        );
+        momentos.push({ tipo, deId: id, coletivo: true, alvos, andar });
+      } else if (this.jogadores.has(alvo)) {
+        momentos.push({ tipo, deId: id, alvoId: alvo, andar });
+      }
+    }
+    momentos.sort((a, b) => Number(!!b.coletivo) - Number(!!a.coletivo) || b.andar - a.andar);
+    return momentos.map(({ andar, ...m }) => m);
+  }
+
+  // A pergunta da rodada: a mesma para todos, de qualquer tema e de um nível
+  // sorteado (fácil, médio ou difícil), sem repetir pergunta da partida.
+  _iniciarPerguntaPiramide() {
+    const niveis = ["facil", "medio", "dificil"];
+    const nivel = niveis[Math.floor(Math.random() * niveis.length)];
+    const sorteada = sortearPergunta(null, this.idsPerguntasUsadas, nivel);
     this.idsPerguntasUsadas.push(sorteada.id);
 
-    progresso.perguntaAtual = {
-      indiceCorreto: sorteada.indiceCorreto,
-      tentativasErradas: new Set(),
-      pergunta: sorteada.pergunta,
-      categoria: sorteada.categoria,
-      alternativas: sorteada.alternativas,
+    this.piramideAtual.pergunta = {
+      ...sorteada,
+      iniciadaEm: null, // marcado quando a leitura acaba
+      acertos: new Map(), // jogadorId -> { ordem, tempoMs }
+      tentativas: new Map(), // jogadorId -> { erradas: Set, travadoAte }
     };
+    this.estado = "piramide_leitura";
 
-    const jogador = this.jogadores.get(jogadorId);
-    this._enviar(jogador.ws, "novaPerguntaPiramide", {
+    const payload = {
+      rodada: this.piramideAtual.rodada,
       pergunta: sorteada.pergunta,
       categoria: sorteada.categoria,
+      dificuldade: sorteada.dificuldade,
       alternativas: sorteada.alternativas,
+      tempoLeituraMs: this.cfg.piramideTempoLeituraMs,
+      tempoLimiteMs: this.cfg.piramideTempoRespostaMs,
+      ...this._payloadPiramide(),
+    };
+    this._payloadPerguntaPiramide = payload;
+    this._inicioFase = Date.now();
+    this._transmitirParaTodos("perguntaPiramide", payload);
+    this._enviarParaTv("perguntaPiramide", payload);
+
+    this._timeoutLeitura = setTimeout(() => this._abrirRespostaPiramide(), this.cfg.piramideTempoLeituraMs);
+  }
+
+  _abrirRespostaPiramide() {
+    if (this.estado !== "piramide_leitura") return;
+    this.estado = "piramide";
+    this.piramideAtual.pergunta.iniciadaEm = Date.now();
+    const tempo = this.cfg.piramideTempoRespostaMs;
+
+    for (const [id, jogador] of this.jogadores) {
+      this._enviar(jogador.ws, "iniciarRespostaPiramide", this._payloadRespostaPiramide(id, tempo));
+    }
+    this._enviarParaTv("iniciarRespostaPiramide", { tempoLimiteMs: tempo });
+
+    this._timeoutPergunta = setTimeout(() => {
+      if (this.estado === "piramide") this._resolverRodadaPiramide();
+    }, tempo + 500);
+  }
+
+  // O que o celular precisa para responder (ou retomar, se voltou de uma queda).
+  _payloadRespostaPiramide(jogadorId, tempoLimiteMs) {
+    const pergunta = this.piramideAtual.pergunta;
+    const tentativa = pergunta.tentativas.get(jogadorId);
+    const acerto = pergunta.acertos.get(jogadorId);
+    return {
+      tempoLimiteMs,
+      efeitosAtivos: this.efeitosAtivos.get(jogadorId) || [],
+      erradas: tentativa ? [...tentativa.erradas] : [],
+      travaMs: tentativa ? Math.max(0, tentativa.travadoAte - Date.now()) : 0,
+      acerto: acerto ? { ordem: acerto.ordem, alternativaIndex: pergunta.indiceCorreto } : null,
+    };
+  }
+
+  _tentativaPiramide(jogadorId) {
+    const tentativas = this.piramideAtual.pergunta.tentativas;
+    if (!tentativas.has(jogadorId)) tentativas.set(jogadorId, { erradas: new Set(), travadoAte: 0 });
+    return tentativas.get(jogadorId);
+  }
+
+  // Quem já acertou, na ordem. Vai para a TV e para os celulares de quem espera.
+  _progressoRodadaPiramide() {
+    const pergunta = this.piramideAtual.pergunta;
+    return {
+      acertaram: [...pergunta.acertos].map(([id, a]) => ({ id, ordem: a.ordem })),
+      total: this._participantesPiramide().length,
+    };
+  }
+
+  // Quem a rodada espera: todos os que ainda estão na sala, inclusive quem só
+  // caiu - esse é esperado até o fim do tempo, porque pode voltar e acertar.
+  _participantesPiramide() {
+    return [...this.jogadores.keys()].filter((id) => this.piramideAtual.progresso.has(id));
+  }
+
+  _todosAcertaramPiramide() {
+    const pergunta = this.piramideAtual?.pergunta;
+    if (!pergunta) return false;
+    const participantes = this._participantesPiramide();
+    return participantes.length > 0 && participantes.every((id) => pergunta.acertos.has(id));
+  }
+
+  // Fim da rodada (todos acertaram ou o tempo acabou): a ordem de acerto vira
+  // andares, todo mundo sobe junto na TV, e então vem a próxima rodada - ou o
+  // pódio, se alguém chegou ao topo. Chegando mais de um, vence quem acertou
+  // primeiro; os outros ficam atrás dele, na mesma ordem.
+  _resolverRodadaPiramide() {
+    if (this.estado !== "piramide") return;
+    this.estado = "piramide_subida";
+    const c = this.cfg;
+    const topo = c.piramideAndares;
+    const pergunta = this.piramideAtual.pergunta;
+
+    const ordenados = [...pergunta.acertos]
+      .filter(([id]) => this.jogadores.has(id))
+      .sort((a, b) => a[1].ordem - b[1].ordem);
+
+    const subidas = [];
+    let chegaram = 0;
+    ordenados.forEach(([id, acerto], i) => {
+      const p = this.piramideAtual.progresso.get(id);
+      const saltos = c.piramideSaltos[Math.min(i, c.piramideSaltos.length - 1)];
+      const de = p.posicao;
+      const para = Math.min(topo, de + saltos);
+      p.posicao = para;
+      if (para >= topo && p.chegouAoTopoOrdem == null) p.chegouAoTopoOrdem = ++chegaram;
+      const j = this.jogadores.get(id);
+      subidas.push({ id, nome: j.nome, avatar: j.avatar, colocacao: i + 1, tempoMs: acerto.tempoMs, de, para, saltos: para - de });
     });
+
+    const vencedorId = subidas.find((s) => s.para >= topo)?.id ?? null;
+    // na TV um sobe de cada vez, na ordem de acerto: a duração soma a subida
+    // de todos, mais a pausa antes de cada um e os segundos parada no fim
+    const andaresSubidos = subidas.reduce((soma, s) => soma + s.saltos, 0);
+    const duracaoMs =
+      c.piramideSubidaAberturaMs + subidas.length * c.piramideSubidaPorJogadorMs +
+      andaresSubidos * c.piramideSubidaPorAndarMs + c.piramideSubidaFechamentoMs;
+
+    const payload = {
+      rodada: this.piramideAtual.rodada,
+      respostaCorretaIndex: pergunta.indiceCorreto,
+      respostaCorreta: pergunta.alternativas[pergunta.indiceCorreto],
+      subidas,
+      jogadores: this._progressoPiramideParaTodos(),
+      totalAndares: topo,
+      vencedorId,
+      duracaoMs,
+      // para a TV animar no mesmo ritmo que o servidor conta
+      tempos: {
+        aberturaMs: c.piramideSubidaAberturaMs,
+        porJogadorMs: c.piramideSubidaPorJogadorMs,
+        porAndarMs: c.piramideSubidaPorAndarMs,
+      },
+    };
+    this._payloadSubida = payload;
+    this._inicioFase = Date.now();
+    this._transmitirParaTodos("resultadoRodadaPiramide", payload);
+    this._enviarParaTv("resultadoRodadaPiramide", payload);
+
+    this._timeoutSubida = setTimeout(() => {
+      if (this.estado !== "piramide_subida") return;
+      if (vencedorId) this._vencerPiramide(vencedorId);
+      else this._iniciarRodadaPiramide();
+    }, duracaoMs);
   }
 
   _progressoPiramideParaTodos() {
@@ -1758,11 +2101,6 @@ class Sala {
     this.piramideAtual.vencedorId = vencedorId;
     this.piramideAtual.vencedorNome = vencedor.nome;
 
-    // ninguém mais precisa continuar respondendo depois que alguém venceu
-    for (const progresso of this.piramideAtual.progresso.values()) {
-      progresso.perguntaAtual = null;
-    }
-
     const payload = {
       vencedorId,
       vencedorNome: vencedor.nome,
@@ -1776,8 +2114,9 @@ class Sala {
     }, this.cfg.pausaVencedorPiramideMs);
   }
 
-  // 1º é quem chegou ao topo, e só isso. Do 2º em diante vale o andar
-  // alcançado; os pontos das rodadas só desempatam quem parou no mesmo andar.
+  // 1º é quem chegou ao topo primeiro. Se mais de um chegou na mesma rodada,
+  // vale a ordem de acerto dela. Do resto, vale o andar alcançado; os pontos
+  // das rodadas só desempatam quem parou no mesmo andar.
   _classificacaoFinal() {
     const progresso = this.piramideAtual?.progresso;
     const topo = this.cfg.piramideAndares;
@@ -1792,15 +2131,17 @@ class Sala {
         largada: p?.largada ?? 0,
         andarFinal,
         chegouAoTopo: andarFinal >= topo,
+        ordemNoTopo: p?.chegouAoTopoOrdem ?? Infinity,
       };
     });
     lista.sort(
       (a, b) =>
         Number(b.chegouAoTopo) - Number(a.chegouAoTopo) ||
+        a.ordemNoTopo - b.ordemNoTopo ||
         b.andarFinal - a.andarFinal ||
         b.pontos - a.pontos
     );
-    return lista.map((j, i) => ({ ...j, colocacao: i + 1 }));
+    return lista.map(({ ordemNoTopo, ...j }, i) => ({ ...j, colocacao: i + 1 }));
   }
 
   // ---------- internos: confirmação genérica pra avançar ----------

@@ -2,7 +2,8 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { Sala } = require("../sala");
 const {
-  subirServidorDeTeste, avancarAtePiramide, avancarAteSorting, completarSorting, confirmar,
+  subirServidorDeTeste, criarCliente, avancarAtePiramide, avancarAteSorting, completarSorting, confirmar,
+  chegarNaRespostaPiramide, acertarNaOrdem, jogarPiramideAteVencer,
 } = require("./ajuda");
 
 // Sala solta, sem servidor, com jogadores e pontos montados à mão - pra
@@ -83,111 +84,272 @@ test("largada: TV e celulares recebem quem larga de onde, e a corrida começa so
   assert.equal(inicio.jogadores.find((j) => j.nome === "Ana").posicao, ana.largada);
 });
 
-// ---------- a corrida ----------
+// ---------- as regras da rodada ----------
 
-test("iniciarPiramide chega com o andar de cada um e uma pergunta pra cada um", async (t) => {
-  const { porta, sala, fechar } = await subirServidorDeTeste();
-  t.after(fechar);
-
-  const { perguntas } = await avancarAtePiramide(porta, sala, ["Ana", "Bruno"]);
-  for (const p of perguntas) {
-    assert.ok(p.pergunta);
-    assert.equal(p.alternativas.length, 4);
-  }
+test("poder do andar: chão congela, 1 morde, 2 névoa e repete; os 4 últimos andares atacam todos", () => {
+  const sala = salaCom([0, 0], { piramideAndares: 16, piramideAndaresColetivos: 4 });
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map((a) => sala._poderDoAndar(a)),
+    ["congelamento", "mordicadores", "nevoa", "congelamento", "mordicadores", "nevoa"]);
+  assert.equal(sala._andarColetivo(12), false);
+  assert.deepEqual([13, 14, 15, 16].map((a) => sala._andarColetivo(a)), [true, true, true, true]);
 });
 
-test("responder errado não avança e permite tentar de novo", async (t) => {
+test("animação dos ataques: coletivos primeiro, e em cada grupo do andar mais alto para o mais baixo", () => {
+  const sala = salaCom([0, 0, 0, 0]);
+  sala.estado = "escolha_alvo";
+  sala.piramideAtual = {
+    rodada: 1,
+    progresso: new Map([
+      ["1", { posicao: 2 }], ["2", { posicao: 7 }], ["3", { posicao: 14 }], ["4", { posicao: 15 }],
+    ]),
+  };
+  sala.poderesEscolhidos = new Map([["1", "nevoa"], ["2", "mordicadores"], ["3", "nevoa"], ["4", "congelamento"]]);
+  sala.alvoDe = new Map([["1", "2"], ["2", "1"], ["3", "todos"], ["4", "todos"]]);
+
+  const seq = sala._montarSequenciaPiramide();
+  assert.deepEqual(seq.map((m) => m.deId), ["4", "3", "2", "1"]);
+  assert.equal(seq[0].coletivo, true);
+  assert.deepEqual(seq[0].alvos, ["1", "2", "3"], "o coletivo atinge todos menos quem atacou");
+});
+
+// ---------- a rodada ----------
+
+test("a rodada abre com o ataque: cada um recebe o poder do próprio andar e só escolhe o alvo", async (t) => {
   const { porta, sala, fechar } = await subirServidorDeTeste();
   t.after(fechar);
 
   const { jogadores } = await avancarAtePiramide(porta, sala, ["Ana", "Bruno"]);
-  const [ana] = jogadores;
-  const progressoAna = sala.piramideAtual.progresso.get(ana.jogadorId);
-  const posicaoAntes = progressoAna.posicao;
-  const indiceErrado = (progressoAna.perguntaAtual.indiceCorreto + 1) % 4;
-
-  ana.cliente.enviar({ type: "responderPiramide", alternativaIndex: indiceErrado });
-  const erro = await ana.cliente.esperar("respostaErradaPiramide");
-
-  assert.equal(erro.alternativaIndex, indiceErrado);
-  assert.equal(sala.piramideAtual.progresso.get(ana.jogadorId).posicao, posicaoAntes);
+  const escolhas = await Promise.all(jogadores.map((j) => j.cliente.esperar("escolhaAlvo")));
+  jogadores.forEach((j, i) => {
+    const e = escolhas[i];
+    assert.equal(e.piramide, true);
+    assert.equal(e.precisaAlvo, true);
+    assert.equal(e.tipo, sala._poderDoAndar(sala.piramideAtual.progresso.get(j.jogadorId).posicao));
+    assert.equal(e.coletivo, false);
+    assert.deepEqual(e.alvosPossiveis.map((a) => a.id), jogadores.filter((o) => o !== j).map((o) => o.jogadorId));
+  });
 });
 
-test("não é possível tentar de novo uma alternativa já errada na mesma pergunta", async (t) => {
-  const { porta, sala, fechar } = await subirServidorDeTeste();
+test("a pergunta é a mesma para todos, e durante a leitura ninguém consegue responder", async (t) => {
+  const { porta, sala, fechar } = await subirServidorDeTeste({ piramideTempoLeituraMs: 300 });
   t.after(fechar);
 
   const { jogadores } = await avancarAtePiramide(porta, sala, ["Ana", "Bruno"]);
-  const [ana] = jogadores;
-  const progressoAna = sala.piramideAtual.progresso.get(ana.jogadorId);
-  const indiceErrado = (progressoAna.perguntaAtual.indiceCorreto + 1) % 4;
+  await Promise.all(jogadores.map((j) => j.cliente.esperar("escolhaAlvo")));
+  for (const j of jogadores) j.cliente.enviar({ type: "escolherAlvoPoder", alvoId: null });
+  const [pa, pb] = await Promise.all(jogadores.map((j) => j.cliente.esperar("perguntaPiramide")));
 
-  ana.cliente.enviar({ type: "responderPiramide", alternativaIndex: indiceErrado });
+  assert.equal(pa.pergunta, pb.pergunta);
+  assert.deepEqual(pa.alternativas, pb.alternativas);
+  assert.equal(pa.tempoLeituraMs, 300);
+  assert.equal(sala.estado, "piramide_leitura");
+
+  jogadores[0].cliente.enviar({ type: "responderPiramide", alternativaIndex: 0 });
+  const erro = await jogadores[0].cliente.esperar("erroAcao");
+  assert.match(erro.mensagem, /leitura/i);
+});
+
+test("errar não tira da pergunta: a alternativa sai e as outras travam por um instante", async (t) => {
+  const { porta, sala, fechar } = await subirServidorDeTeste({ piramideTravaErroMs: 200 });
+  t.after(fechar);
+
+  const { jogadores } = await avancarAtePiramide(porta, sala, ["Ana", "Bruno"]);
+  await chegarNaRespostaPiramide(jogadores);
+  const [ana] = jogadores;
+  const certa = sala.piramideAtual.pergunta.indiceCorreto;
+  const errada = (certa + 1) % 4;
+
+  ana.cliente.enviar({ type: "responderPiramide", alternativaIndex: errada });
+  const aviso = await ana.cliente.esperar("respostaErradaPiramide");
+  assert.equal(aviso.alternativaIndex, errada);
+  assert.equal(aviso.travaMs, 200);
+
+  // dentro da trava, nem a certa vale
+  ana.cliente.enviar({ type: "responderPiramide", alternativaIndex: certa });
+  assert.match((await ana.cliente.esperar("erroAcao")).mensagem, /trava/i);
+
+  await new Promise((r) => setTimeout(r, 220));
+  ana.cliente.enviar({ type: "responderPiramide", alternativaIndex: errada });
+  assert.match((await ana.cliente.esperar("erroAcao")).mensagem, /já foi tentada/i);
+
+  ana.cliente.enviar({ type: "responderPiramide", alternativaIndex: certa });
+  const acerto = await ana.cliente.esperar("acertoPiramide");
+  assert.equal(acerto.ordem, 1);
+});
+
+test("ninguém sobe no momento do acerto: todos sobem juntos quando a rodada termina", async (t) => {
+  const { porta, sala, fechar } = await subirServidorDeTeste({ piramideAndares: 40, piramideMaxPulos: 0 });
+  t.after(fechar);
+
+  const { jogadores } = await avancarAtePiramide(porta, sala, ["Ana", "Bruno"]);
+  await chegarNaRespostaPiramide(jogadores);
+  const [ana, bruno] = jogadores;
+
+  ana.cliente.enviar({ type: "responderPiramide", alternativaIndex: sala.piramideAtual.pergunta.indiceCorreto });
+  await ana.cliente.esperar("acertoPiramide");
+  const progresso = await bruno.cliente.esperar("progressoRodadaPiramide");
+  assert.deepEqual(progresso.acertaram, [{ id: ana.jogadorId, ordem: 1 }]);
+  assert.equal(sala.piramideAtual.progresso.get(ana.jogadorId).posicao, 0, "ainda não subiu");
+  assert.equal(sala.estado, "piramide");
+
+  bruno.cliente.enviar({ type: "responderPiramide", alternativaIndex: sala.piramideAtual.pergunta.indiceCorreto });
+  const resultado = await ana.cliente.esperar("resultadoRodadaPiramide");
+  assert.deepEqual(resultado.subidas.map((s) => [s.nome, s.saltos]), [["Ana", 4], ["Bruno", 3]]);
+  assert.equal(sala.piramideAtual.progresso.get(ana.jogadorId).posicao, 4);
+
+  // depois da subida, a próxima rodada começa sozinha, de novo pelo ataque
+  const proxima = await ana.cliente.esperar("escolhaAlvo");
+  assert.equal(proxima.tipo, sala._poderDoAndar(4));
+});
+
+test("saltos pela ordem de acerto: 4, 3, 2 e depois 1; quem não acerta não sobe", async (t) => {
+  const { porta, sala, fechar } = await subirServidorDeTeste({ piramideAndares: 40, piramideMaxPulos: 0 });
+  t.after(fechar);
+
+  const nomes = ["Ana", "Bruno", "Carla", "Davi", "Eva", "Fábio"];
+  const { jogadores } = await avancarAtePiramide(porta, sala, nomes);
+  await chegarNaRespostaPiramide(jogadores);
+  // Fábio não responde; os outros acertam numa ordem diferente da de entrada
+  const ordem = [jogadores[3], jogadores[0], jogadores[4], jogadores[1], jogadores[2]];
+  const [resultado] = await acertarNaOrdem(jogadores, sala, ordem);
+
+  assert.deepEqual(
+    resultado.subidas.map((s) => [s.nome, s.colocacao, s.saltos]),
+    [["Davi", 1, 4], ["Ana", 2, 3], ["Eva", 3, 2], ["Bruno", 4, 1], ["Carla", 5, 1]]
+  );
+  const fabio = resultado.jogadores.find((j) => j.nome === "Fábio");
+  assert.equal(fabio.posicao, 0);
+  assert.ok(!resultado.subidas.some((s) => s.nome === "Fábio"));
+  assert.equal(resultado.vencedorId, null);
+});
+
+test("quem caiu é esperado até o fim do tempo: a rodada não termina antes", async (t) => {
+  const { porta, sala, fechar } = await subirServidorDeTeste({ piramideTempoRespostaMs: 400 });
+  t.after(fechar);
+
+  const { jogadores } = await avancarAtePiramide(porta, sala, ["Ana", "Bruno", "Carla"]);
+  await chegarNaRespostaPiramide(jogadores);
+  const [ana, bruno, carla] = jogadores;
+  carla.cliente.fechar();
+
+  const certa = sala.piramideAtual.pergunta.indiceCorreto;
+  ana.cliente.enviar({ type: "responderPiramide", alternativaIndex: certa });
+  bruno.cliente.enviar({ type: "responderPiramide", alternativaIndex: certa });
+  await Promise.all([ana, bruno].map((j) => j.cliente.esperar("acertoPiramide")));
+  assert.equal(sala.estado, "piramide", "os dois conectados acertaram, mas a Carla ainda é esperada");
+
+  const resultado = await ana.cliente.esperar("resultadoRodadaPiramide", 2000);
+  assert.deepEqual(resultado.subidas.map((s) => s.nome), ["Ana", "Bruno"]);
+});
+
+test("quem volta no meio da pergunta recebe a mesma pergunta e o que já errou", async (t) => {
+  const { porta, sala, fechar } = await subirServidorDeTeste({ piramideTempoRespostaMs: 2000 });
+  t.after(fechar);
+
+  const { jogadores } = await avancarAtePiramide(porta, sala, ["Ana", "Bruno"]);
+  const [pergunta] = await chegarNaRespostaPiramide(jogadores);
+  const [ana] = jogadores;
+  const errada = (sala.piramideAtual.pergunta.indiceCorreto + 1) % 4;
+  ana.cliente.enviar({ type: "responderPiramide", alternativaIndex: errada });
   await ana.cliente.esperar("respostaErradaPiramide");
 
-  ana.cliente.enviar({ type: "responderPiramide", alternativaIndex: indiceErrado });
-  const erro = await ana.cliente.esperar("erroAcao");
-  assert.match(erro.mensagem, /já foi tentada/i);
+  ana.cliente.fechar();
+  const volta = criarCliente(porta);
+  t.after(() => volta.fechar());
+  await volta.aberto();
+  volta.enviar({ type: "reconectar", token: ana.token, codigoSala: sala.codigo });
+  const reenviada = await volta.esperar("perguntaPiramide");
+  const resposta = await volta.esperar("iniciarRespostaPiramide");
+
+  assert.equal(reenviada.pergunta, pergunta.pergunta);
+  assert.equal(reenviada.tempoLeituraMs, 0);
+  assert.deepEqual(resposta.erradas, [errada]);
+  assert.equal(resposta.acerto, null);
+  assert.ok(resposta.tempoLimiteMs > 0 && resposta.tempoLimiteMs <= 2000);
 });
 
-test("cada acerto sobe um andar, traz pergunta nova e avisa todo mundo quem subiu", async (t) => {
-  const { porta, sala, fechar } = await subirServidorDeTeste({ piramideAndares: 10 });
+// ---------- os ataques ----------
+
+test("ataque individual: o efeito chega só no alvo, na hora de responder", async (t) => {
+  const { porta, sala, fechar } = await subirServidorDeTeste();
+  t.after(fechar);
+
+  const { jogadores } = await avancarAtePiramide(porta, sala, ["Ana", "Bruno", "Carla"]);
+  const [ana, bruno, carla] = jogadores;
+  const escolhas = await Promise.all(jogadores.map((j) => j.cliente.esperar("escolhaAlvo")));
+  ana.cliente.enviar({ type: "escolherAlvoPoder", alvoId: "todos" });
+  assert.match((await ana.cliente.esperar("erroAcao")).mensagem, /últimos andares/i);
+
+  ana.cliente.enviar({ type: "escolherAlvoPoder", alvoId: bruno.jogadorId });
+  bruno.cliente.enviar({ type: "escolherAlvoPoder", alvoId: null });
+  carla.cliente.enviar({ type: "escolherAlvoPoder", alvoId: null });
+
+  await Promise.all(jogadores.map((j) => j.cliente.esperar("olheParaTv")));
+  const [ra, rb, rc] = await Promise.all(jogadores.map((j) => j.cliente.esperar("iniciarRespostaPiramide")));
+  assert.deepEqual(rb.efeitosAtivos.map((e) => [e.tipo, e.deNome]), [[escolhas[0].tipo, "Ana"]]);
+  assert.deepEqual(ra.efeitosAtivos, []);
+  assert.deepEqual(rc.efeitosAtivos, []);
+});
+
+test("ataque coletivo nos últimos andares: atinge todos os adversários e não quem atacou", async (t) => {
+  // com 5 andares coletivos numa pirâmide de 4, até o chão ataca todos
+  const { porta, sala, fechar } = await subirServidorDeTeste({ piramideAndaresColetivos: 5 });
+  t.after(fechar);
+
+  const { jogadores } = await avancarAtePiramide(porta, sala, ["Ana", "Bruno", "Carla"]);
+  const [ana, bruno, carla] = jogadores;
+  const escolhas = await Promise.all(jogadores.map((j) => j.cliente.esperar("escolhaAlvo")));
+  assert.equal(escolhas[0].coletivo, true);
+
+  ana.cliente.enviar({ type: "escolherAlvoPoder", alvoId: bruno.jogadorId });
+  assert.match((await ana.cliente.esperar("erroAcao")).mensagem, /todos/i);
+
+  ana.cliente.enviar({ type: "escolherAlvoPoder", alvoId: "todos" });
+  bruno.cliente.enviar({ type: "escolherAlvoPoder", alvoId: null });
+  carla.cliente.enviar({ type: "escolherAlvoPoder", alvoId: null });
+
+  const [ra, rb, rc] = await Promise.all(jogadores.map((j) => j.cliente.esperar("iniciarRespostaPiramide")));
+  assert.deepEqual(ra.efeitosAtivos, []);
+  assert.equal(rb.efeitosAtivos.length, 1);
+  assert.equal(rc.efeitosAtivos.length, 1);
+  assert.equal(rb.efeitosAtivos[0].tipo, escolhas[0].tipo);
+});
+
+// ---------- a vitória ----------
+
+test("dois chegam ao topo na mesma rodada: vence quem acertou primeiro, o outro fica em 2º", async (t) => {
+  const { porta, sala, fechar } = await subirServidorDeTeste({ piramideMaxPulos: 0, piramideSaltos: [4, 4] });
+  t.after(fechar);
+
+  const { jogadores } = await avancarAtePiramide(porta, sala, ["Ana", "Bruno", "Carla"]);
+  const [ana, bruno] = jogadores;
+  await chegarNaRespostaPiramide(jogadores);
+  const [resultado] = await acertarNaOrdem(jogadores, sala, [bruno, ana]);
+  assert.equal(resultado.vencedorId, bruno.jogadorId);
+
+  const vitoria = await ana.cliente.esperar("vencedorPiramide");
+  assert.equal(vitoria.vencedorNome, "Bruno");
+  const fim = await ana.cliente.esperar("fimDePartida", 2000);
+  assert.deepEqual(fim.classificacao.map((j) => j.nome), ["Bruno", "Ana", "Carla"]);
+  assert.deepEqual(fim.classificacao.map((j) => j.chegouAoTopo), [true, true, false]);
+  assert.equal(sala.estado, "fim");
+});
+
+test("depois da vitória o pódio vem sozinho, e ninguém mais responde", async (t) => {
+  const { porta, sala, fechar } = await subirServidorDeTeste();
   t.after(fechar);
 
   const { jogadores } = await avancarAtePiramide(porta, sala, ["Ana", "Bruno"]);
   const [ana, bruno] = jogadores;
-  const progressoAna = sala.piramideAtual.progresso.get(ana.jogadorId);
-  const posicaoAntes = progressoAna.posicao;
-
-  ana.cliente.enviar({ type: "responderPiramide", alternativaIndex: progressoAna.perguntaAtual.indiceCorreto });
-  const proxima = await ana.cliente.esperar("novaPerguntaPiramide");
-  const aviso = await bruno.cliente.esperar("progressoPiramide");
-
-  assert.ok(proxima.pergunta);
-  assert.equal(sala.piramideAtual.progresso.get(ana.jogadorId).posicao, posicaoAntes + 1);
-  assert.equal(aviso.subiuId, ana.jogadorId);
-  assert.equal(aviso.jogadores.find((j) => j.id === ana.jogadorId).posicao, posicaoAntes + 1);
-});
-
-// Com 1 andar e sem pulos, todo mundo larga do chão e um acerto ganha.
-const PIRAMIDE_DE_UM_ANDAR = { piramideAndares: 1, piramideMaxPulos: 0 };
-
-test("quem chega no topo primeiro vence, e o outro jogador para de poder responder", async (t) => {
-  const { porta, sala, fechar } = await subirServidorDeTeste(PIRAMIDE_DE_UM_ANDAR);
-  t.after(fechar);
-
-  const { jogadores } = await avancarAtePiramide(porta, sala, ["Ana", "Bruno"]);
-  const [ana, bruno] = jogadores;
-  const indiceCorretoAna = sala.piramideAtual.progresso.get(ana.jogadorId).perguntaAtual.indiceCorreto;
-
-  ana.cliente.enviar({ type: "responderPiramide", alternativaIndex: indiceCorretoAna });
-  const vitoria = await bruno.cliente.esperar("vencedorPiramide");
-
-  assert.equal(vitoria.vencedorNome, "Ana");
-  assert.equal(sala.estado, "vitoria_piramide");
+  await jogarPiramideAteVencer(jogadores, sala, ana);
+  await bruno.cliente.esperar("vencedorPiramide");
 
   bruno.cliente.enviar({ type: "responderPiramide", alternativaIndex: 0 });
-  const erro = await bruno.cliente.esperar("erroAcao");
-  assert.match(erro.mensagem, /não está em andamento|já terminou/i);
-});
+  assert.match((await bruno.cliente.esperar("erroAcao")).mensagem, /não está em andamento/i);
 
-test("depois da vitória o pódio vem sozinho, sem ninguém precisar apertar continuar", async (t) => {
-  const { porta, sala, fechar } = await subirServidorDeTeste(PIRAMIDE_DE_UM_ANDAR);
-  t.after(fechar);
-
-  const { jogadores } = await avancarAtePiramide(porta, sala, ["Ana", "Bruno"]);
-  const [ana, bruno] = jogadores;
-  const indiceCorretoAna = sala.piramideAtual.progresso.get(ana.jogadorId).perguntaAtual.indiceCorreto;
-
-  ana.cliente.enviar({ type: "responderPiramide", alternativaIndex: indiceCorretoAna });
   const fim = await bruno.cliente.esperar("fimDePartida", 2000);
-
-  assert.equal(sala.estado, "fim");
   assert.equal(fim.vencedorNome, "Ana");
-  assert.equal(fim.classificacao[0].nome, "Ana");
-  assert.equal(fim.classificacao[0].chegouAoTopo, true);
   assert.equal(fim.classificacao[0].colocacao, 1);
-  assert.equal(fim.classificacao[1].nome, "Bruno");
   assert.equal(fim.placarFinal.length, 2, "o placar de pontos vai junto, como história da partida");
 });
 

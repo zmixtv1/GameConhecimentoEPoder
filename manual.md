@@ -102,10 +102,10 @@ Terminada a sequência, o jogo segue normal e a pergunta aparece.
 
 | | Antes | Agora |
 |---|---|---|
-| Tamanho | 10 degraus | **8 andares** |
-| Largada | Pelo **lugar** no placar | Pelos **pontos** |
-| 1º lugar precisa de | 2 acertos | **4 acertos** |
-| Último precisa de | 10 acertos | **8 acertos** |
+| Tamanho | 10 degraus | **16 andares** |
+| Largada | Pelo **lugar** no placar | Pelos **pontos** (até o andar 5) |
+| Pergunta | Uma diferente para cada um | **A mesma para todos**, em rodadas |
+| Quanto sobe | 1 andar por acerto | **4, 3, 2 ou 1**, pela ordem de acerto |
 
 Antes, quem liderava por 10 pontos largava igual a quem liderava por 1000 — a pontuação
 não entrava na conta, só a ordem de chegada. E a vantagem era brutal: 2 acertos contra 10.
@@ -292,25 +292,46 @@ São seis.
 
 **A pontuação acumulada deixa de valer para ganhar.** Ela só decide **onde você começa**.
 
-A pirâmide tem 8 andares. Antes da corrida, a TV mostra os pontos de cada um virando o
+A pirâmide tem **16 andares**. Antes da corrida, a TV mostra os pontos de cada um virando o
 andar de largada: quem fez mais pontos já larga alguns andares acima — no máximo no
-andar 4. Quem ficou em último começa no chão.
+andar 5. Quem ficou em último começa no chão.
 
-Na prática: o primeiro colocado precisa de **4 respostas certas** para chegar ao topo, e o
-último precisa de **8**. É vantagem de verdade, mas não é partida ganha.
+A partir daí a corrida é em **rodadas**, e cada rodada tem três momentos:
 
-A partir daí, todo mundo corre ao mesmo tempo, cada um no seu ritmo, com suas próprias
-perguntas. **Cada acerto sobe um nível.**
+1. **Ataque.** Cada um usa o poder do andar em que está — não dá para escolher o poder,
+   só em quem usar. O chão congela, o andar 1 morde, o andar 2 traz névoa, e assim por
+   diante (o ícone aparece ao lado de cada número na TV). Os **andares 13, 14, 15 e 16
+   são vermelhos**: quem está neles ataca **todos** os adversários de uma vez.
+2. **Pergunta.** A **mesma pergunta para todos**, de qualquer tema e de qualquer nível.
+   São **10 segundos de leitura**, com as alternativas travadas — ninguém chuta sem ler —
+   e depois **20 segundos** para acertar.
+3. **Subida.** Quando todos acertam (ou o tempo acaba), a pirâmide aparece na TV em
+   tela cheia, com a resposta certa em cima. Os bichos sobem **um de cada vez**, na ordem
+   de acerto, e a pirâmide fica parada uns **5 segundos** antes da próxima rodada. No
+   ataque e na pergunta, a TV mostra só a rodada: a pergunta grande, o tempo e um cartão
+   por jogador com o andar e o poder daquele andar.
+
+| Ordem de acerto | Sobe |
+|---|---|
+| 1º | **4 andares** |
+| 2º | **3 andares** |
+| 3º | **2 andares** |
+| do 4º em diante | **1 andar** |
+| não acertou em 20s | não sobe |
 
 E aqui está a diferença que muda tudo: **nessa fase você pode errar e tentar de novo.** A
-alternativa errada fica marcada e você escolhe outra, até acertar. Errar não te derruba —
-só custa tempo.
+alternativa errada fica vermelha, o celular dá uma tremidinha e as outras travam por
+**1 segundo** — assim, tocar em todas sem ler não compensa. Errar não te derruba: só
+custa tempo, e tempo aqui é andar.
 
-Por isso a Pirâmide não premia quem sabe mais. Premia quem **insiste mais rápido**.
+Por isso a Pirâmide não premia só quem sabe mais. Premia quem **sabe mais rápido**.
 
-Na TV, os bichos sobem de nível em nível enquanto a corrida acontece, e a mesa inteira vê
-quem está prestes a chegar. **O primeiro que alcançar o topo vence a partida**, não
-importa quantos pontos tenha feito até ali.
+Quem cai no meio da pergunta ainda é esperado até o fim dos 20 segundos: se voltar a
+tempo, volta para a mesma pergunta, com o que já tinha errado.
+
+**O primeiro que alcançar o topo vence a partida**, não importa quantos pontos tenha feito
+até ali. Se dois chegarem ao topo na mesma rodada, vence quem acertou primeiro — nem que
+seja por milésimos. Não existe empate.
 
 ## O fim
 

@@ -10,6 +10,11 @@ function restante(sala, duracaoMs, inicio = sala._inicioFase) {
   return Math.max(0, duracaoMs - (Date.now() - inicio));
 }
 
+// a pirâmide com o andar de cada um agora
+function payloadPiramide(sala) {
+  return sala._payloadPiramide();
+}
+
 function resultadoDoJogador(sala, jogadorId) {
   return sala._resultadoAtual.porJogador.get(jogadorId) || sala._resultadoAtual.comum;
 }
@@ -45,7 +50,8 @@ function enviarEstadoAoJogador(sala, jogador) {
     }
 
     case "escolha_alvo": {
-      const tempoLimiteMs = restante(sala, cfg.tempoEscolhaAlvoMs);
+      if (sala._naPiramide()) enviar("iniciarPiramide", payloadPiramide(sala));
+      const tempoLimiteMs = restante(sala, sala._tempoEscolhaAlvoMs());
       const payload = sala._payloadEscolhaAlvo(id, tempoLimiteMs);
       // já escolheu o alvo antes de cair: só espera
       if (payload.precisaAlvo && sala.alvosEscolhidos.has(id)) {
@@ -57,6 +63,7 @@ function enviarEstadoAoJogador(sala, jogador) {
     }
 
     case "animacao_poderes": {
+      if (sala._naPiramide()) enviar("iniciarPiramide", payloadPiramide(sala));
       enviar("olheParaTv", { duracaoMs: restante(sala, sala._payloadAnimacao.duracaoMs) });
       break;
     }
@@ -132,22 +139,30 @@ function enviarEstadoAoJogador(sala, jogador) {
       break;
     }
 
-    case "piramide": {
-      enviar("iniciarPiramide", {
-        totalAndares: cfg.piramideAndares,
-        jogadores: sala._progressoPiramideParaTodos(),
+    case "piramide_leitura": {
+      enviar("perguntaPiramide", {
+        ...sala._payloadPerguntaPiramide,
+        tempoLeituraMs: restante(sala, cfg.piramideTempoLeituraMs),
       });
-      const p = sala.piramideAtual.progresso.get(id);
-      if (p && p.perguntaAtual) {
-        enviar("novaPerguntaPiramide", {
-          pergunta: p.perguntaAtual.pergunta,
-          categoria: p.perguntaAtual.categoria,
-          alternativas: p.perguntaAtual.alternativas,
-        });
-        for (const alternativaIndex of p.perguntaAtual.tentativasErradas) {
-          enviar("respostaErradaPiramide", { alternativaIndex });
-        }
-      }
+      break;
+    }
+
+    case "piramide": {
+      // a pergunta, o que ele já errou (e a trava que ainda falta) ou o acerto
+      enviar("perguntaPiramide", { ...sala._payloadPerguntaPiramide, tempoLeituraMs: 0 });
+      enviar("iniciarRespostaPiramide", sala._payloadRespostaPiramide(
+        id,
+        restante(sala, cfg.piramideTempoRespostaMs, sala.piramideAtual.pergunta.iniciadaEm)
+      ));
+      enviar("progressoRodadaPiramide", sala._progressoRodadaPiramide());
+      break;
+    }
+
+    case "piramide_subida": {
+      enviar("resultadoRodadaPiramide", {
+        ...sala._payloadSubida,
+        duracaoMs: restante(sala, sala._payloadSubida.duracaoMs),
+      });
       break;
     }
 
@@ -200,7 +215,8 @@ function enviarEstadoATv(sala) {
     }
 
     case "escolha_alvo": {
-      enviar("escolhaAlvo", { tempoLimiteMs: restante(sala, cfg.tempoEscolhaAlvoMs) });
+      if (sala._naPiramide()) enviar("iniciarPiramide", payloadPiramide(sala));
+      enviar("escolhaAlvo", sala._payloadEscolhaAlvoTv(restante(sala, sala._tempoEscolhaAlvoMs())));
       break;
     }
 
@@ -266,10 +282,35 @@ function enviarEstadoATv(sala) {
       break;
     }
 
-    case "piramide": {
-      enviar("iniciarPiramide", {
-        totalAndares: cfg.piramideAndares,
+    case "piramide_leitura": {
+      enviar("perguntaPiramide", {
+        ...sala._payloadPerguntaPiramide,
         jogadores: sala._progressoPiramideParaTodos(),
+        tempoLeituraMs: restante(sala, cfg.piramideTempoLeituraMs),
+      });
+      break;
+    }
+
+    case "piramide": {
+      enviar("perguntaPiramide", {
+        ...sala._payloadPerguntaPiramide,
+        jogadores: sala._progressoPiramideParaTodos(),
+        tempoLeituraMs: 0,
+      });
+      enviar("iniciarRespostaPiramide", {
+        tempoLimiteMs: restante(sala, cfg.piramideTempoRespostaMs, sala.piramideAtual.pergunta.iniciadaEm),
+      });
+      enviar("progressoRodadaPiramide", sala._progressoRodadaPiramide());
+      break;
+    }
+
+    case "piramide_subida": {
+      // a subida já aconteceu no servidor: a pirâmide volta com todos no lugar
+      // novo e fica na tela até a próxima rodada
+      enviar("iniciarPiramide", payloadPiramide(sala));
+      enviar("resultadoRodadaPiramide", {
+        ...sala._payloadSubida,
+        duracaoMs: restante(sala, sala._payloadSubida.duracaoMs),
       });
       break;
     }

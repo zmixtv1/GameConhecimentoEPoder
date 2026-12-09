@@ -507,12 +507,70 @@ input:focus { outline: 2px solid var(--cor-jogador); }
 .area-alternativas { position: relative; flex: 1; min-height: 0; display: flex; }
 
 /* ---------- Pirâmide ---------- */
+/* a errada fica vermelha e fora do jogo; as outras continuam valendo */
 .alternativa.errada-piramide {
   background: color-mix(in srgb, var(--vermelho) 20%, transparent);
   border-color: var(--vermelho);
   color: #b3202f;
   opacity: 0.6;
 }
+#alternativas .alternativa.errada-piramide { opacity: 0.6; }
+/* errou: a alternativa e o grid dão uma tremidinha */
+.tremer { animation: tremerErro 0.4s cubic-bezier(.36,.07,.19,.97) both !important; }
+#alternativas .alternativa.errada-piramide.tremer { opacity: 0.6; }
+@keyframes tremerErro {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-8px); }
+  40%, 60% { transform: translateX(8px); }
+}
+/* trava de 1s depois do erro: tudo apaga um pouco e uma barra esvazia */
+.trava-piramide {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 50%;
+  height: 10px;
+  margin-top: -5px;
+  z-index: 3;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.85), 0 6px 16px rgba(255, 71, 87, 0.35);
+  border-radius: 99px;
+  background: rgba(255, 71, 87, 0.18);
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.trava-piramide span { display: block; height: 100%; background: var(--vermelho); transform-origin: left; }
+.area-alternativas.travada .trava-piramide { opacity: 1; }
+.area-alternativas.travada .trava-piramide span { animation: esvaziarTrava var(--trava-ms, 1000ms) linear forwards; }
+/* a animação de entrada prende a opacidade dos botões: quem apaga é o grid */
+.area-alternativas.travada .alternativas { opacity: 0.45; filter: grayscale(70%); transition: opacity 0.15s ease; }
+@keyframes esvaziarTrava { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+/* acertou: a certa fica verde e o celular espera os outros */
+#alternativas .alternativa.certa-piramide {
+  opacity: 1;
+  filter: none;
+  border-color: var(--verde);
+  background: color-mix(in srgb, var(--verde) 18%, var(--glass-bg));
+  color: #0a7a3c;
+  box-shadow: 0 10px 30px rgba(46, 213, 115, 0.35);
+}
+.status-piramide {
+  flex: none;
+  margin: 10px auto 0;
+  padding: 8px 18px;
+  border-radius: 16px;
+  text-align: center;
+  background: var(--glass-bg);
+  border: 2px solid var(--verde);
+  color: #0a7a3c;
+  font-size: clamp(13px, 3.4vh, 17px);
+  line-height: 1.25;
+  animation: popStatus 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.status-piramide b { display: block; font-size: 1.1em; }
+.status-piramide small { color: var(--texto-suave, #64748b); font-weight: 600; }
+@keyframes popStatus { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
 /* tema da rodada, depois que a porta é decidida */
 .tema-escolhido {

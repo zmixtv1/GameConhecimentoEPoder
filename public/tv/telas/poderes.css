@@ -99,20 +99,20 @@
 
 /* ---- os efeitos, que acumulam no alvo ---- */
 #tela-animacao-poderes .status-congelamento {
-  border-color: #00d2d3 !important;
-  box-shadow: 0 0 50px rgba(0, 210, 211, 0.6) !important;
-  background: rgba(0, 210, 211, 0.12) !important;
+  border-color: var(--cor-congelamento) !important;
+  box-shadow: 0 0 50px rgba(14, 165, 233, 0.6) !important;
+  background: rgba(14, 165, 233, 0.12) !important;
   animation: tremerFrio 0.15s infinite alternate !important;
 }
 #tela-animacao-poderes .status-mordicadores {
-  border-color: #ff6b81 !important;
-  box-shadow: 0 0 40px rgba(255, 107, 129, 0.5) !important;
+  border-color: var(--cor-mordicadores) !important;
+  box-shadow: 0 0 40px rgba(249, 115, 22, 0.5) !important;
   animation: chacoalhar 0.1s infinite !important;
 }
 /* a Névoa borra o bicho e o nome - só existe durante esta animação */
 #tela-animacao-poderes .status-nevoa {
-  border-color: #94a3b8 !important;
-  box-shadow: 0 0 50px rgba(148, 163, 184, 0.6) !important;
+  border-color: var(--cor-nevoa) !important;
+  box-shadow: 0 0 50px rgba(139, 92, 246, 0.6) !important;
 }
 #tela-animacao-poderes .status-nevoa .player-avatar,
 #tela-animacao-poderes .status-nevoa .player-name {
@@ -165,3 +165,8 @@
   z-index: 90;
   pointer-events: none;
 }
+
+/* Pirâmide, zona vermelha: ataque em todos */
+#tela-animacao-poderes .poderes-banner.coletivo.mostrar { background: #800000; color: #fff; border-color: #5a0000; }
+#tela-animacao-poderes .poderes-banner.coletivo .nome-poder { color: #ffe27a; }
+.atacando-todos { box-shadow: 0 0 0 4px #800000, 0 0 30px rgba(128, 0, 0, 0.55) !important; }

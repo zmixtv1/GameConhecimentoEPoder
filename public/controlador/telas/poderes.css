@@ -246,6 +246,19 @@
 .alvo-btn.selecionada .alvo-avatar { animation: alvoTremer 0.4s ease 0.1s; }
 .alvo-btn.apagado { opacity: 0.38 !important; filter: grayscale(0.85); }
 @keyframes alvoPousar { to { transform: scale(1); } }
+
+/* Pirâmide, zona vermelha: um botão só, com todos os adversários dentro */
+.alvo-btn.alvo-todos {
+  --cor-alvo: #800000;
+  border-color: color-mix(in srgb, #800000 55%, white);
+  background:
+    linear-gradient(180deg, rgba(128, 0, 0, 0.22), rgba(128, 0, 0, 0.06) 75%),
+    var(--glass-bg);
+}
+.alvo-btn.alvo-todos .alvo-nome { color: #800000; }
+.alvo-todos-avatares { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.alvo-todos-avatares .alvo-avatar { --avatar: clamp(34px, 9vmin, 58px); }
+.alvo-btn.alvo-todos.selecionada .alvo-efeito { animation: alvoPousar 0.5s cubic-bezier(0.34, 1.8, 0.64, 1) forwards; }
 @keyframes alvoTremer {
   25% { transform: translateX(-3px) rotate(-6deg); }
   50% { transform: translateX(3px) rotate(6deg); }

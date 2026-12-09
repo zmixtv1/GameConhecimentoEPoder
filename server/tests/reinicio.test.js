@@ -5,6 +5,7 @@ const {
   criarCliente,
   entrarNaSala,
   completarLinking,
+  jogarPiramideAteVencer,
 } = require("./ajuda");
 
 const FASES_LONGAS = {
@@ -46,14 +47,7 @@ async function ateFimDePartida(porta, sala, nomes) {
 
   await Promise.all(jogadores.map((j) => j.cliente.esperar("largadaPiramide")));
   await Promise.all(jogadores.map((j) => j.cliente.esperar("iniciarPiramide")));
-  await Promise.all(jogadores.map((j) => j.cliente.esperar("novaPerguntaPiramide")));
-  const vencedor = jogadores[0];
-  const passos = sala.cfg.piramideAndares - sala.piramideAtual.progresso.get(vencedor.jogadorId).posicao;
-  for (let i = 0; i < passos; i++) {
-    const p = sala.piramideAtual.progresso.get(vencedor.jogadorId);
-    vencedor.cliente.enviar({ type: "responderPiramide", alternativaIndex: p.perguntaAtual.indiceCorreto });
-    if (i < passos - 1) await vencedor.cliente.esperar("novaPerguntaPiramide");
-  }
+  await jogarPiramideAteVencer(jogadores, sala, jogadores[0]);
   // depois da vitória o pódio vem sozinho
   await Promise.all(jogadores.map((j) => j.cliente.esperar("vencedorPiramide", 3000)));
   await Promise.all(jogadores.map((j) => j.cliente.esperar("fimDePartida", 3000)));

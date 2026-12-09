@@ -1,5 +1,9 @@
 :root {
   color-scheme: light;
+  /* uma cor para cada poder, igual na TV e no celular */
+  --cor-congelamento: #0ea5e9;
+  --cor-mordicadores: #f97316;
+  --cor-nevoa: #8b5cf6;
   --bg: #f8fafc;
   --surface: #ffffff;
   --ink: #0f172a;

@@ -185,7 +185,7 @@
       </div>
       <div class="lg-regra glass-panel" id="lg-regra-2">
         <span class="num">2</span><span class="icone-regra">✅</span>
-        <div><b>Cada acerto = +1 andar</b><small>Na corrida, toda resposta certa te faz subir</small></div>
+        <div><b>Quem acerta primeiro sobe mais</b><small>1º sobe 4, 2º sobe 3, 3º sobe 2, os demais 1</small></div>
       </div>
       <div class="lg-regra glass-panel" id="lg-regra-3">
         <span class="num">3</span><span class="icone-regra">🏆</span>
@@ -194,9 +194,26 @@
     </footer>
   </div>
 
-  <div id="tela-piramide" class="tela oculto">
-    <div class="cr-titulo">Pirâmide do Conhecimento!</div>
+  <!-- Pirâmide: em "rodada" a tela é da pergunta (ataque, leitura, resposta);
+       em "subida" a pirâmide ocupa a tela toda -->
+  <div id="tela-piramide" class="tela oculto" data-modo="rodada">
+    <div class="cr-titulo" id="cr-titulo">Pirâmide do Conhecimento!</div>
+    <section class="cr-painel" id="cr-painel" data-fase="legenda">
+      <div class="cr-topo">
+        <p class="cr-rodada" id="cr-rodada"></p>
+        <p class="cr-categoria" id="cr-categoria"></p>
+      </div>
+      <h2 class="cr-pergunta" id="cr-pergunta"></h2>
+      <div class="cr-timer oculto" id="cr-timer">
+        <span class="cr-timer-rotulo" id="cr-timer-rotulo"></span>
+        <span class="cr-timer-numero" id="cr-timer-numero"></span>
+        <span class="cr-timer-barra"><i></i></span>
+      </div>
+      <ul class="cr-regras" id="cr-regras"></ul>
+      <ul class="cr-jogadores" id="cr-jogadores"></ul>
+    </section>
     <section class="cr-area" id="cr-area"></section>
+    <aside class="cr-legenda" id="cr-legenda" aria-label="Poderes de cada andar"></aside>
     <div class="cr-status" id="cr-status" role="status" aria-live="polite"></div>
   </div>
 

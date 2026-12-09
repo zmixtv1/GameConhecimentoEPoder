@@ -197,7 +197,9 @@
       <p class="fase-leitura oculto" id="fase-leitura">Leia com atenção... <span id="contagem-leitura"></span></p>
       <div class="area-alternativas oculto" id="area-alternativas">
         <div class="alternativas" id="alternativas"></div>
+        <div class="trava-piramide" aria-hidden="true"><span></span></div>
       </div>
+      <p class="status-piramide oculto" id="status-piramide" role="status" aria-live="polite"></p>
     </div>
   </section>
 
@@ -338,21 +340,6 @@
       <button id="botao-continuar-sorting" class="btn-primario" type="button">Continuar</button>
       <p class="status oculto" id="status-continuar-sorting" data-curto></p>
     </footer>
-  </section>
-
-  <!-- PIRÂMIDE -->
-  <section id="tela-piramide" class="tela oculto">
-    <header class="cabecalho">
-      <div class="player-identity glass-panel" data-identidade></div>
-      <div class="cabecalho-texto">
-        <p class="ajuda ajuda-mini"><span id="piramide-andar">Chão</span> · <span class="categoria" id="piramide-categoria"></span></p>
-        <h2 class="pergunta-texto" id="piramide-pergunta"></h2>
-      </div>
-      <div class="cabecalho-vazio"></div>
-    </header>
-    <div class="corpo corpo-grade">
-      <div class="alternativas" id="piramide-alternativas"></div>
-    </div>
   </section>
 
   <section id="tela-fim" class="tela oculto">
