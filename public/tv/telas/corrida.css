@@ -14,14 +14,66 @@
 }
 #tela-piramide .cr-titulo { grid-area: titulo; }
 #tela-piramide .cr-area,
-#tela-piramide .cr-painel { grid-area: palco; }
+#tela-piramide .cr-painel,
+#tela-piramide .cr-legenda { grid-area: palco; }
 #tela-piramide .cr-status { grid-area: status; }
 
 /* dois modos: na rodada a tela é da pergunta; na subida, da pirâmide.
    A área da pirâmide fica no layout nos dois, para poder ser medida. */
 #tela-piramide[data-modo="rodada"] .cr-area,
 #tela-piramide[data-modo="rodada"] .p3d-overlay { visibility: hidden; }
-#tela-piramide[data-modo="subida"] .cr-painel { display: none; }
+#tela-piramide[data-modo="subida"] .cr-painel,
+#tela-piramide[data-modo="rodada"] .cr-legenda { display: none; }
+
+/* card ao lado da pirâmide: o fundo de cada botão é a cor do poder */
+#tela-piramide .cr-legenda {
+  justify-self: end;
+  align-self: start;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1vh, 12px);
+  width: clamp(230px, 17vw, 320px);
+  padding: clamp(12px, 1.6vh, 20px);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+  animation: crEntrar 0.5s ease-out;
+}
+.cr-legenda-titulo {
+  margin: 0 0 2px;
+  font-size: clamp(13px, 1.7vh, 18px);
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #64748b;
+  text-align: center;
+}
+.cr-legenda-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(8px, 1.2vh, 14px) 14px;
+  border-radius: 16px;
+  background: var(--cor-poder);
+  color: #fff;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.15);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+.cr-legenda-item.vermelha { background: #800000; }
+.cr-legenda-icone {
+  display: grid;
+  place-items: center;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: clamp(20px, 2.8vh, 30px);
+  text-shadow: none;
+}
+.cr-legenda-texto { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
+.cr-legenda-texto b { font-size: clamp(16px, 2.3vh, 24px); }
+.cr-legenda-texto small { font-size: clamp(12px, 1.6vh, 17px); font-weight: 700; opacity: 0.95; }
 #tela-piramide[data-modo="subida"] .cr-area { animation: crEntrar 0.5s ease-out; }
 @keyframes crEntrar { from { opacity: 0; transform: scale(0.96); } }
 

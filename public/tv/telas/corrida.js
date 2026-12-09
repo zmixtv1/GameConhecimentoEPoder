@@ -9,6 +9,7 @@
 window.TelaCorrida = (() => {
   const ICONE_PODER = { congelamento: "🧊", mordicadores: "😬", nevoa: "🌫️" };
   const NOME_PODER = { congelamento: "Congelamento", mordicadores: "Mordicadores", nevoa: "Névoa" };
+  const COR_PODER = { congelamento: "azul", mordicadores: "laranja", nevoa: "roxo" };
   const NOME_NIVEL = { facil: "Fácil", medio: "Médio", dificil: "Difícil" };
 
   let piramide = null;
@@ -93,7 +94,27 @@ window.TelaCorrida = (() => {
     }
     marcarConexao(payload.jogadores);
     tela.dataset.modo = "rodada";
+    montarLegenda();
     legenda();
+  }
+
+  // o card ao lado da pirâmide: cada poder com a sua cor, e a zona vermelha
+  function montarLegenda() {
+    const itens = poderesPorAndar.map((p) => {
+      const item = el("div", `cr-legenda-item poder-${p}`);
+      item.append(el("span", "cr-legenda-icone", ICONE_PODER[p]),
+        el("span", "cr-legenda-texto", ""));
+      item.lastChild.append(el("b", "", NOME_PODER[p]), el("small", "", `cor ${COR_PODER[p]}`));
+      return item;
+    });
+    if (andaresColetivos > 0) {
+      const item = el("div", "cr-legenda-item vermelha");
+      item.append(el("span", "cr-legenda-icone", "🔴"), el("span", "cr-legenda-texto", ""));
+      item.lastChild.append(el("b", "", "Ataque em todos"),
+        el("small", "", `cor vermelha · andar ${totalAndares - andaresColetivos + 1}+`));
+      itens.push(item);
+    }
+    $("cr-legenda").replaceChildren(el("p", "cr-legenda-titulo", "Poder de cada andar"), ...itens);
   }
 
   function garantir(payload, ordem) {

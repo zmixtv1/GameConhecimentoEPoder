@@ -290,7 +290,8 @@ uma partida de verdade com gente na sala; depois disso os itens saem deste arqui
 - [~] **Uma cor para cada poder**, igual na TV e no celular: 🧊 Congelamento azul,
       😬 Mordicadores laranja, 🌫️ Névoa roxa (`--cor-congelamento`, `--cor-mordicadores`
       e `--cor-nevoa` em `tv.css`). Cada andar da pirâmide é pintado com a cor do seu
-      poder (a zona vermelha continua vermelha). Aparece também nos números, nos cartões e na
+      poder (a zona vermelha continua vermelha). Na subida, um card ao lado da pirâmide mostra cada poder
+      num botão com o fundo da sua cor, e a zona vermelha. Aparece também nos números, nos cartões e na
       legenda do ataque.
 
 - [~] **Tempo para escolher o alvo na Pirâmide: 10 s** (nas rodadas normais continuam 20 s),
