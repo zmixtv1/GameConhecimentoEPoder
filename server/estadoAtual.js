@@ -305,8 +305,13 @@ function enviarEstadoATv(sala) {
     }
 
     case "piramide_subida": {
-      // a subida já aconteceu no servidor: a pirâmide volta com todos no lugar novo
+      // a subida já aconteceu no servidor: a pirâmide volta com todos no lugar
+      // novo e fica na tela até a próxima rodada
       enviar("iniciarPiramide", payloadPiramide(sala));
+      enviar("resultadoRodadaPiramide", {
+        ...sala._payloadSubida,
+        duracaoMs: restante(sala, sala._payloadSubida.duracaoMs),
+      });
       break;
     }
 

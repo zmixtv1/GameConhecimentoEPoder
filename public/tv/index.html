@@ -194,20 +194,24 @@
     </footer>
   </div>
 
-  <div id="tela-piramide" class="tela oculto">
-    <div class="cr-titulo">Pirâmide do Conhecimento!</div>
-    <aside class="cr-painel glass-panel" id="cr-painel" data-fase="legenda">
-      <p class="cr-rodada" id="cr-rodada"></p>
-      <p class="cr-categoria" id="cr-categoria"></p>
+  <!-- Pirâmide: em "rodada" a tela é da pergunta (ataque, leitura, resposta);
+       em "subida" a pirâmide ocupa a tela toda -->
+  <div id="tela-piramide" class="tela oculto" data-modo="rodada">
+    <div class="cr-titulo" id="cr-titulo">Pirâmide do Conhecimento!</div>
+    <section class="cr-painel" id="cr-painel" data-fase="legenda">
+      <div class="cr-topo">
+        <p class="cr-rodada" id="cr-rodada"></p>
+        <p class="cr-categoria" id="cr-categoria"></p>
+      </div>
       <h2 class="cr-pergunta" id="cr-pergunta"></h2>
-      <div class="cr-resposta oculto" id="cr-resposta"></div>
       <div class="cr-timer oculto" id="cr-timer">
         <span class="cr-timer-rotulo" id="cr-timer-rotulo"></span>
         <span class="cr-timer-numero" id="cr-timer-numero"></span>
         <span class="cr-timer-barra"><i></i></span>
       </div>
-      <ol class="cr-ordem" id="cr-ordem"></ol>
-    </aside>
+      <ul class="cr-regras" id="cr-regras"></ul>
+      <ul class="cr-jogadores" id="cr-jogadores"></ul>
+    </section>
     <section class="cr-area" id="cr-area"></section>
     <div class="cr-status" id="cr-status" role="status" aria-live="polite"></div>
   </div>

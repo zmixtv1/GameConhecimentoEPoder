@@ -7,20 +7,29 @@
   width: 100%;
   height: calc(100vh - 80px);
   display: grid;
-  grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.6fr);
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr) auto;
-  grid-template-areas:
-    "titulo titulo"
-    "painel area"
-    "status status";
-  gap: clamp(8px, 1.6vh, 20px) clamp(12px, 2vw, 32px);
+  grid-template-areas: "titulo" "palco" "status";
+  gap: clamp(8px, 1.6vh, 20px);
 }
 #tela-piramide .cr-titulo { grid-area: titulo; }
-#tela-piramide .cr-area { grid-area: area; }
+#tela-piramide .cr-area,
+#tela-piramide .cr-painel { grid-area: palco; }
 #tela-piramide .cr-status { grid-area: status; }
+
+/* dois modos: na rodada a tela é da pergunta; na subida, da pirâmide.
+   A área da pirâmide fica no layout nos dois, para poder ser medida. */
+#tela-piramide[data-modo="rodada"] .cr-area,
+#tela-piramide[data-modo="rodada"] .p3d-overlay { visibility: hidden; }
+#tela-piramide[data-modo="subida"] .cr-painel { display: none; }
+#tela-piramide[data-modo="subida"] .cr-area { animation: crEntrar 0.5s ease-out; }
+@keyframes crEntrar { from { opacity: 0; transform: scale(0.96); } }
 
 #tela-piramide .cr-titulo {
   justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   padding: 12px 28px;
   border-radius: 50px;
   font-size: clamp(18px, 3vh, 30px);
@@ -32,6 +41,11 @@
   border: 2px solid rgba(241, 196, 15, 0.6);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
 }
+/* na subida o título vira a resposta certa */
+#tela-piramide .cr-titulo.resposta { padding: 8px 32px; border: 3px solid #2ed573; background: #eafff2; border-radius: 24px; }
+#tela-piramide[data-modo="rodada"] .cr-titulo.resposta { display: none; }
+.cr-titulo.resposta small { font-size: clamp(12px, 1.6vh, 16px); color: #0a7a3c; letter-spacing: 1.5px; }
+.cr-titulo.resposta b { font-size: clamp(20px, 3.4vh, 38px); color: #0a7a3c; text-transform: none; letter-spacing: 0; line-height: 1.15; animation: crSurgir 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
 
 #tela-piramide .cr-area { position: relative; min-height: 0; }
 
@@ -42,7 +56,7 @@
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.92);
   color: var(--ink);
-  font-size: clamp(16px, 2.4vh, 26px);
+  font-size: clamp(16px, 2.6vh, 30px);
   font-weight: 800;
   text-align: center;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
@@ -55,24 +69,26 @@
 }
 @keyframes crVitoria { 40% { transform: scale(1.12); } }
 
-/* ---------- painel da rodada (à esquerda da pirâmide) ---------- */
+/* ---------- painel da rodada (tela cheia) ---------- */
 #tela-piramide .cr-painel {
-  grid-area: painel;
-  align-self: center;
+  justify-self: center;
+  width: min(1400px, 100%);
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: clamp(6px, 1.2vh, 14px);
-  max-height: 100%;
+  justify-content: center;
+  gap: clamp(10px, 2.2vh, 28px);
   overflow: hidden;
-  padding: clamp(16px, 2.4vh, 30px) clamp(16px, 1.6vw, 28px);
-  border-radius: 28px;
-  text-align: left;
+  padding: clamp(18px, 3vh, 40px) clamp(20px, 3vw, 56px);
+  border-radius: 32px;
+  text-align: center;
   background: rgba(255, 255, 255, 0.9);
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08);
 }
+.cr-topo { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; }
 .cr-rodada {
   margin: 0;
-  font-size: clamp(13px, 1.8vh, 20px);
+  font-size: clamp(14px, 2.2vh, 24px);
   font-weight: 900;
   letter-spacing: 1.5px;
   text-transform: uppercase;
@@ -80,36 +96,23 @@
 }
 .cr-categoria {
   margin: 0;
-  align-self: flex-start;
-  padding: 3px 12px;
+  padding: 4px 16px;
   border-radius: 99px;
   background: rgba(241, 196, 15, 0.18);
   color: #8a6a00;
-  font-size: clamp(12px, 1.7vh, 18px);
+  font-size: clamp(14px, 2vh, 22px);
   font-weight: 800;
 }
 .cr-categoria:empty { display: none; }
 .cr-pergunta {
   margin: 0;
   color: var(--ink);
-  font-size: clamp(20px, 3.4vh, 40px);
+  font-size: clamp(26px, 5vh, 58px);
   font-weight: 900;
-  line-height: 1.18;
+  line-height: 1.15;
 }
 #cr-painel[data-fase="ataque"] .cr-pergunta,
-#cr-painel[data-fase="legenda"] .cr-pergunta { font-size: clamp(18px, 2.8vh, 32px); color: #475569; }
-
-.cr-resposta {
-  display: flex;
-  flex-direction: column;
-  padding: 10px 16px;
-  border-radius: 16px;
-  border: 3px solid #2ed573;
-  background: rgba(46, 213, 115, 0.12);
-  animation: crSurgir 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.cr-resposta small { font-size: clamp(11px, 1.5vh, 15px); font-weight: 800; color: #0a7a3c; text-transform: uppercase; letter-spacing: 1px; }
-.cr-resposta b { font-size: clamp(18px, 3vh, 34px); color: #0a7a3c; line-height: 1.15; }
+#cr-painel[data-fase="legenda"] .cr-pergunta { font-size: clamp(22px, 4vh, 44px); color: #475569; }
 
 /* contagem: na leitura, dourada; na resposta, verde e depois vermelha no fim */
 .cr-timer {
@@ -118,24 +121,27 @@
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
-  gap: 4px 12px;
+  gap: 6px 18px;
+  width: min(900px, 100%);
+  margin: 0 auto;
+  text-align: left;
 }
 .cr-timer.resposta { --cor: #2ed573; }
 .cr-timer.ataque { --cor: #8e44ad; }
 .cr-timer.urgente { --cor: #ff4757; }
-.cr-timer-rotulo { font-size: clamp(13px, 1.8vh, 20px); font-weight: 800; color: #64748b; }
+.cr-timer-rotulo { font-size: clamp(15px, 2.2vh, 26px); font-weight: 800; color: #64748b; }
 .cr-timer-numero {
   grid-row: span 2;
   min-width: 1.6em;
   text-align: center;
-  font-size: clamp(34px, 6vh, 72px);
+  font-size: clamp(44px, 9vh, 110px);
   font-weight: 900;
   line-height: 1;
   color: var(--cor);
   font-variant-numeric: tabular-nums;
 }
 .cr-timer.urgente .cr-timer-numero { animation: crPulso 1s ease-in-out infinite; }
-.cr-timer-barra { height: 10px; border-radius: 99px; background: rgba(15, 23, 42, 0.08); overflow: hidden; }
+.cr-timer-barra { height: 14px; border-radius: 99px; background: rgba(15, 23, 42, 0.08); overflow: hidden; }
 .cr-timer-barra i {
   display: block;
   height: 100%;
@@ -145,43 +151,72 @@
   transition: width 0.1s linear;
 }
 
-/* quem acertou, na ordem (ou as regras, antes da pergunta) */
-.cr-ordem {
+/* regras / legenda dos poderes */
+.cr-regras {
   margin: 0;
   padding: 0;
   list-style: none;
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-height: 0;
-  overflow: hidden;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
 }
+.cr-regras:empty { display: none; }
 .cr-regra {
-  padding: 6px 12px;
-  border-radius: 12px;
-  background: rgba(15, 23, 42, 0.04);
+  padding: 8px 18px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.05);
   color: #334155;
-  font-size: clamp(14px, 2vh, 22px);
+  font-size: clamp(15px, 2.3vh, 26px);
   font-weight: 800;
 }
 .cr-regra.vermelha { background: #800000; color: #fff; }
-.cr-acerto {
-  --cor: #94a3b8;
+
+/* um cartão por jogador: andar, poder do andar ou ordem de acerto */
+.cr-jogadores {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 5px 12px;
-  border-radius: 14px;
-  border: 2px solid color-mix(in srgb, var(--cor) 60%, white);
-  background: color-mix(in srgb, var(--cor) 14%, white);
-  font-size: clamp(14px, 2.1vh, 24px);
-  font-weight: 900;
-  color: var(--ink);
-  animation: crSurgir 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(8px, 1.4vw, 18px);
 }
-.cr-acerto-ordem { min-width: 2em; color: #b8860b; }
-.cr-acerto-bicho { font-size: 1.2em; }
-.cr-acerto-nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cr-jogador {
+  --cor: #94a3b8;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas: "bicho nome" "bicho andar" "extra extra";
+  align-items: center;
+  gap: 2px 10px;
+  min-width: clamp(150px, 14vw, 220px);
+  padding: 10px 14px;
+  border-radius: 18px;
+  border: 3px solid color-mix(in srgb, var(--cor) 60%, white);
+  background: color-mix(in srgb, var(--cor) 12%, white);
+  text-align: left;
+  transition: transform 0.3s, background 0.3s;
+}
+.cr-jogador.zona-vermelha { border-color: #800000; }
+.cr-jogador.acertou { background: #eafff2; border-color: #2ed573; animation: crSurgir 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.cr-jogador.desconectado { opacity: 0.45; filter: grayscale(1); }
+.cr-jogador-bicho { grid-area: bicho; font-size: clamp(30px, 5vh, 54px); line-height: 1; }
+.cr-jogador-nome { grid-area: nome; font-size: clamp(15px, 2.2vh, 24px); font-weight: 900; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cr-jogador-andar { grid-area: andar; font-size: clamp(13px, 1.8vh, 19px); font-weight: 800; color: #64748b; }
+.cr-jogador.zona-vermelha .cr-jogador-andar { color: #800000; }
+.cr-jogador-extra { grid-area: extra; margin-top: 6px; padding: 4px 10px; border-radius: 10px; font-size: clamp(13px, 1.9vh, 20px); font-weight: 800; text-align: center; }
+.cr-jogador-extra:empty { display: none; }
+.cr-jogador-extra.poder { background: #f3e8ff; color: #6b21a8; }
+.cr-jogador.zona-vermelha .cr-jogador-extra.poder { background: #800000; color: #fff; }
+.cr-jogador-extra.pensando { background: rgba(15, 23, 42, 0.05); color: #64748b; }
+.cr-jogador-extra.acertou { background: #2ed573; color: #fff; }
+
+/* com a pirâmide em tela cheia, os bichos crescem para serem vistos de longe */
+#tela-piramide .p3d-animal .p3d-icone { font-size: calc(var(--emoji) * 1.45); }
+
+/* na subida: quem ainda vai subir espera apagadinho; quem sobe ganha destaque */
+#tela-piramide .p3d-animal.esperando { opacity: 0.8; }
+#tela-piramide .p3d-animal.ativo { z-index: 5; filter: drop-shadow(0 0 14px rgba(241, 196, 15, 0.95)); }
 
 /* selinho em cima do bicho: ordem de acerto, e depois quanto ele subiu */
 .cr-marca {
@@ -194,7 +229,7 @@
   background: #fff;
   border: 2px solid #f1c40f;
   color: #8a6a00;
-  font-size: max(12px, calc(var(--emoji) * 0.32));
+  font-size: max(14px, calc(var(--emoji) * 0.36));
   font-weight: 900;
   line-height: 1.2;
   white-space: nowrap;

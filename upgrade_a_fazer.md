@@ -281,5 +281,11 @@ uma partida de verdade com gente na sala; depois disso os itens saem deste arqui
       mostra primeiro os ataques coletivos e depois os individuais, em cada grupo do andar
       mais alto para o mais baixo. Quem não quiser atacar pode deixar o tempo acabar.
 
+- [~] **TV da Pirâmide em dois momentos.** No ataque e na pergunta, a tela é da rodada
+      (pergunta grande, tempo e um cartão por jogador com andar e poder). A pirâmide só
+      aparece na subida, em tela cheia, com os rótulos e os ícones de poder maiores; os
+      bichos sobem um de cada vez, na ordem de acerto, e ela fica 5 s parada antes da
+      próxima rodada (`piramideSubidaFechamentoMs`).
+
 - [~] **Tempo para escolher o alvo na Pirâmide: 10 s** (nas rodadas normais continuam 20 s),
       porque a escolha acontece em toda rodada. Ajustável em `piramideTempoAlvoMs`.

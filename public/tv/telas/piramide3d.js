@@ -10,7 +10,7 @@ window.Piramide3D = (() => {
   const AVANCO_BORDA = 0.25; // quanto o bicho fica para fora do degrau, em blocos
   const ALTURA_PULO = 1.1; // fração da altura do andar no arco do pulo
   const ALTURA_ROTULOS = 1.5;
-  const ESPACO_ROTULOS = 70;
+  const ESPACO_ROTULOS = 120;
 
   function el(tag, classe, texto) {
     const e = document.createElement(tag);
@@ -35,6 +35,13 @@ window.Piramide3D = (() => {
   // area: o espaço onde a pirâmide é desenhada
   // andaresVermelhos: os últimos N andares (contando o topo) ficam vermelhos
   // iconeDoAndar(pos): ícone opcional ao lado do número de cada andar
+  // com a aba escondida o navegador para o requestAnimationFrame: a subida
+  // seguiria travada, então anda por timer até a aba voltar
+  function proximoQuadro(fn) {
+    if (document.hidden) setTimeout(() => fn(performance.now()), 50);
+    else requestAnimationFrame(fn);
+  }
+
   function criar({
     raiz, area, totalAndares, comRotulos = true,
     larguraEmBlocos = totalAndares * 1.45, alturaEmBlocos = totalAndares * 1.2, maxBloco = 96,
@@ -240,13 +247,13 @@ window.Piramide3D = (() => {
           const z = ini.z + (fim.z - ini.z) * e + arco;
           const chaoZ = e < 0.5 ? ini.z : fim.z;
           aplicarPosicao(s, { x, y, z }, { x, y, z: chaoZ }, z - chaoZ);
-          if (t < 1) requestAnimationFrame(frame);
+          if (t < 1) proximoQuadro(frame);
           else {
             s.nivel = destino;
             resolve(true);
           }
         }
-        requestAnimationFrame(frame);
+        proximoQuadro(frame);
       });
     }
 
@@ -261,10 +268,10 @@ window.Piramide3D = (() => {
           const t = Math.min(1, (agora - t0) / duracao);
           const arco = Math.sin(Math.PI * t) * bz * 0.7;
           aplicarPosicao(s, { ...base, z: base.z + arco }, base, arco);
-          if (t < 1) requestAnimationFrame(frame);
+          if (t < 1) proximoQuadro(frame);
           else resolve(true);
         }
-        requestAnimationFrame(frame);
+        proximoQuadro(frame);
       });
     }
 

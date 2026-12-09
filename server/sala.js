@@ -84,12 +84,13 @@ const PADROES = {
   piramideTempoLeituraMs: 10000,
   piramideTempoRespostaMs: 20000,
   piramideTravaErroMs: 1000, // depois de um erro, as alternativas travam por esse tempo
-  // A TV anima as subidas da rodada: mostra a resposta certa, solta um bicho
-  // por vez (um pouco depois do anterior) e cada andar leva um pulo.
+  // A pirâmide só aparece na TV na subida, ocupando a tela: mostra a resposta
+  // certa, os bichos sobem um de cada vez na ordem de acerto (uma pausa antes
+  // de cada um, um pulo por andar) e ela fica parada uns segundos no fim.
   piramideSubidaAberturaMs: 1800,
-  piramideSubidaPorJogadorMs: 450,
-  piramideSubidaPorAndarMs: 450,
-  piramideSubidaFechamentoMs: 1500,
+  piramideSubidaPorJogadorMs: 700,
+  piramideSubidaPorAndarMs: 420,
+  piramideSubidaFechamentoMs: 5000,
 
   pausaAposPortaMs: 2500, // tempo pra ler "o tema escolhido foi..."
   // quando alguém garante a porta, a votação é cortada e a tela do tema aparece
@@ -2043,19 +2044,28 @@ class Sala {
     });
 
     const vencedorId = subidas.find((s) => s.para >= topo)?.id ?? null;
-    const maiorSalto = Math.max(0, ...subidas.map((s) => s.saltos));
+    // na TV um sobe de cada vez, na ordem de acerto: a duração soma a subida
+    // de todos, mais a pausa antes de cada um e os segundos parada no fim
+    const andaresSubidos = subidas.reduce((soma, s) => soma + s.saltos, 0);
     const duracaoMs =
       c.piramideSubidaAberturaMs + subidas.length * c.piramideSubidaPorJogadorMs +
-      maiorSalto * c.piramideSubidaPorAndarMs + c.piramideSubidaFechamentoMs;
+      andaresSubidos * c.piramideSubidaPorAndarMs + c.piramideSubidaFechamentoMs;
 
     const payload = {
       rodada: this.piramideAtual.rodada,
       respostaCorretaIndex: pergunta.indiceCorreto,
+      respostaCorreta: pergunta.alternativas[pergunta.indiceCorreto],
       subidas,
       jogadores: this._progressoPiramideParaTodos(),
       totalAndares: topo,
       vencedorId,
       duracaoMs,
+      // para a TV animar no mesmo ritmo que o servidor conta
+      tempos: {
+        aberturaMs: c.piramideSubidaAberturaMs,
+        porJogadorMs: c.piramideSubidaPorJogadorMs,
+        porAndarMs: c.piramideSubidaPorAndarMs,
+      },
     };
     this._payloadSubida = payload;
     this._inicioFase = Date.now();

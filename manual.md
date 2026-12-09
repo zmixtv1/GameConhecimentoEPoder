@@ -305,8 +305,11 @@ A partir daí a corrida é em **rodadas**, e cada rodada tem três momentos:
 2. **Pergunta.** A **mesma pergunta para todos**, de qualquer tema e de qualquer nível.
    São **10 segundos de leitura**, com as alternativas travadas — ninguém chuta sem ler —
    e depois **20 segundos** para acertar.
-3. **Subida.** Quando todos acertam (ou o tempo acaba), todo mundo sobe junto, pela
-   ordem de acerto:
+3. **Subida.** Quando todos acertam (ou o tempo acaba), a pirâmide aparece na TV em
+   tela cheia, com a resposta certa em cima. Os bichos sobem **um de cada vez**, na ordem
+   de acerto, e a pirâmide fica parada uns **5 segundos** antes da próxima rodada. No
+   ataque e na pergunta, a TV mostra só a rodada: a pergunta grande, o tempo e um cartão
+   por jogador com o andar e o poder daquele andar.
 
 | Ordem de acerto | Sobe |
 |---|---|

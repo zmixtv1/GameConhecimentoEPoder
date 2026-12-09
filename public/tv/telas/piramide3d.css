@@ -82,7 +82,7 @@
   background: rgba(255, 255, 255, 0.92);
   border: 1px solid #e2d5bd;
   color: #6b5a3e;
-  font-size: calc(var(--b) * 0.3);
+  font-size: max(15px, calc(var(--b) * 0.36));
   font-weight: 900;
   text-align: center;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
@@ -91,7 +91,7 @@
 .p3d-rotulo.topo span { background: #fff6d6; border-color: #f5c518; color: #8a6a00; }
 .p3d-rotulo.vermelho span { background: #800000; border-color: #5a0000; color: #fff; }
 .p3d-rotulo.topo.vermelho span { background: #800000; border-color: #f5c518; color: #ffe27a; }
-.p3d-rotulo-icone { font-style: normal; margin-left: 0.25em; font-size: 0.85em; }
+.p3d-rotulo-icone { font-style: normal; margin-left: 0.3em; font-size: 1.15em; }
 .p3d-rotulo.chao span { background: rgba(241, 245, 249, 0.95); border-color: #cbd5e1; color: #64748b; }
 .p3d-rotulo.pulso span { animation: p3dPulsoRotulo 0.45s ease; }
 @keyframes p3dPulsoRotulo { 40% { transform: translate(calc(-100% + var(--b) * 0.3), -50%) scale(1.3); } }
