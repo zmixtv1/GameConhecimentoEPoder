@@ -8,6 +8,7 @@ const {
   avancarAteLinking,
   avancarAteSorting,
   avancarAtePiramide,
+  chegarNaRespostaPiramide,
 } = require("./ajuda");
 const { Sala } = require("../sala");
 
@@ -449,13 +450,15 @@ test("Sorting: quem volta mantém os itens já classificados", async (t) => {
 });
 
 test("Pirâmide: quem volta recebe a mesma pergunta, as alternativas já erradas e a posição", async (t) => {
-  const { porta, sala, fechar } = await subirServidorDeTeste({ ...FASES_LONGAS, ...PARTIDA_CURTA, piramideAndares: 6 });
+  const { porta, sala, fechar } = await subirServidorDeTeste({
+    ...FASES_LONGAS, ...PARTIDA_CURTA, piramideAndares: 6, piramideTempoRespostaMs: 6000,
+  });
   t.after(fechar);
-  const { jogadores, perguntas } = await avancarAtePiramide(porta, sala, ["Ana", "Bruno", "Carla"]);
+  const { jogadores } = await avancarAtePiramide(porta, sala, ["Ana", "Bruno", "Carla"]);
   const [ana, bruno] = jogadores;
+  const [pergunta0] = await chegarNaRespostaPiramide(jogadores);
 
-  const atual = sala.piramideAtual.progresso.get(ana.jogadorId).perguntaAtual;
-  const errada = (atual.indiceCorreto + 1) % 4;
+  const errada = (sala.piramideAtual.pergunta.indiceCorreto + 1) % 4;
   ana.cliente.enviar({ type: "responderPiramide", alternativaIndex: errada });
   await ana.cliente.esperar("respostaErradaPiramide");
   ana.cliente.fechar();
@@ -463,16 +466,45 @@ test("Pirâmide: quem volta recebe a mesma pergunta, as alternativas já erradas
 
   const novo = await reconectar(porta, sala, ana.token);
   const boasVindas = await novo.esperar("reconectado");
-  const inicio = await novo.esperar("iniciarPiramide");
-  const pergunta = await novo.esperar("novaPerguntaPiramide");
-  const jaErrada = await novo.esperar("respostaErradaPiramide");
+  const pergunta = await novo.esperar("perguntaPiramide");
+  const resposta = await novo.esperar("iniciarRespostaPiramide");
 
   assert.equal(boasVindas.estado, "piramide");
-  assert.equal(inicio.totalAndares, 6);
-  assert.equal(pergunta.pergunta, perguntas[0].pergunta);
-  assert.deepEqual(pergunta.alternativas, perguntas[0].alternativas);
-  assert.equal(jaErrada.alternativaIndex, errada);
-  assert.ok(inicio.jogadores.find((j) => j.id === ana.jogadorId));
+  assert.equal(pergunta.totalAndares, 6);
+  assert.equal(pergunta.pergunta, pergunta0.pergunta);
+  assert.deepEqual(pergunta.alternativas, pergunta0.alternativas);
+  assert.deepEqual(resposta.erradas, [errada]);
+  assert.ok(pergunta.jogadores.find((j) => j.id === ana.jogadorId));
+
+  // e ainda dá para acertar depois de voltar
+  await new Promise((r) => setTimeout(r, sala.cfg.piramideTravaErroMs + 20));
+  novo.enviar({ type: "responderPiramide", alternativaIndex: sala.piramideAtual.pergunta.indiceCorreto });
+  assert.equal((await novo.esperar("acertoPiramide")).ordem, 1);
+});
+
+test("TV que reconecta na Pirâmide volta com a pergunta da rodada, o timer e quem já acertou", async (t) => {
+  const { porta, sala, fechar } = await subirServidorDeTeste({
+    ...FASES_LONGAS, ...PARTIDA_CURTA, piramideTempoRespostaMs: 6000,
+  });
+  t.after(fechar);
+  const { jogadores } = await avancarAtePiramide(porta, sala, ["Ana", "Bruno"]);
+  const [ana] = jogadores;
+  await chegarNaRespostaPiramide(jogadores);
+  ana.cliente.enviar({ type: "responderPiramide", alternativaIndex: sala.piramideAtual.pergunta.indiceCorreto });
+  await ana.cliente.esperar("acertoPiramide");
+
+  const tv = criarCliente(porta);
+  t.after(() => tv.fechar());
+  await tv.aberto();
+  tv.enviar({ type: "identificarTv" });
+  const pergunta = await tv.esperar("perguntaPiramide");
+  const timer = await tv.esperar("iniciarRespostaPiramide");
+  const progresso = await tv.esperar("progressoRodadaPiramide");
+
+  assert.equal(pergunta.pergunta, sala.piramideAtual.pergunta.pergunta);
+  assert.equal(pergunta.jogadores.length, 2);
+  assert.ok(timer.tempoLimiteMs > 0 && timer.tempoLimiteMs <= 6000);
+  assert.deepEqual(progresso.acertaram, [{ id: ana.jogadorId, ordem: 1 }]);
 });
 
 // ---------- TV ----------

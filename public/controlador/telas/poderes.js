@@ -185,7 +185,11 @@ window.CelularPoderes = (() => {
 
     const chip = el("span", "poder-chip");
     chip.append(el("span", "", p.icone), document.createTextNode(p.nome));
-    if (p.aFavor) {
+    if (msg.piramide && msg.coletivo) return montarAlvoColetivo(msg, p, chip, aoEscolher);
+    if (msg.piramide) {
+      titulo.replaceChildren("Usar ", chip, " em quem?");
+      subtitulo.textContent = `Poder do ${rotuloAndar(msg.andar)} · toque em um jogador`;
+    } else if (p.aFavor) {
       titulo.replaceChildren("Fazer ", chip, " em quem?");
       subtitulo.textContent = `Se ele acertar, você ganha +${msg.premioAposta ?? 75}`;
     } else {
@@ -203,9 +207,10 @@ window.CelularPoderes = (() => {
       if (alvo.posicao === 1) av.append(el("span", "alvo-coroa", "👑"));
       av.append(el("span", "alvo-efeito", p.icone));
       const infoEl = el("span", "alvo-info");
-      infoEl.append(el("span", "alvo-nome", alvo.nome), el("span", "alvo-pontos", `${alvo.posicao}º · ${alvo.pontos} pts`));
+      const detalhe = msg.piramide ? rotuloAndar(alvo.andar, true) : `${alvo.posicao}º · ${alvo.pontos} pts`;
+      infoEl.append(el("span", "alvo-nome", alvo.nome), el("span", "alvo-pontos", detalhe));
       btn.append(av, infoEl);
-      btn.setAttribute("aria-label", `${alvo.nome}, ${alvo.posicao}º lugar, ${alvo.pontos} pontos`);
+      btn.setAttribute("aria-label", `${alvo.nome}, ${msg.piramide ? detalhe : `${alvo.posicao}º lugar, ${alvo.pontos} pontos`}`);
       btn.addEventListener("click", () => {
         if (alvoFeito) return;
         alvoFeito = true;
@@ -228,6 +233,50 @@ window.CelularPoderes = (() => {
       return btn;
     });
     lista.replaceChildren(...cartoes);
+    ajustarGrade();
+  }
+
+  function rotuloAndar(andar, curto = false) {
+    if (andar <= 0) return curto ? "No chão" : "chão";
+    return curto ? `Andar ${andar}` : `andar ${andar}`;
+  }
+
+  // Nos últimos andares da Pirâmide o poder vai em todos: um botão só, com os
+  // adversários dentro dele.
+  function montarAlvoColetivo(msg, p, chip, aoEscolher) {
+    const lista = $("alvo-lista");
+    const titulo = $("alvo-titulo");
+    const subtitulo = $("alvo-subtitulo");
+    titulo.replaceChildren("Usar ", chip, " em todos!");
+    subtitulo.textContent = `Poder do ${rotuloAndar(msg.andar)} · zona vermelha: ataque em todos`;
+
+    const btn = el("button", "alvo-btn alvo-todos");
+    btn.type = "button";
+    const avatares = el("span", "alvo-todos-avatares");
+    for (const alvo of msg.alvosPossiveis || []) {
+      const av = el("span", "alvo-avatar", alvo.avatar ? alvo.avatar.emoji : "❔");
+      av.style.setProperty("--cor-alvo", alvo.avatar ? alvo.avatar.cor : "#94a3b8");
+      av.append(el("span", "alvo-efeito", p.icone));
+      avatares.append(av);
+    }
+    const infoEl = el("span", "alvo-info");
+    const n = (msg.alvosPossiveis || []).length;
+    infoEl.append(el("span", "alvo-nome", "Todos os jogadores"), el("span", "alvo-pontos", `${n} ${n === 1 ? "adversário" : "adversários"}`));
+    btn.append(avatares, infoEl);
+    btn.setAttribute("aria-label", `Usar ${p.nome} em todos os ${n} adversários`);
+    btn.addEventListener("click", () => {
+      if (alvoFeito) return;
+      alvoFeito = true;
+      btn.disabled = true;
+      btn.classList.add("selecionada");
+      if (navigator.vibrate) navigator.vibrate([30, 30, 30]);
+      avatares.querySelectorAll(".alvo-avatar").forEach((av) => voarIcone(p.icone, chip, av));
+      titulo.classList.add("confirmado");
+      titulo.replaceChildren(`${p.icone} ${p.nome} vai para todos!`);
+      subtitulo.textContent = "Olhe para a TV";
+      aoEscolher("todos");
+    });
+    lista.replaceChildren(btn);
     ajustarGrade();
   }
 

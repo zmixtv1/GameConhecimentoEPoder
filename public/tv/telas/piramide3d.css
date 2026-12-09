@@ -55,6 +55,10 @@
 .p3d-bloco.claro { --topo: #f6f0e4; --lado-b: #e4d7bf; --lado-d: #d6c6aa; }
 .p3d-bloco.escuro { --topo: #e8dabd; --lado-b: #d6c29f; --lado-d: #c4ad86; }
 .p3d-bloco.topo { --topo: #f5c518; --lado-b: #f4d03f; --lado-d: #d4ac0d; }
+/* zona vermelha da Pirâmide (#800000): quem está nela ataca todos */
+.p3d-bloco.vermelho.claro { --topo: #a01818; --lado-b: #800000; --lado-d: #660000; }
+.p3d-bloco.vermelho.escuro { --topo: #8c0d0d; --lado-b: #730000; --lado-d: #5a0000; }
+.p3d-bloco.topo.vermelho { --topo: #800000; --lado-b: #6b0000; --lado-d: #520000; box-shadow: inset 0 0 0 3px #f5c518; }
 
 .p3d-chao {
   position: absolute;
@@ -85,6 +89,9 @@
   transition: transform 0.2s ease;
 }
 .p3d-rotulo.topo span { background: #fff6d6; border-color: #f5c518; color: #8a6a00; }
+.p3d-rotulo.vermelho span { background: #800000; border-color: #5a0000; color: #fff; }
+.p3d-rotulo.topo.vermelho span { background: #800000; border-color: #f5c518; color: #ffe27a; }
+.p3d-rotulo-icone { font-style: normal; margin-left: 0.25em; font-size: 0.85em; }
 .p3d-rotulo.chao span { background: rgba(241, 245, 249, 0.95); border-color: #cbd5e1; color: #64748b; }
 .p3d-rotulo.pulso span { animation: p3dPulsoRotulo 0.45s ease; }
 @keyframes p3dPulsoRotulo { 40% { transform: translate(calc(-100% + var(--b) * 0.3), -50%) scale(1.3); } }

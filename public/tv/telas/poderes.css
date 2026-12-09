@@ -165,3 +165,8 @@
   z-index: 90;
   pointer-events: none;
 }
+
+/* Pirâmide, zona vermelha: ataque em todos */
+#tela-animacao-poderes .poderes-banner.coletivo.mostrar { background: #800000; color: #fff; border-color: #5a0000; }
+#tela-animacao-poderes .poderes-banner.coletivo .nome-poder { color: #ffe27a; }
+.atacando-todos { box-shadow: 0 0 0 4px #800000, 0 0 30px rgba(128, 0, 0, 0.55) !important; }

@@ -22,7 +22,6 @@ const telaLinking = document.getElementById("tela-linking");
 const telaResultadoLinking = document.getElementById("tela-resultado-linking");
 const telaSorting = document.getElementById("tela-sorting");
 const telaResultadoSorting = document.getElementById("tela-resultado-sorting");
-const telaPiramide = document.getElementById("tela-piramide");
 const telaFim = document.getElementById("tela-fim");
 
 const TODAS_AS_TELAS = [
@@ -30,7 +29,6 @@ const TODAS_AS_TELAS = [
   telaEscolhaPoder, telaEscolhaAlvo, telaOlheTv,
   telaPergunta, telaResultado,
   telaLinking, telaResultadoLinking, telaSorting, telaResultadoSorting,
-  telaPiramide,
   telaFim,
 ];
 
@@ -104,10 +102,7 @@ const posicaoSortingEls = elementosDePosicao("-sorting");
 const botaoContinuarSorting = document.getElementById("botao-continuar-sorting");
 const statusContinuarSortingEl = document.getElementById("status-continuar-sorting");
 
-const piramideAndarEl = document.getElementById("piramide-andar");
-const piramideCategoriaEl = document.getElementById("piramide-categoria");
-const piramidePerguntaEl = document.getElementById("piramide-pergunta");
-const piramideAlternativasEl = document.getElementById("piramide-alternativas");
+const statusPiramideEl = document.getElementById("status-piramide");
 
 let ws = null;
 let meuJogadorId = null;
@@ -132,15 +127,22 @@ let escudoDaPergunta = null; // { bloqueados } quando o jogador usou Escudo nest
 let jaConfirmouContinuar = false;
 let statusContinuarAtivoEl = null;
 
-// estado da Pirâmide
+// estado da Pirâmide: a pergunta da rodada usa a mesma tela da pergunta normal,
+// mas dá para tentar de novo depois de errar (com uma trava curta)
 let piramideTotalAndares = 0;
-let piramideJaRespondeu = false;
+let meuAndar = 0;
+let modoPiramide = false;
+let piramideAguardando = false; // mandou uma tentativa e ainda não veio a resposta
+let piramideAcertou = false;
+let piramideTravadoAte = 0;
+let timerTravaPiramide = null;
 
 // zera todos os contadores de tempo que possam estar rodando
 function pararContadores() {
   for (const i of [intervaloLeitura, intervaloPergunta, intervaloPorta, intervaloPoder, intervaloAlvo]) {
     clearInterval(i);
   }
+  clearTimeout(timerTravaPiramide);
   CelularLigacao.parar();
   CelularClassificacao.parar();
 }
@@ -498,42 +500,9 @@ function tratarMensagem(msg) {
       break;
     }
     case "novaPergunta": {
+      modoPiramide = false;
       jaRespondeuEstaRodada = false;
-      identidadePerguntaEl.classList.remove("voted");
-      efeitosAtivosAtuais = [];
-      escudoDaPergunta = null;
-      EfeitosPergunta.parar();
-      alternativasBrutas = msg.alternativas;
-
-      // o timer da resposta só começa a contar quando a leitura acabar
-      clearInterval(intervaloPergunta);
-      anelPerguntaEl.style.strokeDashoffset = "0";
-      numeroPerguntaEl.textContent = "";
-      anelPerguntaEl.closest(".timer-redondo-mini").classList.remove("urgente");
-
-      clearInterval(intervaloPoder);
-      clearInterval(intervaloAlvo);
-      mostrarTela(telaPergunta);
-      progressoRodadaEl.textContent = rotuloDaPergunta(msg);
-      perguntaCategoriaEl.textContent = msg.categoria;
-      perguntaTextoEl.textContent = msg.pergunta;
-
-      // as alternativas só aparecem quando o tempo de leitura acabar
-      // (em "iniciarResposta"); até lá, ficam escondidas de propósito.
-      areaAlternativasEl.classList.add("oculto");
-      alternativasEl.innerHTML = "";
-
-      // fase de leitura: mostra contagem regressiva, botões travados
-      faseLeituraEl.classList.remove("oculto");
-      clearInterval(intervaloLeitura);
-      const inicioLeitura = Date.now();
-      const atualizarLeitura = () => {
-        const restanteMs = Math.max(0, msg.tempoLeituraMs - (Date.now() - inicioLeitura));
-        contagemLeituraEl.textContent = Math.ceil(restanteMs / 1000);
-        if (restanteMs <= 0) clearInterval(intervaloLeitura);
-      };
-      atualizarLeitura();
-      intervaloLeitura = setInterval(atualizarLeitura, 200);
+      prepararTelaPergunta(msg, rotuloDaPergunta(msg));
       break;
     }
     case "iniciarResposta": {
@@ -646,45 +615,107 @@ function tratarMensagem(msg) {
       break;
     }
     case "iniciarPiramide": {
+      // a corrida começa: cada rodada abre com o ataque do andar
+      pararContadores();
       piramideTotalAndares = msg.totalAndares;
       const eu = msg.jogadores.find((j) => j.id === meuJogadorId);
-      piramideAndarEl.textContent = textoDoAndar(eu ? eu.posicao : 0);
-      mostrarTela(telaPiramide);
+      meuAndar = eu ? eu.posicao : 0;
+      mostrarOlheTv(`Você está ${meuAndar <= 0 ? "no chão" : `no andar ${meuAndar}`} · topo no ${piramideTotalAndares}`);
       break;
     }
-    case "novaPerguntaPiramide": {
-      piramideJaRespondeu = false;
-      piramideCategoriaEl.textContent = msg.categoria;
-      piramidePerguntaEl.textContent = msg.pergunta;
-      piramideAlternativasEl.innerHTML = "";
-      msg.alternativas.forEach((alt, i) => {
-        const btn = document.createElement("button");
-        btn.className = "alternativa";
-        btn.textContent = alt;
-        btn.addEventListener("click", () => responderPiramide(i, btn));
-        piramideAlternativasEl.appendChild(btn);
-      });
-      mostrarTela(telaPiramide);
+    case "perguntaPiramide": {
+      modoPiramide = true;
+      piramideAcertou = false;
+      piramideAguardando = false;
+      piramideTravadoAte = 0;
+      clearTimeout(timerTravaPiramide);
+      piramideTotalAndares = msg.totalAndares;
+      const eu = msg.jogadores.find((j) => j.id === meuJogadorId);
+      if (eu) meuAndar = eu.posicao;
+      prepararTelaPergunta(msg, `Pirâmide · ${textoDoAndar(meuAndar)}`);
+      break;
+    }
+    case "iniciarRespostaPiramide": {
+      clearInterval(intervaloLeitura);
+      faseLeituraEl.classList.add("oculto");
+      efeitosAtivosAtuais = msg.efeitosAtivos || [];
+      const mordidas = efeitosAtivosAtuais.filter((e) => e.tipo === "mordicadores").length;
+      renderizarAlternativas(alternativasBrutas, mordidas);
+      areaAlternativasEl.classList.remove("oculto");
+      for (const i of msg.erradas || []) marcarErradaPiramide(i);
+
+      if (msg.acerto) {
+        // voltou de uma queda depois de já ter acertado
+        marcarAcertoPiramide(msg.acerto);
+      } else {
+        EfeitosPergunta.montar({
+          botoes: [...alternativasEl.children],
+          efeitos: efeitosAtivosAtuais,
+          tempoLimiteMs: msg.tempoLimiteMs,
+          bonusMax: 0, // na Pirâmide não há bônus de velocidade
+        });
+        liberarAlternativasPiramide();
+        if (msg.travaMs > 0) travarPiramide(msg.travaMs);
+      }
+      iniciarContadorRedondo(intervaloPergunta, anelPerguntaEl, numeroPerguntaEl, msg.tempoLimiteMs, (i) => (intervaloPergunta = i));
       break;
     }
     case "respostaErradaPiramide": {
-      piramideJaRespondeu = false;
-      const botao = piramideAlternativasEl.children[msg.alternativaIndex];
+      piramideAguardando = false;
+      marcarErradaPiramide(msg.alternativaIndex);
+      const botao = alternativasEl.children[msg.alternativaIndex];
       if (botao) {
-        botao.classList.remove("selecionada");
-        botao.classList.add("errada-piramide");
-        botao.disabled = true;
+        botao.classList.remove("tremer");
+        void botao.offsetWidth;
+        botao.classList.add("tremer");
+      }
+      areaAlternativasEl.classList.remove("tremer");
+      void areaAlternativasEl.offsetWidth;
+      areaAlternativasEl.classList.add("tremer");
+      if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
+      travarPiramide(msg.travaMs);
+      break;
+    }
+    case "acertoPiramide": {
+      piramideAguardando = false;
+      marcarAcertoPiramide(msg);
+      if (navigator.vibrate) navigator.vibrate(40);
+      break;
+    }
+    case "progressoRodadaPiramide": {
+      if (modoPiramide && piramideAcertou) {
+        const faltam = msg.total - msg.acertaram.length;
+        statusPiramideEl.querySelector("small").textContent =
+          faltam <= 0 ? "Todos acertaram!" : `Esperando ${faltam === 1 ? "1 jogador" : `${faltam} jogadores`}…`;
       }
       break;
     }
-    case "progressoPiramide": {
+    case "resultadoRodadaPiramide": {
+      // a resposta certa pisca e depois a subida acontece na TV
+      clearInterval(intervaloPergunta);
+      clearTimeout(timerTravaPiramide);
+      alternativasEl.querySelectorAll(".alternativa").forEach((b) => (b.disabled = true));
+      EfeitosPergunta.revelar();
+      const certo = alternativasEl.children[msg.respostaCorretaIndex];
+      if (certo) certo.classList.add("correta-revelada");
+      piramideTotalAndares = msg.totalAndares;
+      const minha = msg.subidas.find((x) => x.id === meuJogadorId);
       const eu = msg.jogadores.find((j) => j.id === meuJogadorId);
-      if (eu) piramideAndarEl.textContent = textoDoAndar(eu.posicao);
+      if (eu) meuAndar = eu.posicao;
+      const onde = meuAndar >= piramideTotalAndares ? "no topo! 🏆" : meuAndar <= 0 ? "no chão" : `no andar ${meuAndar}`;
+      const texto = minha
+        ? `${minha.colocacao}º a acertar: +${minha.saltos} ${minha.saltos === 1 ? "andar" : "andares"} · agora ${onde}`
+        : `Não acertou a tempo · continua ${onde}`;
+      const quando = telaAtual === telaPergunta ? 1500 : 0;
+      setTimeout(() => {
+        if (modoPiramide && (telaAtual === telaPergunta || telaAtual === telaOlheTv)) mostrarOlheTv(texto);
+      }, quando);
       break;
     }
     case "vencedorPiramide": {
       // alguém chegou ao topo: a TV comemora e o pódio vem sozinho em seguida
-      piramideAlternativasEl.querySelectorAll(".alternativa").forEach((b) => (b.disabled = true));
+      modoPiramide = false;
+      alternativasEl.querySelectorAll(".alternativa").forEach((b) => (b.disabled = true));
       const venci = msg.vencedorId === meuJogadorId;
       mostrarOlheTv(venci ? "🏆 Você chegou ao topo!" : `🏆 ${msg.vencedorNome} chegou ao topo!`);
       break;
@@ -713,6 +744,48 @@ function tratarMensagem(msg) {
     default:
       break;
   }
+}
+
+// Monta a tela da pergunta na fase de leitura: texto à mostra, alternativas
+// escondidas e a contagem. Serve à pergunta do tema e à da Pirâmide.
+function prepararTelaPergunta(msg, rotulo) {
+  identidadePerguntaEl.classList.remove("voted");
+  efeitosAtivosAtuais = [];
+  escudoDaPergunta = null;
+  EfeitosPergunta.parar();
+  alternativasBrutas = msg.alternativas;
+  statusPiramideEl.classList.add("oculto");
+  statusPiramideEl.classList.remove("acertou");
+
+  // o timer da resposta só começa a contar quando a leitura acabar
+  clearInterval(intervaloPergunta);
+  anelPerguntaEl.style.strokeDashoffset = "0";
+  numeroPerguntaEl.textContent = "";
+  anelPerguntaEl.closest(".timer-redondo-mini").classList.remove("urgente");
+
+  clearInterval(intervaloPoder);
+  clearInterval(intervaloAlvo);
+  mostrarTela(telaPergunta);
+  progressoRodadaEl.textContent = rotulo;
+  perguntaCategoriaEl.textContent = msg.categoria;
+  perguntaTextoEl.textContent = msg.pergunta;
+
+  // as alternativas só aparecem quando o tempo de leitura acabar
+  // (em "iniciarResposta"); até lá, ficam escondidas de propósito.
+  areaAlternativasEl.classList.add("oculto");
+  alternativasEl.innerHTML = "";
+
+  // fase de leitura: mostra contagem regressiva, botões travados
+  faseLeituraEl.classList.toggle("oculto", msg.tempoLeituraMs <= 0);
+  clearInterval(intervaloLeitura);
+  const inicioLeitura = Date.now();
+  const atualizarLeitura = () => {
+    const restanteMs = Math.max(0, msg.tempoLeituraMs - (Date.now() - inicioLeitura));
+    contagemLeituraEl.textContent = Math.ceil(restanteMs / 1000);
+    if (restanteMs <= 0) clearInterval(intervaloLeitura);
+  };
+  atualizarLeitura();
+  intervaloLeitura = setInterval(atualizarLeitura, 200);
 }
 
 // Atualiza tudo que depende da lista de jogadores do lobby: a grade de
@@ -878,6 +951,13 @@ function liberarRespostaDeVerdade() {
 
 // com gelo, o toque derrete; sem gelo (ou já derretido), responde
 function tocarAlternativa(indice, btn, evento) {
+  if (modoPiramide) {
+    if (piramideAcertou || piramideAguardando || Date.now() < piramideTravadoAte) return;
+    if (btn.classList.contains("errada-piramide")) return;
+    if (EfeitosPergunta.tocarGelo(btn, evento)) return;
+    responderPiramide(indice, btn);
+    return;
+  }
   if (jaRespondeuEstaRodada) return;
   if (EfeitosPergunta.tocarGelo(btn, evento)) return;
   responder(indice, btn);
@@ -932,10 +1012,56 @@ function responder(indice, botaoClicado) {
 }
 
 function responderPiramide(indice, botaoClicado) {
-  if (piramideJaRespondeu || botaoClicado.disabled) return;
-  piramideJaRespondeu = true;
+  piramideAguardando = true;
   botaoClicado.classList.add("selecionada");
+  EfeitosPergunta.travarResposta(botaoClicado); // desembaça a escolhida, se houver Névoa
   enviarAoServidor({ type: "responderPiramide", alternativaIndex: indice });
+}
+
+function liberarAlternativasPiramide() {
+  for (const b of alternativasEl.children) b.disabled = b.classList.contains("errada-piramide");
+}
+
+// A errada fica vermelha e sai do jogo; as outras param um instante.
+function marcarErradaPiramide(indice) {
+  const botao = alternativasEl.children[indice];
+  if (!botao) return;
+  botao.classList.remove("selecionada");
+  botao.classList.add("errada-piramide");
+  botao.disabled = true;
+}
+
+// Depois de um erro as alternativas travam por `ms`, com uma barrinha esvaziando.
+function travarPiramide(ms) {
+  piramideTravadoAte = Date.now() + ms;
+  areaAlternativasEl.classList.add("travada");
+  areaAlternativasEl.style.setProperty("--trava-ms", `${ms}ms`);
+  for (const b of alternativasEl.children) b.disabled = true;
+  clearTimeout(timerTravaPiramide);
+  timerTravaPiramide = setTimeout(() => {
+    areaAlternativasEl.classList.remove("travada");
+    if (!piramideAcertou) liberarAlternativasPiramide();
+  }, ms);
+}
+
+// acerto: { ordem, alternativaIndex }
+function marcarAcertoPiramide(acerto) {
+  piramideAcertou = true;
+  clearTimeout(timerTravaPiramide);
+  areaAlternativasEl.classList.remove("travada");
+  for (const b of alternativasEl.children) b.disabled = true;
+  const botao = alternativasEl.children[acerto.alternativaIndex];
+  if (botao) {
+    botao.classList.remove("selecionada");
+    botao.classList.add("certa-piramide");
+  }
+  identidadePerguntaEl.classList.add("voted");
+  statusPiramideEl.replaceChildren(
+    criarEl("b", "", `✅ Você acertou em ${acerto.ordem}º!`),
+    criarEl("small", "", "Esperando os outros…")
+  );
+  statusPiramideEl.classList.remove("oculto");
+  statusPiramideEl.classList.add("acertou");
 }
 
 botaoEntrar.addEventListener("click", () => {

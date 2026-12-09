@@ -33,8 +33,15 @@ window.Piramide3D = (() => {
 
   // raiz: a tela (recebe as variáveis CSS e a camada dos bichos)
   // area: o espaço onde a pirâmide é desenhada
-  function criar({ raiz, area, totalAndares, comRotulos = true, larguraEmBlocos = 11.6, alturaEmBlocos = 9.6, maxBloco = 96 }) {
+  // andaresVermelhos: os últimos N andares (contando o topo) ficam vermelhos
+  // iconeDoAndar(pos): ícone opcional ao lado do número de cada andar
+  function criar({
+    raiz, area, totalAndares, comRotulos = true,
+    larguraEmBlocos = totalAndares * 1.45, alturaEmBlocos = totalAndares * 1.2, maxBloco = 96,
+    andaresVermelhos = 0, iconeDoAndar = null,
+  }) {
     const TOPO = totalAndares;
+    const vermelho = (pos) => andaresVermelhos > 0 && pos > TOPO - andaresVermelhos;
     const wrap = el("div", "p3d-wrap");
     const stage = el("div", "p3d-stage");
     const anchors = el("div", "p3d-anchors");
@@ -65,9 +72,16 @@ window.Piramide3D = (() => {
       const frag = document.createDocumentFragment();
       for (let nivel = 0; nivel < totalAndares; nivel++) {
         const tam = totalAndares - nivel;
-        const classe = nivel === totalAndares - 1 ? "topo" : nivel % 2 === 0 ? "claro" : "escuro";
+        const andar = nivel + 1;
+        const cor = vermelho(andar)
+          ? (nivel % 2 === 0 ? "vermelho claro" : "vermelho escuro")
+          : nivel % 2 === 0 ? "claro" : "escuro";
+        const classe = nivel === totalAndares - 1 ? `topo ${vermelho(andar) ? "vermelho" : ""}` : cor;
         for (let x = 0; x < tam; x++) {
           for (let y = 0; y < tam; y++) {
+            // o andar de cima cobre o miolo deste: só a borda aparece. Desenhar
+            // só ela tira ~2/3 dos blocos (pesa no Raspberry Pi com 16 andares)
+            if (x > 0 && y > 0 && x < tam - 1 && y < tam - 1) continue;
             const bloco = el("div", "p3d-bloco " + classe);
             bloco.style.left = `${(x - (tam - 1) / 2) * b - b / 2}px`;
             bloco.style.top = `${(y - (tam - 1) / 2) * b - b / 2}px`;
@@ -122,8 +136,11 @@ window.Piramide3D = (() => {
       rotulos = [];
       if (!comRotulos) return;
       for (let pos = 0; pos <= TOPO; pos++) {
-        const rt = el("div", "p3d-rotulo" + (pos === TOPO ? " topo" : pos === 0 ? " chao" : ""));
-        rt.append(el("span", "", pos === TOPO ? `${TOPO} 🏆` : String(pos)));
+        const rt = el("div", "p3d-rotulo" + (pos === TOPO ? " topo" : pos === 0 ? " chao" : "") + (vermelho(pos) ? " vermelho" : ""));
+        const icone = iconeDoAndar && pos < TOPO ? iconeDoAndar(pos) : "";
+        const texto = el("span", "", pos === TOPO ? `${TOPO} 🏆` : String(pos));
+        if (icone) texto.append(el("i", "p3d-rotulo-icone", icone));
+        rt.append(texto);
         overlay.append(rt);
         rotulos.push({ pos, el: rt, ancora: criarAncora() });
       }

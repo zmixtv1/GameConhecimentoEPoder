@@ -229,7 +229,7 @@ cd ~/GameConhecimentoEPoder/server && npm start
 |---|---|
 | **5 temas × 3 perguntas** | Cada tema abre com 4 portas; a mais votada vence. Os temas ficam mais difíceis: 2 fáceis, 2 médios e 1 difícil. Na 2ª e na 3ª pergunta de cada tema há um **Jogo de Poder** antes da pergunta, e a TV mostra quem atacou quem. |
 | **Um desafio por tema** | Alternando: Ligação (ligar pares contra o tempo) nos temas 1, 3 e 5, Classificação (separar itens em duas categorias) nos temas 2 e 4. |
-| **Pirâmide do Conhecimento** | Finale de 8 andares. A TV mostra os pontos de cada um virando o andar de largada (do chão até o andar 4). Cada acerto sobe um andar, quem chega ao topo primeiro vence — e aqui dá para errar e tentar de novo. |
+| **Pirâmide do Conhecimento** | Finale de 16 andares. A TV mostra os pontos de cada um virando o andar de largada (do chão até o andar 5). Depois, rodadas com a mesma pergunta para todos (10s de leitura, 20s para acertar): o 1º a acertar sobe 4 andares, o 2º sobe 3, o 3º sobe 2 e os demais 1. Dá para errar e tentar de novo, com 1s de trava. Antes de cada pergunta, cada um ataca com o poder do seu andar — e dos andares 13 a 16 o ataque vai em todos. Quem chega ao topo primeiro vence. |
 
 Detalhes úteis na hora de jogar:
 
@@ -247,7 +247,7 @@ cd server
 npm test
 ```
 
-São 154 testes do motor do jogo (sala, placar, poderes, Pirâmide, reconexão, partida completa e o acervo de perguntas). Levam cerca de 35 segundos, porque alguns esperam timers reais.
+São 162 testes do motor do jogo (sala, placar, poderes, Pirâmide, reconexão, partida completa e o acervo de perguntas). Levam cerca de 35 segundos, porque alguns esperam timers reais.
 
 **Conferir o banco de perguntas** (ao adicionar perguntas novas):
 

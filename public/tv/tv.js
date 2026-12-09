@@ -260,6 +260,11 @@ function tratarMensagem(msg) {
     }
     case "escolhaAlvo": {
       clearInterval(intervaloPoder);
+      if (msg.piramide) {
+        // na Pirâmide a TV continua mostrando a pirâmide durante o ataque
+        if (telaAtual === telaPiramide && TelaCorrida.montado()) TelaCorrida.ataque(msg);
+        break;
+      }
       mostrarTela(telaEscolhaAlvo);
       iniciarContador(intervaloAlvo, alvoTempoEl, msg.tempoLimiteMs, (i) => (intervaloAlvo = i));
       break;
@@ -402,8 +407,24 @@ function tratarMensagem(msg) {
       TelaCorrida.montar(msg, jogadoresAtuais);
       break;
     }
-    case "progressoPiramide": {
-      TelaCorrida.atualizar(msg);
+    case "perguntaPiramide": {
+      // depois da animação de ataques a pirâmide é montada de novo
+      if (telaAtual !== telaPiramide) mostrarTela(telaPiramide);
+      TelaCorrida.garantir(msg, jogadoresAtuais);
+      TelaCorrida.pergunta(msg);
+      break;
+    }
+    case "iniciarRespostaPiramide": {
+      TelaCorrida.iniciarResposta(msg);
+      break;
+    }
+    case "progressoRodadaPiramide": {
+      TelaCorrida.progresso(msg);
+      break;
+    }
+    case "resultadoRodadaPiramide": {
+      if (telaAtual !== telaPiramide) mostrarTela(telaPiramide);
+      TelaCorrida.subir(msg);
       break;
     }
     case "vencedorPiramide": {

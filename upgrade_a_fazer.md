@@ -210,33 +210,37 @@ Salas múltiplas e hospedagem na web.
 Regras confirmadas por Rodrigo (as de rodada, tempo, chute, saltos e vitória
 foram definidas em 2026-12-08).
 
-- [ ] **Ampliar a Pirâmide para 16 andares.** A altura maior acompanha o novo sistema
+**Estado em 2026-12-08:** tudo abaixo está implementado na branch `piramide-nova`, com
+testes automáticos (162 passando) e prints da TV e do celular em cada fase. Falta jogar
+uma partida de verdade com gente na sala; depois disso os itens saem deste arquivo.
+
+- [~] **Ampliar a Pirâmide para 16 andares.** A altura maior acompanha o novo sistema
       de saltos, que permite subir até quatro andares por pergunta.
 
-- [ ] **Manter a vantagem inicial pelos pontos anteriores.** A pontuação acumulada
+- [~] **Manter a vantagem inicial pelos pontos anteriores.** A pontuação acumulada
       nas fases anteriores continua determinando o andar de largada. A apresentação
       e a animação dessa vantagem acontecem antes das perguntas da Pirâmide.
       O cálculo da largada precisa ser revisado para a estrutura de 16 andares.
       O limite de vantagem inicial é de 5 andares.
 
-- [ ] **Mesma pergunta para todos.** Substituir as perguntas individuais e o avanço
+- [~] **Mesma pergunta para todos.** Substituir as perguntas individuais e o avanço
       imediato atual por uma pergunta compartilhada em cada rodada. Quem acerta
       aguarda os demais, sem receber outra pergunta individual. O tema e o nível de
       cada pergunta são sorteados: qualquer tema do acervo e qualquer nível (fácil,
       médio ou difícil), sem repetir pergunta na partida.
 
-- [ ] **10 s de leitura e 20 s para responder.** Durante a leitura as alternativas
+- [~] **10 s de leitura e 20 s para responder.** Durante a leitura as alternativas
       ficam travadas, como nas perguntas normais — assim ninguém chuta sem ler. Os
       20 s contam a partir do fim da leitura e valem para todos ao mesmo tempo. A
       rodada termina quando todos acertarem ou quando os 20 s acabarem, o que vier
       primeiro. Quem não acertar até o fim não sobe naquela rodada.
 
-- [ ] **Chute continua valendo, com trava de 1 s no erro.** Uma alternativa incorreta
+- [~] **Chute continua valendo, com trava de 1 s no erro.** Uma alternativa incorreta
       não encerra a participação: o jogador pode tentar as outras até acertar, sem
       perder andar. Cada erro faz o celular dar uma tremidinha e trava as alternativas
       por 1 s. O tempo gasto nas tentativas conta no tempo até o acerto.
 
-- [ ] **Saltos pela ordem de acerto.** Dentro da rodada, os jogadores são ordenados
+- [~] **Saltos pela ordem de acerto.** Dentro da rodada, os jogadores são ordenados
       pelo tempo até o acerto (contado do fim da leitura):
       - 1º a acertar: sobe **4** andares
       - 2º: sobe **3**
@@ -244,37 +248,38 @@ foram definidas em 2026-12-08).
       - do 4º em diante: sobe **1**
       - quem não acertar nos 20 s: não sobe
 
-- [ ] **Subida animada só no fim da rodada.** Depois da vantagem inicial, nenhuma
+- [~] **Subida animada só no fim da rodada.** Depois da vantagem inicial, nenhuma
       animação de avanço no momento do acerto individual: registrar o tempo de cada
       um e, quando a rodada terminar, mostrar todas as subidas. A próxima rodada
       começa depois dessa animação.
 
-- [ ] **Vitória sem empate.** Se mais de um jogador alcançar o topo na mesma rodada,
+- [~] **Vitória sem empate.** Se mais de um jogador alcançar o topo na mesma rodada,
       vence quem acertou primeiro — mesmo que por milésimos. Os demais ficam em 2º,
       3º… pela mesma ordem de acerto.
 
-- [ ] **Definir um poder fixo por andar.** Alternar Congelamento, Mordicadores e Névoa
+- [~] **Definir um poder fixo por andar.** Alternar Congelamento, Mordicadores e Névoa
       entre os andares. Antes da pergunta, cada jogador usa o poder correspondente
       ao andar em que está e escolhe somente em quem atacar, sem escolher o tipo de
       poder. Começa com Congelamento no andar 0, depois Mordicadores, depois Névoa,
       e segue assim sucessivamente.
 
-- [ ] **Reservar os ataques coletivos aos quatro últimos andares.** Os andares
+- [~] **Reservar os ataques coletivos aos quatro últimos andares.** Os andares
       13, 14, 15 e 16 terão cor vermelha (`#800000`). Quem estiver nessa região usa o
       poder do seu andar contra todos os outros jogadores, sem atingir a si mesmo.
       Exemplo: com quatro participantes, o poder atinge os três adversários. Na tela
       de alvo aparece somente o botão de selecionar todos os jogadores. Essa opção
       não existe nos andares anteriores.
 
-### Decisões pendentes da nova Pirâmide
+### Decisões fechadas em 2026-12-08
 
-- [ ] **Definir a espera em caso de desconexão.** Compatibilizar a exigência de todos
-      acertarem com a reserva de reconexão e a remoção de jogadores. Com o limite de
-      20 s para responder, ninguém trava a rodada por mais que isso; falta decidir se
-      quem caiu ainda é esperado até o fim dos 20 s ou se sai da espera na hora.
+- [~] **Espera em caso de desconexão.** Quem cai no meio da pergunta continua sendo
+      esperado até o fim dos 20 s (pode voltar e acertar). Só quem é removido da partida
+      (passou o prazo de reconexão) deixa de ser esperado.
 
-- [ ] **Conferir ataques e reconexão no novo fluxo.** Não há poderes acumulados: vale
-      só o da rodada atual. Definir a resolução de vários ataques coletivos e
-      individuais na mesma pergunta, respeitando a ordem dos ataques coletivos.
-      Preservar perguntas, tentativas, tempos de acerto e estado de espera quando um
-      celular ou a TV voltar.
+- [~] **Vários ataques na mesma rodada.** Todos os efeitos valem juntos no alvo (ex.:
+      congelado e com névoa). Não há poderes acumulados entre rodadas. Na TV, a animação
+      mostra primeiro os ataques coletivos e depois os individuais, em cada grupo do andar
+      mais alto para o mais baixo. Quem não quiser atacar pode deixar o tempo acabar.
+
+- [~] **Tempo para escolher o alvo na Pirâmide: 10 s** (nas rodadas normais continuam 20 s),
+      porque a escolha acontece em toda rodada. Ajustável em `piramideTempoAlvoMs`.
