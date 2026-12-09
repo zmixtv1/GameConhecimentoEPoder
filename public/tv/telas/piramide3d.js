@@ -84,7 +84,9 @@ window.Piramide3D = (() => {
         const cor = vermelho(andar)
           ? (nivel % 2 === 0 ? "vermelho claro" : "vermelho escuro")
           : nivel % 2 === 0 ? "claro" : "escuro";
-        const classe = nivel === totalAndares - 1 ? `topo ${vermelho(andar) ? "vermelho" : ""}` : cor;
+        // fora da zona vermelha, cada andar leva a cor do poder de quem está nele
+        const poder = poderDoAndar && !vermelho(andar) ? ` poder-${poderDoAndar(andar)}` : "";
+        const classe = nivel === totalAndares - 1 ? `topo ${vermelho(andar) ? "vermelho" : ""}` : cor + poder;
         for (let x = 0; x < tam; x++) {
           for (let y = 0; y < tam; y++) {
             // o andar de cima cobre o miolo deste: só a borda aparece. Desenhar
