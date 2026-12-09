@@ -6,7 +6,7 @@ Regras:
 
 Status: `[ ]` a fazer · `[~]` em andamento
 
-Branch de trabalho desta leva: `piramide-nova`.
+O trabalho vai direto para a `main`.
 
 Os arquivos em `teste/` são **referência visual de design**, feitos à parte.
 Nenhum deles roda no jogo nem é portado para dentro dele: servem para a implementação
@@ -210,7 +210,7 @@ Salas múltiplas e hospedagem na web.
 Regras confirmadas por Rodrigo (as de rodada, tempo, chute, saltos e vitória
 foram definidas em 2026-12-08).
 
-**Estado em 2026-12-08:** tudo abaixo está implementado na branch `piramide-nova`, com
+**Estado em 2026-12-09:** tudo abaixo está implementado e já está na `main`, com
 testes automáticos (162 passando) e prints da TV e do celular em cada fase. Falta jogar
 uma partida de verdade com gente na sala; depois disso os itens saem deste arquivo.
 
