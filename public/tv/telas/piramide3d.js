@@ -11,6 +11,7 @@ window.Piramide3D = (() => {
   const ALTURA_PULO = 1.1; // fração da altura do andar no arco do pulo
   const ALTURA_ROTULOS = 1.5;
   const ESPACO_ROTULOS = 120;
+  const ESPACO_ICONES = 110; // a escada de ícones de poder, à direita
 
   function el(tag, classe, texto) {
     const e = document.createElement(tag);
@@ -63,12 +64,14 @@ window.Piramide3D = (() => {
     let bz = 22;
     let token = 0;
     let rotulos = [];
+    let icones = []; // um ícone de poder por andar, no canto direito do andar
+    const espacoIcones = comRotulos && iconeDoAndar ? ESPACO_ICONES : 0;
     const animais = new Map(); // jogadorId -> { j, lado, faixa, nivel, animal, sombra, ancora, ancoraSombra }
 
     function medir() {
       const a = area.getBoundingClientRect();
       const espaco = comRotulos ? ESPACO_ROTULOS : 0;
-      b = Math.max(20, Math.min((a.width - espaco) / larguraEmBlocos, a.height / alturaEmBlocos, maxBloco));
+      b = Math.max(20, Math.min((a.width - espaco - espacoIcones) / larguraEmBlocos, a.height / alturaEmBlocos, maxBloco));
       bz = b * 0.4;
       raiz.style.setProperty("--b", `${b}px`);
       raiz.style.setProperty("--bz", `${bz}px`);
@@ -123,7 +126,7 @@ window.Piramide3D = (() => {
       });
       const a = area.getBoundingClientRect();
       const espaco = comRotulos ? ESPACO_ROTULOS : 0;
-      const dx = a.left + a.width / 2 + espaco / 2 - (l + r) / 2;
+      const dx = a.left + a.width / 2 + (espaco - espacoIcones) / 2 - (l + r) / 2;
       const dy = a.top + a.height / 2 + b * 0.15 - (t + bt) / 2;
       wrap.style.transform = `translate(${dx}px, ${dy}px)`;
     }
@@ -143,16 +146,25 @@ window.Piramide3D = (() => {
 
     function criarRotulos() {
       rotulos.forEach((rt) => rt.el.remove());
+      icones.forEach((ic) => ic.el.remove());
       rotulos = [];
+      icones = [];
       if (!comRotulos) return;
       for (let pos = 0; pos <= TOPO; pos++) {
         const rt = el("div", "p3d-rotulo" + (pos === TOPO ? " topo" : pos === 0 ? " chao" : "") + (vermelho(pos) ? " vermelho" : ""));
-        const icone = iconeDoAndar && pos < TOPO ? iconeDoAndar(pos) : "";
-        const texto = el("span", "", pos === TOPO ? `${TOPO} 🏆` : String(pos));
-        if (icone) texto.append(el("i", "p3d-rotulo-icone" + (poderDoAndar ? ` poder-${poderDoAndar(pos)}` : ""), icone));
-        rt.append(texto);
+        rt.append(el("span", "", pos === TOPO ? `${TOPO} 🏆` : String(pos)));
         overlay.append(rt);
         rotulos.push({ pos, el: rt, ancora: criarAncora() });
+        // o ícone do poder vai do outro lado, na mesma altura do número: lá
+        // tem espaço para ele ser grande sem encostar no do andar vizinho
+        const icone = iconeDoAndar && pos < TOPO ? iconeDoAndar(pos) : "";
+        if (icone) {
+          const poder = poderDoAndar ? ` poder-${poderDoAndar(pos)}` : "";
+          const ic = el("div", "p3d-icone-andar" + poder + (vermelho(pos) ? " vermelho" : ""));
+          ic.append(el("span", "", icone));
+          overlay.append(ic);
+          icones.push({ pos, el: ic, ancora: criarAncora() });
+        }
       }
       posicionarRotulos();
     }
@@ -173,6 +185,20 @@ window.Piramide3D = (() => {
       for (const rt of rotulos) {
         const p = pts[rt.pos];
         rt.el.style.transform = `translate(${p.x}px, ${p.y}px)`;
+      }
+      if (!icones.length) return;
+      // espelho da escada de números: o canto direito de cada andar
+      const pi = [];
+      for (const ic of icones) {
+        if (ic.pos === 0) continue;
+        const bloco = ic.pos - 1;
+        const h = (totalAndares - 1 - bloco) / 2 + AVANCO_BORDA;
+        pi[ic.pos] = projetar(ic.ancora, { x: h * b, y: -h * b, z: bloco * bz + bz * ALTURA_ROTULOS });
+      }
+      pi[0] = { x: 2 * pi[1].x - pi[2].x, y: 2 * pi[1].y - pi[2].y };
+      for (const ic of icones) {
+        const p = pi[ic.pos];
+        ic.el.style.transform = `translate(${p.x}px, ${p.y}px)`;
       }
     }
 

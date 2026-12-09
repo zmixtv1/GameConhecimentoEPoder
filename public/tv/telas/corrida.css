@@ -27,8 +27,8 @@
 
 /* card ao lado da pirâmide: o fundo de cada botão é a cor do poder */
 #tela-piramide .cr-legenda {
-  justify-self: end;
-  align-self: start;
+  justify-self: start;
+  align-self: end;
   z-index: 60;
   display: flex;
   flex-direction: column;

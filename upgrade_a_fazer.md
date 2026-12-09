@@ -291,7 +291,8 @@ uma partida de verdade com gente na sala; depois disso os itens saem deste arqui
       😬 Mordicadores laranja, 🌫️ Névoa roxa (`--cor-congelamento`, `--cor-mordicadores`
       e `--cor-nevoa` em `tv.css`). Cada andar da pirâmide é pintado com a cor do seu
       poder (a zona vermelha continua vermelha). Na subida, um card ao lado da pirâmide mostra cada poder
-      num botão com o fundo da sua cor, e a zona vermelha. Aparece também nos números, nos cartões e na
+      num botão com o fundo da sua cor, e a zona vermelha. Os números dos andares ficam à esquerda e
+      os ícones de poder, grandes, numa escada à direita, na mesma altura de cada andar. Aparece também nos números, nos cartões e na
       legenda do ataque.
 
 - [~] **Tempo para escolher o alvo na Pirâmide: 10 s** (nas rodadas normais continuam 20 s),
