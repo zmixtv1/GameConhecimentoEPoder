@@ -171,6 +171,7 @@
   font-weight: 800;
 }
 .cr-regra.vermelha { background: #800000; color: #fff; }
+.cr-regra.poder { background: var(--cor-poder); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
 
 /* um cartão por jogador: andar, poder do andar ou ordem de acerto */
 .cr-jogadores {
@@ -206,8 +207,9 @@
 .cr-jogador.zona-vermelha .cr-jogador-andar { color: #800000; }
 .cr-jogador-extra { grid-area: extra; margin-top: 6px; padding: 4px 10px; border-radius: 10px; font-size: clamp(13px, 1.9vh, 20px); font-weight: 800; text-align: center; }
 .cr-jogador-extra:empty { display: none; }
-.cr-jogador-extra.poder { background: #f3e8ff; color: #6b21a8; }
-.cr-jogador.zona-vermelha .cr-jogador-extra.poder { background: #800000; color: #fff; }
+.cr-jogador-extra.poder { background: var(--cor-poder); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
+/* na zona vermelha o poder vai em todos: a cor do poder com contorno vermelho */
+.cr-jogador.zona-vermelha .cr-jogador-extra.poder { box-shadow: 0 0 0 3px #800000; }
 .cr-jogador-extra.pensando { background: rgba(15, 23, 42, 0.05); color: #64748b; }
 .cr-jogador-extra.acertou { background: #2ed573; color: #fff; }
 

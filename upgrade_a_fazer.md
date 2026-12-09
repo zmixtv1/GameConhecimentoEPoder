@@ -287,5 +287,10 @@ uma partida de verdade com gente na sala; depois disso os itens saem deste arqui
       bichos sobem um de cada vez, na ordem de acerto, e ela fica 5 s parada antes da
       próxima rodada (`piramideSubidaFechamentoMs`).
 
+- [~] **Uma cor para cada poder**, igual na TV e no celular: 🧊 Congelamento azul,
+      😬 Mordicadores laranja, 🌫️ Névoa roxa (`--cor-congelamento`, `--cor-mordicadores`
+      e `--cor-nevoa` em `tv.css`). Aparece nos números dos andares, nos cartões e na
+      legenda do ataque.
+
 - [~] **Tempo para escolher o alvo na Pirâmide: 10 s** (nas rodadas normais continuam 20 s),
       porque a escolha acontece em toda rodada. Ajustável em `piramideTempoAlvoMs`.

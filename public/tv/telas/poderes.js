@@ -7,9 +7,9 @@
 // visivelmente pior que quem levou um.
 window.TelaPoderes = (() => {
   const PODERES = {
-    congelamento: { icone: "🧊", nome: "Congelamento", cor: "#00d2d3", classe: "status-congelamento" },
-    mordicadores: { icone: "😬", nome: "Mordicadores", cor: "#ff6b81", classe: "status-mordicadores" },
-    nevoa: { icone: "🌫️", nome: "Névoa", cor: "#64748b", classe: "status-nevoa" },
+    congelamento: { icone: "🧊", nome: "Congelamento", cor: "#0ea5e9", classe: "status-congelamento" },
+    mordicadores: { icone: "😬", nome: "Mordicadores", cor: "#f97316", classe: "status-mordicadores" },
+    nevoa: { icone: "🌫️", nome: "Névoa", cor: "#8b5cf6", classe: "status-nevoa" },
     escudo: { icone: "🛡️", nome: "Escudo", cor: "#3498db", classe: "status-escudo" },
     aposta: { icone: "🎲", nome: "Aposta", cor: "#9b59b6", classe: "status-aposta" },
     festa: { icone: "🎉", nome: "Festa de Pontos", cor: "#ff9f43", classe: "status-festa" },

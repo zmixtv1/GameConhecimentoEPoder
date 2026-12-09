@@ -81,6 +81,7 @@ window.TelaCorrida = (() => {
       maxBloco: 140,
       andaresVermelhos: andaresColetivos,
       iconeDoAndar: (pos) => ICONE_PODER[poderDoAndar(pos)] || "",
+      poderDoAndar,
     });
     piramide.desenhar();
     const faixas = Piramide3D.distribuirFaixas(
@@ -196,12 +197,12 @@ window.TelaCorrida = (() => {
     $("cr-categoria").textContent = "";
     $("cr-pergunta").textContent = "Cada um ataca com o poder do seu andar";
     const zona = andaresColetivos > 0 ? totalAndares - andaresColetivos + 1 : null;
-    const regras = poderesPorAndar.map((p) => el("li", "cr-regra", `${ICONE_PODER[p]} ${NOME_PODER[p]}`));
+    const regras = poderesPorAndar.map((p) => el("li", `cr-regra poder poder-${p}`, `${ICONE_PODER[p]} ${NOME_PODER[p]}`));
     if (zona) regras.push(el("li", "cr-regra vermelha", `🔴 Andar ${zona} em diante: ataque em todos`));
     $("cr-regras").replaceChildren(...regras);
     cartoes((j) => {
       const p = poderDoAndar(j.posicao);
-      const extra = el("span", "cr-jogador-extra poder", `${ICONE_PODER[p]} ${NOME_PODER[p]}`);
+      const extra = el("span", `cr-jogador-extra poder poder-${p}`, `${ICONE_PODER[p]} ${NOME_PODER[p]}`);
       if (coletivo(j.posicao)) extra.append(el("b", "", " em todos"));
       return extra;
     });

@@ -6,9 +6,9 @@
 // avisa a escolha pelo callback.
 window.CelularPoderes = (() => {
   const POR_TIPO = {
-    congelamento: { icone: "🧊", nome: "Congelamento", cor: "#38bdf8" },
-    mordicadores: { icone: "😬", nome: "Mordicadores", cor: "#f59e0b" },
-    nevoa: { icone: "🌫️", nome: "Névoa", cor: "#64748b" },
+    congelamento: { icone: "🧊", nome: "Congelamento", cor: "#0ea5e9" },
+    mordicadores: { icone: "😬", nome: "Mordicadores", cor: "#f97316" },
+    nevoa: { icone: "🌫️", nome: "Névoa", cor: "#8b5cf6" },
     escudo: { icone: "🛡️", nome: "Escudo", cor: "#6366f1" },
     aposta: { icone: "🎲", nome: "Aposta", cor: "#10b981", aFavor: true },
     festa: { icone: "🎉", nome: "Festa de Pontos", cor: "#ec4899" },

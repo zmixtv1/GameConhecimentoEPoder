@@ -35,6 +35,7 @@ window.Piramide3D = (() => {
   // area: o espaço onde a pirâmide é desenhada
   // andaresVermelhos: os últimos N andares (contando o topo) ficam vermelhos
   // iconeDoAndar(pos): ícone opcional ao lado do número de cada andar
+  // poderDoAndar(pos): nome do poder, vira a classe poder-<nome> (a cor do ícone)
   // com a aba escondida o navegador para o requestAnimationFrame: a subida
   // seguiria travada, então anda por timer até a aba voltar
   function proximoQuadro(fn) {
@@ -45,7 +46,7 @@ window.Piramide3D = (() => {
   function criar({
     raiz, area, totalAndares, comRotulos = true,
     larguraEmBlocos = totalAndares * 1.45, alturaEmBlocos = totalAndares * 1.2, maxBloco = 96,
-    andaresVermelhos = 0, iconeDoAndar = null,
+    andaresVermelhos = 0, iconeDoAndar = null, poderDoAndar = null,
   }) {
     const TOPO = totalAndares;
     const vermelho = (pos) => andaresVermelhos > 0 && pos > TOPO - andaresVermelhos;
@@ -146,7 +147,7 @@ window.Piramide3D = (() => {
         const rt = el("div", "p3d-rotulo" + (pos === TOPO ? " topo" : pos === 0 ? " chao" : "") + (vermelho(pos) ? " vermelho" : ""));
         const icone = iconeDoAndar && pos < TOPO ? iconeDoAndar(pos) : "";
         const texto = el("span", "", pos === TOPO ? `${TOPO} 🏆` : String(pos));
-        if (icone) texto.append(el("i", "p3d-rotulo-icone", icone));
+        if (icone) texto.append(el("i", "p3d-rotulo-icone" + (poderDoAndar ? ` poder-${poderDoAndar(pos)}` : ""), icone));
         rt.append(texto);
         overlay.append(rt);
         rotulos.push({ pos, el: rt, ancora: criarAncora() });

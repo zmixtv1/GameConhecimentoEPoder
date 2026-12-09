@@ -92,6 +92,21 @@
 .p3d-rotulo.vermelho span { background: #800000; border-color: #5a0000; color: #fff; }
 .p3d-rotulo.topo.vermelho span { background: #800000; border-color: #f5c518; color: #ffe27a; }
 .p3d-rotulo-icone { font-style: normal; margin-left: 0.3em; font-size: 1.15em; }
+/* o ícone do poder numa bolinha da cor do poder */
+.p3d-rotulo-icone[class*="poder-"] {
+  display: inline-grid;
+  place-items: center;
+  width: 1.45em;
+  height: 1.45em;
+  margin: -0.2em -0.45em -0.2em 0.3em;
+  border-radius: 50%;
+  font-size: 1em;
+  background: var(--cor-poder);
+  box-shadow: 0 0 0 2px #fff;
+}
+.poder-congelamento { --cor-poder: var(--cor-congelamento); }
+.poder-mordicadores { --cor-poder: var(--cor-mordicadores); }
+.poder-nevoa { --cor-poder: var(--cor-nevoa); }
 .p3d-rotulo.chao span { background: rgba(241, 245, 249, 0.95); border-color: #cbd5e1; color: #64748b; }
 .p3d-rotulo.pulso span { animation: p3dPulsoRotulo 0.45s ease; }
 @keyframes p3dPulsoRotulo { 40% { transform: translate(calc(-100% + var(--b) * 0.3), -50%) scale(1.3); } }
